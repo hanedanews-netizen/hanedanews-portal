@@ -22,7 +22,7 @@
  for(const e of rows.filter(e=>e.id!==pick?.id).slice(0,5)){const a=node('article','','headline'),h=node('h3');h.append(href(e,e.title));a.append(meta(e),h);headlines.append(a)}
  for(const [m,id] of [['note','latestArticles'],['YouTube','latestVideos']])for(const e of rows.filter(e=>e.media===m).slice(0,4))document.getElementById(id).append(tile(e));
  const status=document.getElementById('editorialStatus');
- status.textContent=['YouTube','note'].map(m=>{const t=data.sync?.[m];return m+'：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST 最終取得成功':'定期取得成功日時未確認')}).join(' ｜ ');
+ status.textContent=['YouTube','note'].map(m=>{const t=data.sync?.[m];return m+'：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST 最終取得成功（'+((data.syncModes?.[m]||data.syncMode)==='automatic'?'定期実行':(data.syncModes?.[m]||data.syncMode)==='manual'?'手動確認':'実行方式未確認')+'）':'取得成功日時未確認')}).join(' ｜ ');
  const topics=document.getElementById('editorialTopics');
  if(topics)for(const name of ['個人情報管理','新空港線','2連ポスター','コンビニ交付','議会・AI','選挙・政治活動','記者会見','教育・社会']){
  const subset=rows.filter(e=>e.topic===name);if(!subset.length)continue;

@@ -1,4 +1,4 @@
-import os,json,re,urllib.request,xml.etree.ElementTree as ET
+import os,time,json,re,urllib.request,urllib.error,xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
@@ -9,12 +9,23 @@ CHANNEL="UCZAzKqO5n_NgQMTbzzoE5Fw"
 FEEDS={"YouTube":"https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL,"note":"https://note.com/hanedayukimasa/rss"}
 ATOM="{http://www.w3.org/2005/Atom}"
 YT="{http://www.youtube.com/xml/schemas/2015}"
-def fetch(url):
+def fetch_once(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"HanedaNewsPortal RSS reader/1.0"}),timeout=25) as r:
         data=r.read(2000001)
         if len(data)>2000000 or urlsplit(r.url).hostname!=urlsplit(url).hostname: raise ValueError("Unexpected feed")
         if b"<!DOCTYPE" in data.upper(): raise ValueError("Unexpected XML")
         return ET.fromstring(data)
+def fetch(url):
+    for attempt in range(3):
+        try:
+            return fetch_once(url)
+        except urllib.error.HTTPError as e:
+            if e.code in (401,403,404,429) or attempt==2:
+                raise
+        except (OSError,ValueError,ET.ParseError):
+            if attempt==2: raise
+        time.sleep(5*(attempt+1))
+
 def timestamp(s):
     try:
         d=datetime.fromisoformat(s.replace("Z","+00:00")) if "T" in s else parsedate_to_datetime(s)
@@ -74,8 +85,32 @@ def classify(row):
         ("会見","記者会見",["会見"]),
         ("PL学園","教育・社会",["教育"])]:
         if re.search(pattern,row["title"]):row.update(topic=topic,tags=tags);break
+def validate(data, original):
+    # Only content entries and per-source status may be changed by this updater.
+    for key in set(data)|set(original):
+        if key not in ("entries","sync","syncModes") and data.get(key)!=original.get(key):
+            raise ValueError("Protected configuration changed")
+    seen=set()
+    for e in data["entries"]:
+        m=e.get("media"); i=e.get("id","")
+        expected=("https://www.youtube.com/watch?v="+i if m=="YouTube" and re.fullmatch(r"[A-Za-z0-9_-]{11}",i) else
+                  "https://note.com/hanedayukimasa/n/"+i if m=="note" and re.fullmatch(r"n[0-9a-f]+",i) else None)
+        if not expected or e.get("url")!=expected or (m,i) in seen:
+            raise ValueError("Unapproved or duplicate entry")
+        seen.add((m,i))
+        if m=="YouTube" and e.get("video")!=i: raise ValueError("Invalid video ID")
+        if e.get("image"):
+            u=urlsplit(e["image"])
+            if u.scheme!="https" or u.hostname not in ("assets.st-note.com","note-cdn.imgix.net","d2l930y2yx77uc.cloudfront.net") or u.username or u.password or u.port:
+                raise ValueError("Unapproved image")
+        for key in ("title","topic","tags"):
+            if re.search(r"LAN専用|内部業務|閲覧システム|字幕検索|https?://|192\\.168\\.|127\\.0\\.0\\.1|localhost|/share/",json.dumps(e.get(key),ensure_ascii=False),re.I):
+                raise ValueError("Restricted metadata")
+    if any((e["media"],e["id"]) not in seen for e in original["entries"]):
+        raise ValueError("Unexpected deletion")
+
 def main():
-    p=Path("content.js");original=p.read_text(encoding="utf-8");data=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"))
+    p=Path("content.js");original=p.read_text(encoding="utf-8");baseline=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"));data=json.loads(json.dumps(baseline))
     existing={(e["media"],e["id"]):e for e in data["entries"]}
     ok=0
     status=data.setdefault('sync',{})
@@ -85,7 +120,7 @@ def main():
         except Exception as e: print(media,"FAILED",type(e).__name__);continue
         ok+=1
         status[media]=datetime.now(timezone.utc).isoformat()
-        modes[media]='automatic' if os.getenv('GITHUB_ACTIONS')=='true' else 'manual'
+        modes[media]='automatic' if os.getenv('GITHUB_EVENT_NAME')=='schedule' else 'manual'
         for row in rows:
             key=(media,row["id"])
             if key in existing: existing[key].update({k:row[k] for k in ("title","url","date","publishedAt")})
@@ -95,6 +130,8 @@ def main():
     data["entries"]=list(existing.values())
     missing=[e for e in sorted(data["entries"],key=lambda e:e.get("date") or "",reverse=True) if e["media"]=="note" and not e.get("image")][:5]
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(preview,missing))
-    if data!=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";")):
+    validate(data,baseline)
+    print('Validated entries',len(data['entries']))
+    if data!=baseline:
         tmp=p.with_suffix(".tmp");tmp.write_text("window.PORTAL_DATA="+json.dumps(data,ensure_ascii=False,indent=2)+";\n",encoding="utf-8");tmp.replace(p)
 if __name__=="__main__": main()

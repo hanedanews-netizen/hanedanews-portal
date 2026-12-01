@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const data=window.PORTAL_DATA,entries=data.entries;
- const sorted=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const sorted=[...entries].sort((a,b)=>(b.publishedAt||b.date||'').localeCompare(a.publishedAt||a.date||''));
  const node=(tag,t,c)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(c)n.className=c;return n};
  const href=(e,t)=>{const a=node('a',t);a.href=e.url;return a};
  const valid=e=>e&&((e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)||(e.media==='YouTube'&&/^[A-Za-z0-9_-]{11}$/.test(e.id)&&e.url==='https://www.youtube.com/watch?v='+e.id));
@@ -21,7 +21,14 @@
  const headlines=document.getElementById('editorHeadlines');
  for(const e of rows.filter(e=>e.id!==pick?.id).slice(0,5)){const a=node('article','','headline'),h=node('h3');h.append(href(e,e.title));a.append(meta(e),h);headlines.append(a)}
  for(const [m,id] of [['note','latestArticles'],['YouTube','latestVideos']])for(const e of rows.filter(e=>e.media===m).slice(0,4))document.getElementById(id).append(tile(e));
- document.getElementById('editorialStatus').textContent='登録済みの公開情報から表示しています。公開日順で表示し、配信状況は公式チャンネルで確認できます。';
+ const status=document.getElementById('editorialStatus');
+ status.textContent=['YouTube','note'].map(m=>{const t=data.sync?.[m];return m+'：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST 最終取得成功':'定期取得成功日時未確認')}).join(' ｜ ');
+ const topics=document.getElementById('editorialTopics');
+ if(topics)for(const name of ['個人情報管理','新空港線','2連ポスター','コンビニ交付','議会・AI','選挙・政治活動','記者会見','教育・社会']){
+ const subset=rows.filter(e=>e.topic===name);if(!subset.length)continue;
+ const c=node('article','','card cardbody'),h=node('h3'),a=node('a',name+'（'+subset.length+'件）');a.href='?topic='+encodeURIComponent(name)+'#feed';h.append(a);c.append(h);
+ for(const item of subset.slice(0,2))c.append(href(item,item.title));topics.append(c);
+ }
  const options=document.getElementById('searchOptions');const q=new URLSearchParams(location.search);if(q.size)options.open=true;
  for(const a of document.querySelectorAll('[data-feed-media]'))a.addEventListener('click',()=>{const b=[...document.getElementById('tabs').children].find(b=>b.dataset.media===a.dataset.feedMedia);if(b)b.click()});
 })();

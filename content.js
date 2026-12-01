@@ -554,7 +554,8 @@ window.PORTAL_DATA={
         "議会",
         "AI"
       ],
-      "topic": "議会・AI"
+      "topic": "議会・AI",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/8082a282c516e19a36d204242bd9dc7126d615ae.png"
     },
     {
       "id": "n634449533435",
@@ -565,7 +566,8 @@ window.PORTAL_DATA={
       "date": "2026-11-18",
       "publishedAt": "2026-11-17T23:46:10.000Z",
       "tags": [],
-      "topic": "未分類"
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/7e89269acfa12e43b9783aa5c16575e34dcc0117.png"
     },
     {
       "id": "ne7ee53b65410",
@@ -576,7 +578,8 @@ window.PORTAL_DATA={
       "date": "2026-11-18",
       "publishedAt": "2026-11-17T18:59:17.000Z",
       "tags": [],
-      "topic": "未分類"
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/f203257c60a3d3f2a6f4cfe3c7118b002101b9c0.png"
     },
     {
       "id": "n1dc75e1ca37f",
@@ -590,7 +593,8 @@ window.PORTAL_DATA={
         "交通",
         "大田区"
       ],
-      "topic": "新空港線"
+      "topic": "新空港線",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/0d9c56e3150d9cd607b9790645c707f08c9e7011.png"
     },
     {
       "id": "n128fac891274",
@@ -604,7 +608,8 @@ window.PORTAL_DATA={
         "交通",
         "大田区"
       ],
-      "topic": "新空港線"
+      "topic": "新空港線",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/de06dfcee4bd27a31979b683339339bb68792e86.png"
     },
     {
       "id": "nd6f1bccd2dac",
@@ -737,8 +742,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-01T06:13:16.753070+00:00",
-    "note": "2026-12-01T06:13:16.783815+00:00"
+    "YouTube": "2026-12-01T06:14:33.211123+00:00",
+    "note": "2026-12-01T06:14:33.255055+00:00"
   },
-  "syncMode": "manual"
+  "syncMode": "manual",
+  "syncModes": {
+    "note": "manual",
+    "YouTube": "manual"
+  }
 };

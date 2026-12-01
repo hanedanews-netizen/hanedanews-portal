@@ -1,6 +1,11 @@
 name: Sync public media feeds
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-feeds.yml'
+      - 'scripts/sync_feeds.py'
   schedule:
     - cron: '3,18,33,48 * * * *'
 permissions:
@@ -14,7 +19,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/sync_feeds.py
+      - name: Validate and refresh public feed data
+        run: |
+          python3 -m py_compile scripts/sync_feeds.py
+          python3 scripts/sync_feeds.py
+          git diff --stat
       - name: Check public live broadcasts
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

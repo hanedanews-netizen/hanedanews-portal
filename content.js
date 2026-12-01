@@ -46,7 +46,8 @@ window.PORTAL_DATA={
         "大田区"
       ],
       "topic": "新空港線",
-      "publishedAt": "2026-10-01T02:09:03.000Z"
+      "publishedAt": "2026-10-01T02:09:03.000Z",
+      "image": "https://assets.st-note.com/production/uploads/images/319471390/rectangle_large_type_2_b4dd0ac523ec806820d6be0fd016301e.jpeg?fit=bounds&quality=85&width=1280"
     },
     {
       "id": "n86ff1a942838",
@@ -75,7 +76,7 @@ window.PORTAL_DATA={
         "AI"
       ],
       "topic": "議会・AI",
-      "publishedAt": "2026-11-18T14:43:40.000Z",
+      "publishedAt": "2026-11-18T14:43:40+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/59f74329e5d404b0f411a69a4285d6e126382725.png"
     },
     {
@@ -90,7 +91,7 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "publishedAt": "2026-11-20T14:15:45.000Z",
+      "publishedAt": "2026-11-20T14:15:45+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/c1edf1c17fda6f543ca92db6c4d3c66d97ad7a84.png"
     },
     {
@@ -245,17 +246,17 @@ window.PORTAL_DATA={
         "社会"
       ],
       "topic": "教育・社会",
-      "publishedAt": "2026-11-28T16:01:37.000Z",
+      "publishedAt": "2026-11-28T16:01:37+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/334322ab84d6ebbb46f9385fba0bcd0fe5275b96.png"
     },
     {
       "id": "ihmuKJx3Y7E",
       "media": "YouTube",
       "kind": "動画",
-      "title": "小林洋子　小平市長定例会見　２０２６年１１月１９日　AI字幕入り版",
+      "title": "小林洋子 小平市長定例会見 ２０２６年１１月１９日 AI字幕入り版",
       "url": "https://www.youtube.com/watch?v=ihmuKJx3Y7E",
       "date": "2026-11-24",
-      "publishedAt": "2026-11-24T09:21:52.000Z",
+      "publishedAt": "2026-11-24T09:21:52+00:00",
       "tags": [
         "会見"
       ],
@@ -266,10 +267,10 @@ window.PORTAL_DATA={
       "id": "aOwLqJnvV0U",
       "media": "YouTube",
       "kind": "動画",
-      "title": "山下こういち　街頭演説　大森駅西口",
+      "title": "山下こういち 街頭演説 大森駅西口",
       "url": "https://www.youtube.com/watch?v=aOwLqJnvV0U",
       "date": "2026-11-24",
-      "publishedAt": "2026-11-23T20:51:08.000Z",
+      "publishedAt": "2026-11-23T20:51:08+00:00",
       "tags": [
         "選挙"
       ],
@@ -280,10 +281,10 @@ window.PORTAL_DATA={
       "id": "SdgtwHvfgdk",
       "media": "YouTube",
       "kind": "動画",
-      "title": "浜田けんたろう　街頭演説　大井町駅前　ライブ配信‼️",
+      "title": "浜田けんたろう 街頭演説 大井町駅前 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=SdgtwHvfgdk",
       "date": "2026-11-24",
-      "publishedAt": "2026-11-23T19:36:39.000Z",
+      "publishedAt": "2026-11-23T19:36:39+00:00",
       "tags": [
         "選挙"
       ],
@@ -294,10 +295,10 @@ window.PORTAL_DATA={
       "id": "dpwOPlX11c0",
       "media": "YouTube",
       "kind": "動画",
-      "title": "鈴木晶雅　大田区長の『事務所』看板が撤去されました ― 蒲田本町・現地報告",
+      "title": "鈴木晶雅 大田区長の『事務所』看板が撤去されました ― 蒲田本町・現地報告",
       "url": "https://www.youtube.com/watch?v=dpwOPlX11c0",
       "date": "2026-11-20",
-      "publishedAt": "2026-11-20T11:45:08.000Z",
+      "publishedAt": "2026-11-20T11:45:08+00:00",
       "tags": [],
       "topic": "未分類",
       "video": "dpwOPlX11c0"
@@ -306,10 +307,10 @@ window.PORTAL_DATA={
       "id": "Tl94AYvLFoo",
       "media": "YouTube",
       "kind": "動画",
-      "title": "小林洋子　小平市長定例記者会見　２０２６年１１月１９日　速報版",
+      "title": "小林洋子 小平市長定例記者会見 ２０２６年１１月１９日 速報版",
       "url": "https://www.youtube.com/watch?v=Tl94AYvLFoo",
       "date": "2026-11-19",
-      "publishedAt": "2026-11-19T08:03:38.000Z",
+      "publishedAt": "2026-11-19T08:03:38+00:00",
       "tags": [
         "会見"
       ],
@@ -320,10 +321,10 @@ window.PORTAL_DATA={
       "id": "WLzJYoEaC1w",
       "media": "YouTube",
       "kind": "動画",
-      "title": "森沢きょうこ　品川区長　就任記者会見　ライブ配信‼️",
+      "title": "森沢きょうこ 品川区長 就任記者会見 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=WLzJYoEaC1w",
       "date": "2026-11-17",
-      "publishedAt": "2026-11-17T14:08:53.000Z",
+      "publishedAt": "2026-11-17T14:08:53+00:00",
       "tags": [
         "会見"
       ],
@@ -334,10 +335,10 @@ window.PORTAL_DATA={
       "id": "3LFoTmbExC0",
       "media": "YouTube",
       "kind": "動画",
-      "title": "森沢きょうこ　品川区長　2期目　初登庁　ライブ配信‼️",
+      "title": "森沢きょうこ 品川区長 2期目 初登庁 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=3LFoTmbExC0",
       "date": "2026-11-17",
-      "publishedAt": "2026-11-17T00:45:45.000Z",
+      "publishedAt": "2026-11-17T00:45:45+00:00",
       "tags": [],
       "topic": "未分類",
       "video": "3LFoTmbExC0"
@@ -349,7 +350,7 @@ window.PORTAL_DATA={
       "title": "竹谷とし子参議院議員の２連ポスターを探しています。同日同時刻開始の４会場で演説予定。",
       "url": "https://www.youtube.com/watch?v=4OtApGDyscU",
       "date": "2026-11-17",
-      "publishedAt": "2026-11-16T15:08:10.000Z",
+      "publishedAt": "2026-11-16T15:08:10+00:00",
       "tags": [
         "選挙",
         "調査報道"
@@ -361,10 +362,10 @@ window.PORTAL_DATA={
       "id": "5cusbSP1q_A",
       "media": "YouTube",
       "kind": "動画",
-      "title": "黒田あさひ　新宿区長候補　街頭演説　ライブ配信‼️",
+      "title": "黒田あさひ 新宿区長候補 街頭演説 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=5cusbSP1q_A",
       "date": "2026-11-15",
-      "publishedAt": "2026-11-14T21:23:27.000Z",
+      "publishedAt": "2026-11-14T21:23:27+00:00",
       "tags": [
         "選挙"
       ],
@@ -375,10 +376,10 @@ window.PORTAL_DATA={
       "id": "t0ewhsGYRN8",
       "media": "YouTube",
       "kind": "動画",
-      "title": "吉住健一新宿区長選挙　街頭演説　ライブ配信‼️",
+      "title": "吉住健一新宿区長選挙 街頭演説 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=t0ewhsGYRN8",
       "date": "2026-11-15",
-      "publishedAt": "2026-11-14T20:29:34.000Z",
+      "publishedAt": "2026-11-14T20:29:34+00:00",
       "tags": [
         "選挙"
       ],
@@ -389,10 +390,10 @@ window.PORTAL_DATA={
       "id": "qqYSxpLImms",
       "media": "YouTube",
       "kind": "動画",
-      "title": "浜田けんたろう　品川区長選挙　街頭演説　武蔵小山駅前　ライブ配信中‼️",
+      "title": "浜田けんたろう 品川区長選挙 街頭演説 武蔵小山駅前 ライブ配信中‼️",
       "url": "https://www.youtube.com/watch?v=qqYSxpLImms",
       "date": "2026-11-15",
-      "publishedAt": "2026-11-14T17:49:10.000Z",
+      "publishedAt": "2026-11-14T17:49:10+00:00",
       "tags": [
         "選挙"
       ],
@@ -403,10 +404,10 @@ window.PORTAL_DATA={
       "id": "eoSlr-Crm54",
       "media": "YouTube",
       "kind": "動画",
-      "title": "吉住健一　新宿区長選挙　マイク納め　選挙事務所前　２０２６年１１月１４日",
+      "title": "吉住健一 新宿区長選挙 マイク納め 選挙事務所前 ２０２６年１１月１４日",
       "url": "https://www.youtube.com/watch?v=eoSlr-Crm54",
       "date": "2026-11-14",
-      "publishedAt": "2026-11-14T14:38:00.000Z",
+      "publishedAt": "2026-11-14T14:38:00+00:00",
       "tags": [
         "選挙"
       ],
@@ -417,10 +418,10 @@ window.PORTAL_DATA={
       "id": "3uBnfg5uniM",
       "media": "YouTube",
       "kind": "動画",
-      "title": "黒田あさひ　インタビュー　新宿区外居住について",
+      "title": "黒田あさひ インタビュー 新宿区外居住について",
       "url": "https://www.youtube.com/watch?v=3uBnfg5uniM",
       "date": "2026-11-14",
-      "publishedAt": "2026-11-14T14:36:13.000Z",
+      "publishedAt": "2026-11-14T14:36:13+00:00",
       "tags": [],
       "topic": "未分類",
       "video": "3uBnfg5uniM"
@@ -429,10 +430,10 @@ window.PORTAL_DATA={
       "id": "Dwiyw72pBFE",
       "media": "YouTube",
       "kind": "動画",
-      "title": "浜田けんたろう　品川区長選挙　街頭演説　武蔵小山駅前　２０２６年１１月１４日",
+      "title": "浜田けんたろう 品川区長選挙 街頭演説 武蔵小山駅前 ２０２６年１１月１４日",
       "url": "https://www.youtube.com/watch?v=Dwiyw72pBFE",
       "date": "2026-11-14",
-      "publishedAt": "2026-11-14T14:15:05.000Z",
+      "publishedAt": "2026-11-14T14:15:05+00:00",
       "tags": [
         "選挙"
       ],
@@ -443,10 +444,10 @@ window.PORTAL_DATA={
       "id": "LDy4_pI7Y_M",
       "media": "YouTube",
       "kind": "動画",
-      "title": "黒田あさひ　新宿区長選挙　四谷三丁目駅前　街頭演説　２０２６年１１月１４日",
+      "title": "黒田あさひ 新宿区長選挙 四谷三丁目駅前 街頭演説 ２０２６年１１月１４日",
       "url": "https://www.youtube.com/watch?v=LDy4_pI7Y_M",
       "date": "2026-11-14",
-      "publishedAt": "2026-11-14T14:09:41.000Z",
+      "publishedAt": "2026-11-14T14:09:41+00:00",
       "tags": [
         "選挙"
       ],
@@ -457,10 +458,10 @@ window.PORTAL_DATA={
       "id": "n62f87d1f5466",
       "media": "note",
       "kind": "記事",
-      "title": "〖第1報〗556人の個人情報漏えい懸念、大田区民プラザ　区は情報管理を「区と同程度」と評価、事故から3か月",
+      "title": "〖第1報〗556人の個人情報漏えい懸念、大田区民プラザ 区は情報管理を「区と同程度」と評価、事故から3か月",
       "url": "https://note.com/hanedayukimasa/n/n62f87d1f5466",
       "date": "2026-11-29",
-      "publishedAt": "2026-11-28T17:13:39.000Z",
+      "publishedAt": "2026-11-28T17:13:39+00:00",
       "tags": [
         "大田区",
         "調査報道"
@@ -472,10 +473,10 @@ window.PORTAL_DATA={
       "id": "n966301d0c8af",
       "media": "note",
       "kind": "記事",
-      "title": "【第1報】佐川急便の情報流出懸念、大田区の犬の登録関連情報1,191件も対象　秋田市は13日早く公表、区の対応とその後を追う",
+      "title": "【第1報】佐川急便の情報流出懸念、大田区の犬の登録関連情報1,191件も対象 秋田市は13日早く公表、区の対応とその後を追う",
       "url": "https://note.com/hanedayukimasa/n/n966301d0c8af",
       "date": "2026-11-25",
-      "publishedAt": "2026-11-25T09:19:37.000Z",
+      "publishedAt": "2026-11-25T09:19:37+00:00",
       "tags": [
         "大田区",
         "調査報道"
@@ -487,10 +488,10 @@ window.PORTAL_DATA={
       "id": "n4cb42ba0e416",
       "media": "note",
       "kind": "記事",
-      "title": "【第1報】最大100万人の情報流出懸念、大田区立伊豆高原学園も対象　事業者は最終報告、学園の69件はどうなった？",
+      "title": "【第1報】最大100万人の情報流出懸念、大田区立伊豆高原学園も対象 事業者は最終報告、学園の69件はどうなった？",
       "url": "https://note.com/hanedayukimasa/n/n4cb42ba0e416",
       "date": "2026-11-25",
-      "publishedAt": "2026-11-25T01:43:51.000Z",
+      "publishedAt": "2026-11-25T01:43:51+00:00",
       "tags": [
         "大田区",
         "調査報道"
@@ -505,7 +506,7 @@ window.PORTAL_DATA={
       "title": "【訂正・続報】大田区のコンビニ交付停止は本当に「予防的措置」だったのか？ 山形市では原因判明・改修済み、区の停止判断に残る疑問",
       "url": "https://note.com/hanedayukimasa/n/n81f85b62ff2c",
       "date": "2026-11-25",
-      "publishedAt": "2026-11-25T00:56:08.000Z",
+      "publishedAt": "2026-11-25T00:56:08+00:00",
       "tags": [
         "大田区",
         "行政"
@@ -517,10 +518,10 @@ window.PORTAL_DATA={
       "id": "na8e3650a7cc9",
       "media": "note",
       "kind": "記事",
-      "title": "国民民主党、地方選候補38人を発表　埼玉16人・東京4人・神奈川5人、千葉は今回ゼロ",
+      "title": "国民民主党、地方選候補38人を発表 埼玉16人・東京4人・神奈川5人、千葉は今回ゼロ",
       "url": "https://note.com/hanedayukimasa/n/na8e3650a7cc9",
       "date": "2026-11-20",
-      "publishedAt": "2026-11-20T03:03:18.000Z",
+      "publishedAt": "2026-11-20T03:03:18+00:00",
       "tags": [
         "選挙"
       ],
@@ -531,10 +532,10 @@ window.PORTAL_DATA={
       "id": "n42b9c09f499c",
       "media": "note",
       "kind": "記事",
-      "title": "【独自取材】大田区、住民票などのコンビニ交付停止　山形市の誤交付受け「予防的措置」と説明も、全国各地でシステム障害",
+      "title": "【独自取材】大田区、住民票などのコンビニ交付停止 山形市の誤交付受け「予防的措置」と説明も、全国各地でシステム障害",
       "url": "https://note.com/hanedayukimasa/n/n42b9c09f499c",
       "date": "2026-11-20",
-      "publishedAt": "2026-11-20T02:43:19.000Z",
+      "publishedAt": "2026-11-20T02:43:19+00:00",
       "tags": [
         "大田区",
         "行政"
@@ -549,7 +550,7 @@ window.PORTAL_DATA={
       "title": "全国約1,700の市区町村議会の仕事はAIで減らせるか？ ChatGPTで「陳情文書表」を自動作成してみた",
       "url": "https://note.com/hanedayukimasa/n/ne2777352b7ff",
       "date": "2026-11-18",
-      "publishedAt": "2026-11-18T06:04:08.000Z",
+      "publishedAt": "2026-11-18T06:04:08+00:00",
       "tags": [
         "議会",
         "AI"
@@ -564,7 +565,7 @@ window.PORTAL_DATA={
       "title": "面積は2.7倍、町会の数はほぼ同じ ― 大田区218、品川区201という不思議",
       "url": "https://note.com/hanedayukimasa/n/n634449533435",
       "date": "2026-11-18",
-      "publishedAt": "2026-11-17T23:46:10.000Z",
+      "publishedAt": "2026-11-17T23:46:10+00:00",
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/7e89269acfa12e43b9783aa5c16575e34dcc0117.png"
@@ -576,7 +577,7 @@ window.PORTAL_DATA={
       "title": "「1日持つ」はずだった ― すぎ丸EVバス、165kmの購入条件があっても途中充電へ減便提案、追加予算2,101万6千円、来年度以降の費用も ― 杉並区への独自取材で検証",
       "url": "https://note.com/hanedayukimasa/n/ne7ee53b65410",
       "date": "2026-11-18",
-      "publishedAt": "2026-11-17T18:59:17.000Z",
+      "publishedAt": "2026-11-17T18:59:17+00:00",
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/f203257c60a3d3f2a6f4cfe3c7118b002101b9c0.png"
@@ -603,7 +604,7 @@ window.PORTAL_DATA={
       "title": "線路の幅368mmの壁 ― 蒲蒲線・第2期がまだ決まらない理由",
       "url": "https://note.com/hanedayukimasa/n/n128fac891274",
       "date": "2026-11-04",
-      "publishedAt": "2026-11-04T08:11:43.000Z",
+      "publishedAt": "2026-11-04T08:11:43+00:00",
       "tags": [
         "交通",
         "大田区"
@@ -620,18 +621,20 @@ window.PORTAL_DATA={
       "date": "2026-11-03",
       "publishedAt": "2026-11-02T19:34:02.000Z",
       "tags": [],
-      "topic": "未分類"
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/0d9fe9b7e4fd89f36d0037daa409c46986310bc7.png"
     },
     {
       "id": "ncffed2ed3349",
       "media": "note",
       "kind": "記事",
-      "title": "大田区の公共施設工事で「分割発注」の疑いを指摘する住民監査請求　10月30日に意見陳述を実施",
+      "title": "大田区の公共施設工事で「分割発注」の疑いを指摘する住民監査請求 10月30日に意見陳述を実施",
       "url": "https://note.com/hanedayukimasa/n/ncffed2ed3349",
       "date": "2026-11-02",
-      "publishedAt": "2026-11-02T08:29:13.000Z",
+      "publishedAt": "2026-11-02T08:29:13+00:00",
       "tags": [],
-      "topic": "未分類"
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/602d408e63f83cef8a381dc4b565ff9d954d7f48.png"
     },
     {
       "id": "n290f1f3cdae8",
@@ -640,12 +643,13 @@ window.PORTAL_DATA={
       "title": "新空港線（蒲蒲線）に関するリンク集",
       "url": "https://note.com/hanedayukimasa/n/n290f1f3cdae8",
       "date": "2026-11-02",
-      "publishedAt": "2026-11-02T06:16:00.000Z",
+      "publishedAt": "2026-11-02T06:16:00+00:00",
       "tags": [
         "交通",
         "大田区"
       ],
-      "topic": "新空港線"
+      "topic": "新空港線",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/f70692ecbf94205225e368735324e294350e9cd4.png"
     },
     {
       "id": "nf1f40984785a",
@@ -654,12 +658,13 @@ window.PORTAL_DATA={
       "title": "大田区で進む新空港線（蒲蒲線）に、反対・慎重な人たちは何を問題にしているのか",
       "url": "https://note.com/hanedayukimasa/n/nf1f40984785a",
       "date": "2026-11-02",
-      "publishedAt": "2026-11-02T05:47:29.000Z",
+      "publishedAt": "2026-11-02T05:47:29+00:00",
       "tags": [
         "交通",
         "大田区"
       ],
-      "topic": "新空港線"
+      "topic": "新空港線",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/2ccdfb1b822eb388ab22b59384487fde30daa108.png"
     },
     {
       "id": "n2c3243f7ab74",
@@ -668,7 +673,7 @@ window.PORTAL_DATA={
       "title": "東京都議会議員選挙立候補に関連する書類紹介",
       "url": "https://note.com/hanedayukimasa/n/n2c3243f7ab74",
       "date": "2021-06-11",
-      "publishedAt": "2021-06-11T03:38:48.000Z",
+      "publishedAt": "2021-06-11T03:38:48+00:00",
       "tags": [
         "選挙"
       ],
@@ -742,8 +747,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-01T06:14:33.211123+00:00",
-    "note": "2026-12-01T06:14:33.255055+00:00"
+    "YouTube": "2026-12-01T09:32:29.177505+00:00",
+    "note": "2026-12-01T09:32:29.567149+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

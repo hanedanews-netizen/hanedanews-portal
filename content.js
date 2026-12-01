@@ -677,7 +677,8 @@ window.PORTAL_DATA={
       "tags": [
         "選挙"
       ],
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/assets/default/default_profile_3-39088fff430aa9ec11d6e2a385dbcad45c8b79bde6c0c9ded10cd7abb960174f.png"
     },
     {
       "id": "nf7b0e1f2f93b",
@@ -690,7 +691,8 @@ window.PORTAL_DATA={
       "tags": [
         "選挙"
       ],
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/assets/default/default_profile_3-39088fff430aa9ec11d6e2a385dbcad45c8b79bde6c0c9ded10cd7abb960174f.png"
     },
     {
       "id": "n6dad553da754",
@@ -703,7 +705,8 @@ window.PORTAL_DATA={
       "tags": [
         "選挙"
       ],
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "image": "https://assets.st-note.com/production/uploads/images/42590975/picture_pc_79ba8944121b61155c1a6028b275e761.jpg"
     },
     {
       "id": "n2152e56e1a30",
@@ -716,7 +719,8 @@ window.PORTAL_DATA={
       "tags": [
         "選挙"
       ],
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "image": "https://assets.st-note.com/production/uploads/images/42587213/picture_pc_c9a3ba764241fc96ea1e6715b3d84e30.jpg"
     },
     {
       "id": "n5f12979fa208",
@@ -727,7 +731,8 @@ window.PORTAL_DATA={
       "date": "2021-01-05",
       "publishedAt": "2021-01-05T00:27:06.000Z",
       "tags": [],
-      "topic": "未分類"
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/assets/default/default_profile_3-39088fff430aa9ec11d6e2a385dbcad45c8b79bde6c0c9ded10cd7abb960174f.png"
     }
   ],
   "projects": [
@@ -747,8 +752,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-01T09:32:29.177505+00:00",
-    "note": "2026-12-01T09:32:29.567149+00:00"
+    "YouTube": "2026-12-01T11:14:49.884812+00:00",
+    "note": "2026-12-01T11:14:50.645597+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

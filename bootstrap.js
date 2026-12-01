@@ -11,5 +11,5 @@
  const valid=fresh.entries.filter(e=>typeof e.title==='string'&&Array.isArray(e.tags)&&typeof e.topic==='string'&&((e.media==='YouTube'&&/^[\w-]{11}$/.test(e.id)&&e.video===e.id&&e.url==='https://www.youtube.com/watch?v='+e.id)||(e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)));
  if(valid.length>=d.entries.length)d.entries=valid;
  }catch(e){console.warn('Using bundled feed snapshot');}
- const script=document.createElement('script');script.src='app.js';document.body.append(script);
+ const script=document.createElement('script');script.src='app.js';script.onload=()=>{if(!document.getElementById('editorLead'))return;const e=document.createElement('script');e.src='editorial.js';document.body.append(e);};document.body.append(script);
 })();

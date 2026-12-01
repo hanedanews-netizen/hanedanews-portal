@@ -60,7 +60,8 @@ window.PORTAL_DATA={
         "調査報道"
       ],
       "topic": "2連ポスター",
-      "publishedAt": "2026-11-12T01:45:46.000Z"
+      "publishedAt": "2026-11-12T01:45:46.000Z",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/329419455450b10c4cacec3a7c2f6b12f283f017.png"
     },
     {
       "id": "n64b14fc0dd12",
@@ -242,7 +243,8 @@ window.PORTAL_DATA={
         "社会"
       ],
       "topic": "教育・社会",
-      "publishedAt": "2026-11-28T16:01:37.000Z"
+      "publishedAt": "2026-11-28T16:01:37.000Z",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/334322ab84d6ebbb46f9385fba0bcd0fe5275b96.png"
     },
     {
       "id": "ihmuKJx3Y7E",
@@ -461,7 +463,8 @@ window.PORTAL_DATA={
         "大田区",
         "調査報道"
       ],
-      "topic": "個人情報管理"
+      "topic": "個人情報管理",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/dc15cd2e61cc956b0271fc118dfa718318638be3.png"
     },
     {
       "id": "n966301d0c8af",
@@ -475,7 +478,8 @@ window.PORTAL_DATA={
         "大田区",
         "調査報道"
       ],
-      "topic": "個人情報管理"
+      "topic": "個人情報管理",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/ccc3263ff800cbed3c2ca667c7b1e990970a07e9.png"
     },
     {
       "id": "n4cb42ba0e416",
@@ -489,7 +493,8 @@ window.PORTAL_DATA={
         "大田区",
         "調査報道"
       ],
-      "topic": "個人情報管理"
+      "topic": "個人情報管理",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/1dffd8cf6348cdcc0ec730cebae36fc3e24a3e5b.png"
     },
     {
       "id": "n81f85b62ff2c",

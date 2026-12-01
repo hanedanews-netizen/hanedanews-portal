@@ -1,0 +1,61 @@
+import json,re,urllib.request,xml.etree.ElementTree as ET
+from pathlib import Path
+from datetime import datetime,timezone,timedelta
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
+CHANNEL="UCZAzKqO5n_NgQMTbzzoE5Fw"
+FEEDS={"YouTube":"https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL,"note":"https://note.com/hanedayukimasa/rss"}
+ATOM="{http://www.w3.org/2005/Atom}"
+YT="{http://www.youtube.com/xml/schemas/2015}"
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"HanedaNewsPortal RSS reader/1.0"}),timeout=25) as r:
+        data=r.read(2000001)
+        if len(data)>2000000 or urlsplit(r.url).hostname!=urlsplit(url).hostname: raise ValueError("Unexpected feed")
+        if b"<!DOCTYPE" in data.upper(): raise ValueError("Unexpected XML")
+        return ET.fromstring(data)
+def date(s):
+    try:
+        d=datetime.fromisoformat(s.replace("Z","+00:00")) if "T" in s else parsedate_to_datetime(s)
+        return d.astimezone(timezone(timedelta(hours=9))).date().isoformat()
+    except (ValueError,TypeError,AttributeError): return None
+def parse(root,media):
+    rows=[]
+    for item in root.findall(ATOM+"entry") if media=="YouTube" else root.findall("./channel/item"):
+        if media=="YouTube":
+            ident=item.findtext(YT+"videoId","")
+            if item.findtext(YT+"channelId")!=CHANNEL or not re.fullmatch(r"[\w-]{11}",ident,flags=re.ASCII): continue
+            url="https://www.youtube.com/watch?v="+ident
+            title=item.findtext(ATOM+"title","")
+            day=date(item.findtext(ATOM+"published",""))
+        else:
+            url=item.findtext("link","").strip()
+            m=re.fullmatch(r"https://note\.com/hanedayukimasa/n/(n[0-9a-f]+)(?:\?.*)?",url)
+            if not m: continue
+            ident=m[1];url="https://note.com/hanedayukimasa/n/"+ident
+            title=item.findtext("title","");day=date(item.findtext("pubDate",""))
+        title=" ".join(title.split())[:500]
+        if not title or not day: continue
+        if re.search(r"LAN専用|内部業務専用|独自YouTube動画閲覧システム|議会動画.{0,5}字幕検索|192\.168\.\d+\.\d+|localhost|127\.0\.0\.1|/share/",title,re.I): continue
+        row=dict(id=ident,media=media,kind="動画" if media=="YouTube" else "記事",title=title,url=url,date=day,tags=[],topic="未分類")
+        if media=="YouTube": row["video"]=ident
+        rows.append(row)
+    if not rows: raise ValueError("No valid feed entries")
+    return rows
+def main():
+    p=Path("content.js");original=p.read_text(encoding="utf-8");data=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"))
+    existing={(e["media"],e["id"]):e for e in data["entries"]}
+    ok=0
+    for media,url in FEEDS.items():
+        try: rows=parse(fetch(url),media)
+        except Exception as e: print(media,"FAILED",type(e).__name__);continue
+        ok+=1
+        for row in rows:
+            key=(media,row["id"])
+            if key in existing: existing[key].update({k:row[k] for k in ("title","url","date")})
+            else: existing[key]=row
+        print(media,"valid entries",len(rows))
+    if not ok: raise SystemExit("No feed succeeded; existing content preserved")
+    data["entries"]=list(existing.values())
+    if data!=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";")):
+        tmp=p.with_suffix(".tmp");tmp.write_text("window.PORTAL_DATA="+json.dumps(data,ensure_ascii=False,indent=2)+";\n",encoding="utf-8");tmp.replace(p)
+if __name__=="__main__": main()

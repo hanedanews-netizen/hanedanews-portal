@@ -3,6 +3,8 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
 CHANNEL="UCZAzKqO5n_NgQMTbzzoE5Fw"
 FEEDS={"YouTube":"https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL,"note":"https://note.com/hanedayukimasa/rss"}
 ATOM="{http://www.w3.org/2005/Atom}"
@@ -41,21 +43,53 @@ def parse(root,media):
         rows.append(row)
     if not rows: raise ValueError("No valid feed entries")
     return rows
+class Preview(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.image=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="meta" and a.get("property")=="og:image":
+            u=a.get("content","")
+            p=urlsplit(u)
+            if p.scheme=="https" and p.hostname in ("assets.st-note.com","note-cdn.imgix.net","d2l930y2yx77uc.cloudfront.net") and not p.username and not p.password:
+                self.image=u
+def preview(row):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(row["url"],headers={"User-Agent":"HanedaNewsPortal RSS reader/1.0"}),timeout=10) as r:
+            if urlsplit(r.url).hostname!="note.com": return
+            p=Preview();p.feed(r.read(1000000).decode("utf-8",errors="replace"))
+            if p.image: row["image"]=p.image
+    except Exception: pass
+def classify(row):
+    for pattern,topic,tags in [
+        ("蒲蒲線|新空港線","新空港線",["交通"]),
+        ("[２2]連ポスター","2連ポスター",["選挙","調査報道"]),
+        ("個人情報|情報流出|情報漏えい","個人情報管理",["調査報道"]),
+        ("コンビニ交付","コンビニ交付",["行政"]),
+        ("議会.*AI|陳情文書表","議会・AI",["議会","AI"]),
+        ("選挙|候補|街頭演説","選挙・政治活動",["選挙"]),
+        ("会見","記者会見",["会見"]),
+        ("PL学園","教育・社会",["教育"])]:
+        if re.search(pattern,row["title"]):row.update(topic=topic,tags=tags);break
 def main():
     p=Path("content.js");original=p.read_text(encoding="utf-8");data=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"))
     existing={(e["media"],e["id"]):e for e in data["entries"]}
     ok=0
+    status=data.setdefault('sync',{})
     for media,url in FEEDS.items():
         try: rows=parse(fetch(url),media)
         except Exception as e: print(media,"FAILED",type(e).__name__);continue
         ok+=1
+        status[media]=datetime.now(timezone.utc).isoformat()
         for row in rows:
             key=(media,row["id"])
             if key in existing: existing[key].update({k:row[k] for k in ("title","url","date")})
-            else: existing[key]=row
+            else: classify(row);existing[key]=row
         print(media,"valid entries",len(rows))
     if not ok: raise SystemExit("No feed succeeded; existing content preserved")
     data["entries"]=list(existing.values())
+    missing=[e for e in sorted(data["entries"],key=lambda e:e.get("date") or "",reverse=True) if e["media"]=="note" and not e.get("image")][:5]
+    with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(preview,missing))
     if data!=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";")):
         tmp=p.with_suffix(".tmp");tmp.write_text("window.PORTAL_DATA="+json.dumps(data,ensure_ascii=False,indent=2)+";\n",encoding="utf-8");tmp.replace(p)
 if __name__=="__main__": main()

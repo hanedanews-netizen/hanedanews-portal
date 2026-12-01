@@ -75,7 +75,8 @@ window.PORTAL_DATA={
         "AI"
       ],
       "topic": "議会・AI",
-      "publishedAt": "2026-11-18T14:43:40.000Z"
+      "publishedAt": "2026-11-18T14:43:40.000Z",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/59f74329e5d404b0f411a69a4285d6e126382725.png"
     },
     {
       "id": "nc294e5265a47",
@@ -89,7 +90,8 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "publishedAt": "2026-11-20T14:15:45.000Z"
+      "publishedAt": "2026-11-20T14:15:45.000Z",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/c1edf1c17fda6f543ca92db6c4d3c66d97ad7a84.png"
     },
     {
       "id": "m5sCaTJEZyM",
@@ -508,7 +510,8 @@ window.PORTAL_DATA={
         "大田区",
         "行政"
       ],
-      "topic": "コンビニ交付"
+      "topic": "コンビニ交付",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/24c696f848a1bbdcbde6bf9cc6557b7fc1853f6b.png"
     },
     {
       "id": "na8e3650a7cc9",
@@ -521,7 +524,8 @@ window.PORTAL_DATA={
       "tags": [
         "選挙"
       ],
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/1aa3027c7d054cdb01fe7f9738646ac99d4a921d.png"
     },
     {
       "id": "n42b9c09f499c",
@@ -535,7 +539,8 @@ window.PORTAL_DATA={
         "大田区",
         "行政"
       ],
-      "topic": "コンビニ交付"
+      "topic": "コンビニ交付",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/64d11594dbd0411bd812f267842996f6ccdb915c.png"
     },
     {
       "id": "ne2777352b7ff",
@@ -730,5 +735,10 @@ window.PORTAL_DATA={
       "visibility": "public",
       "approved": true
     }
-  ]
+  ],
+  "sync": {
+    "YouTube": "2026-12-01T06:13:16.753070+00:00",
+    "note": "2026-12-01T06:13:16.783815+00:00"
+  },
+  "syncMode": "manual"
 };

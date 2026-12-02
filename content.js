@@ -733,6 +733,60 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/assets/default/default_profile_3-39088fff430aa9ec11d6e2a385dbcad45c8b79bde6c0c9ded10cd7abb960174f.png"
+    },
+    {
+      "id": "S4ZxI6Cg_Wg",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "大田区で進む新空港線（蒲蒲線）に、反対・慎重な人たちは何を問題にしているのか note記事を動画にしました。",
+      "url": "https://www.youtube.com/watch?v=S4ZxI6Cg_Wg",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T04:00:07+00:00",
+      "tags": [
+        "交通"
+      ],
+      "topic": "新空港線",
+      "video": "S4ZxI6Cg_Wg"
+    },
+    {
+      "id": "ZTiJbvngyCo",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "内藤ゆうや立候補表明会見 世田谷新時代を創る区民の会から世田谷区長選挙への出馬要請記者会見 ２０２６年１２月１日 ４K画質版",
+      "url": "https://www.youtube.com/watch?v=ZTiJbvngyCo",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T01:00:07+00:00",
+      "tags": [
+        "選挙"
+      ],
+      "topic": "選挙・政治活動",
+      "video": "ZTiJbvngyCo"
+    },
+    {
+      "id": "GlKeEsubzt0",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "大田区議選の現状分析回 岡TV #大田区議会議員 #大田区議選2027 岡たかし ライブ配信",
+      "url": "https://www.youtube.com/watch?v=GlKeEsubzt0",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T00:48:54+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "GlKeEsubzt0"
+    },
+    {
+      "id": "keq1IkemL_s",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "内藤ゆうや立候補表明会見 世田谷新時代を創る区民の会から世田谷区長選挙への出馬要請記者会見 ２０２６年１２月１日",
+      "url": "https://www.youtube.com/watch?v=keq1IkemL_s",
+      "date": "2026-12-01",
+      "publishedAt": "2026-12-01T14:32:06+00:00",
+      "tags": [
+        "選挙"
+      ],
+      "topic": "選挙・政治活動",
+      "video": "keq1IkemL_s"
     }
   ],
   "projects": [
@@ -752,12 +806,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-01T11:14:49.884812+00:00",
-    "note": "2026-12-01T11:14:50.645597+00:00"
+    "YouTube": "2026-12-02T09:10:59.422316+00:00",
+    "note": "2026-12-02T09:10:59.997810+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "manual",
-    "YouTube": "manual"
+    "note": "automatic",
+    "YouTube": "automatic"
   }
 };

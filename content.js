@@ -787,6 +787,18 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "video": "keq1IkemL_s"
+    },
+    {
+      "id": "n6256131f9a45",
+      "media": "note",
+      "kind": "記事",
+      "title": "【第1報】維新、神奈川で現職24人を公認 前回71人擁立・36人当選 支持率と県内得票数の変化から2027年統一地方選を分析",
+      "url": "https://note.com/hanedayukimasa/n/n6256131f9a45",
+      "date": "2026-12-06",
+      "publishedAt": "2026-12-05T18:53:22+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/a920a383e958a215ff7c02ba5108721532f23519.png"
     }
   ],
   "projects": [
@@ -806,8 +818,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-05T13:43:48.902651+00:00",
-    "note": "2026-12-05T13:43:49.266999+00:00"
+    "YouTube": "2026-12-05T21:36:52.290043+00:00",
+    "note": "2026-12-05T21:36:53.008028+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

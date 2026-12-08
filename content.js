@@ -806,8 +806,8 @@ window.PORTAL_DATA={
       "kind": "動画",
       "title": "吉田健一練馬区長定例記者会見 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=i_Ylg9AvBZE",
-      "date": "2026-12-08",
-      "publishedAt": "2026-12-08T06:14:38+00:00",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-08T19:10:09+00:00",
       "tags": [
         "会見"
       ],
@@ -832,8 +832,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-08T08:42:15.887374+00:00",
-    "note": "2026-12-08T08:42:16.341140+00:00"
+    "YouTube": "2026-12-08T20:57:32.950543+00:00",
+    "note": "2026-12-08T20:57:33.500740+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

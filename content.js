@@ -813,6 +813,32 @@ window.PORTAL_DATA={
       ],
       "topic": "記者会見",
       "video": "i_Ylg9AvBZE"
+    },
+    {
+      "id": "9yJWksEXdgs",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "大田区長選に向けての懇談会 市民連合おおたの会 ２０２６年１１月３０日",
+      "url": "https://www.youtube.com/watch?v=9yJWksEXdgs",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T11:00:10+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "9yJWksEXdgs"
+    },
+    {
+      "id": "hqE4IrM3QBA",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "高際みゆき豊島区長定例記者会見 ライブ配信‼️",
+      "url": "https://www.youtube.com/watch?v=hqE4IrM3QBA",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T04:49:10+00:00",
+      "tags": [
+        "会見"
+      ],
+      "topic": "記者会見",
+      "video": "hqE4IrM3QBA"
     }
   ],
   "projects": [
@@ -832,8 +858,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-11T01:58:58.297804+00:00",
-    "note": "2026-12-11T01:58:58.595757+00:00"
+    "YouTube": "2026-12-11T18:02:18.422019+00:00",
+    "note": "2026-12-11T18:02:19.167157+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

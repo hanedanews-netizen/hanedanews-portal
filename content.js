@@ -832,13 +832,39 @@ window.PORTAL_DATA={
       "kind": "動画",
       "title": "高際みゆき豊島区長定例記者会見 ライブ配信‼️",
       "url": "https://www.youtube.com/watch?v=hqE4IrM3QBA",
-      "date": "2026-12-11",
-      "publishedAt": "2026-12-11T04:49:10+00:00",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-11T18:44:34+00:00",
       "tags": [
         "会見"
       ],
       "topic": "記者会見",
       "video": "hqE4IrM3QBA"
+    },
+    {
+      "id": "mLaA8phzoF8",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "桃野芳文世田谷区議会議員 インタビュー 世田谷区長選挙について ２０２６年１２月１２日",
+      "url": "https://www.youtube.com/watch?v=mLaA8phzoF8",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T07:00:09+00:00",
+      "tags": [
+        "選挙"
+      ],
+      "topic": "選挙・政治活動",
+      "video": "mLaA8phzoF8"
+    },
+    {
+      "id": "ZiErxAn4DT0",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "桃野 芳文世田谷区議会議員 タウンミーティング １２月１２日 成城ホール ライブ配信",
+      "url": "https://www.youtube.com/watch?v=ZiErxAn4DT0",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T01:01:38+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "ZiErxAn4DT0"
     }
   ],
   "projects": [
@@ -872,8 +898,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-11T18:02:18.422019+00:00",
-    "note": "2026-12-11T18:02:19.167157+00:00"
+    "YouTube": "2026-12-12T09:28:06.337062+00:00",
+    "note": "2026-12-12T09:28:06.776720+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

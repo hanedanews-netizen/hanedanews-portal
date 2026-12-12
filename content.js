@@ -855,6 +855,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews-netizen.github.io/gikai-converter/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "全国請願・陳情データベース（SEIGAN DB）",
+      "desc": "全国の地方議会の請願・陳情や関連議事録を検索（試験公開版）",
+      "url": "https://seigandb.github.io/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

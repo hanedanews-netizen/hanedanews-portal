@@ -2,7 +2,7 @@
 const {media,entries,projects}=window.PORTAL_DATA;
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}, link=(url,text)=>{const n=el('a',text);n.href=url;return n}, button=(text,fn)=>{const n=el('button',text);n.onclick=fn;return n};
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase();let selected='',topic='',list=false,page=1; let pageSize=8,savedOnly=false; const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}; let favorites=new Set(read('hn-favorites',[])); const say=t=>$('feedback').textContent=t;
-const approved=new Set(['https://hanedanews-netizen.github.io/political-finance/','https://hanedanews-netizen.github.io/gikai-converter/']);
+const approved=new Set(['https://hanedanews-netizen.github.io/political-finance/','https://hanedanews-netizen.github.io/gikai-converter/','https://seigandb.github.io/']);
 function selectTopic(t){topic=t;selected='';savedOnly=false;$('q').value='';$('kind').value='';$('year').value='';render();$('feed').scrollIntoView()}
 for(const m of media)$('channels').append(m.url?link(m.url,m.name+' ↗'):el('span',m.name+'（準備中）'));
 const yt=media.find(m=>m.name==='YouTube').url;for(const [path,label] of [['','チャンネル'],['/videos','通常動画'],['/shorts','ショート'],['/streams','ライブ']])$('youtubeLinks').append(link(yt+path,label+' ↗'));

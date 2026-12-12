@@ -862,6 +862,13 @@ window.PORTAL_DATA={
       "url": "https://seigandb.github.io/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "議会議事録・記載ミス候補データベース",
+      "desc": "議会議事録の誤記・脱字などの候補を検索。掲載内容は誤記の確定を意味しません。",
+      "url": "https://hanedanews-netizen.github.io/gikai-converter-lab/errcheck-view/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

@@ -72,8 +72,11 @@ def preview(row):
         with urllib.request.urlopen(urllib.request.Request(row["url"],headers={"User-Agent":"HanedaNewsPortal RSS reader/1.0"}),timeout=10) as r:
             if urlsplit(r.url).hostname!="note.com": return
             p=Preview();p.feed(r.read(1000000).decode("utf-8",errors="replace"))
-            if p.image: row["image"]=p.image
+            if p.image and not urlsplit(p.image).port:
+                row["image"]=p.image
+                return True
     except Exception: pass
+    return False
 def classify(row):
     for pattern,topic,tags in [
         ("蒲蒲線|新空港線","新空港線",["交通"]),
@@ -128,8 +131,20 @@ def main():
         print(media,"valid entries",len(rows))
     if not ok: raise SystemExit("No feed succeeded; existing content preserved")
     data["entries"]=list(existing.values())
-    missing=[e for e in sorted(data["entries"],key=lambda e:e.get("date") or "",reverse=True) if e["media"]=="note" and not e.get("image")][:5]
-    with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(preview,missing))
+    # Revalidate existing note previews as well as missing images.
+    # Refresh oldest checks first; failed requests preserve the existing image.
+    candidates=[e for e in data["entries"] if e["media"]=="note"]
+    candidates.sort(key=lambda e:(e.get("imageCheckedAt",""),e.get("id","")))
+    due=[e for e in candidates if not e.get("imageCheckedAt") or (datetime.now(timezone.utc)-datetime.fromisoformat(e["imageCheckedAt"])).total_seconds()>=86400][:30]
+    before={e["id"]:e.get("image") for e in due}
+    with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(preview,due))
+    checked=0; changed=0
+    for row,success in zip(due,results):
+        if success:
+            row["imageCheckedAt"]=datetime.now(timezone.utc).isoformat()
+            checked+=1
+            changed+=int(before[row["id"]]!=row.get("image"))
+    print("note preview refresh attempted",len(due),"succeeded",checked,"changed",changed,"failed",len(due)-checked)
     validate(data,baseline)
     print('Validated entries',len(data['entries']))
     if data!=baseline:

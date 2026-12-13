@@ -860,8 +860,8 @@ window.PORTAL_DATA={
       "kind": "動画",
       "title": "桃野 芳文世田谷区議会議員 タウンミーティング １２月１２日 成城ホール ライブ配信",
       "url": "https://www.youtube.com/watch?v=ZiErxAn4DT0",
-      "date": "2026-12-12",
-      "publishedAt": "2026-12-12T01:01:38+00:00",
+      "date": "2026-12-13",
+      "publishedAt": "2026-12-12T16:14:02+00:00",
       "tags": [],
       "topic": "未分類",
       "video": "ZiErxAn4DT0"
@@ -898,8 +898,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-12T09:28:06.337062+00:00",
-    "note": "2026-12-12T09:28:06.776720+00:00"
+    "YouTube": "2026-12-13T01:33:25.907424+00:00",
+    "note": "2026-12-13T01:33:26.370283+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

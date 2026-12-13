@@ -924,12 +924,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-13T10:08:20.630342+00:00",
-    "note": "2026-12-13T10:08:20.957864+00:00"
+    "YouTube": "2026-12-13T15:00:38.699379+00:00",
+    "note": "2026-12-13T15:00:39.100111+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "manual",
-    "YouTube": "manual"
+    "note": "automatic",
+    "YouTube": "automatic"
   }
 };

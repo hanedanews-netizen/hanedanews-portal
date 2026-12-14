@@ -11,8 +11,8 @@
  const meta=e=>node('div',e.media+' ｜ '+(e.date||'公開日未設定'),'muted');
  function cover(e){
  const a=href(e,'');a.className='cover-link';a.setAttribute('aria-label',e.title);
- if(e.media==='YouTube'){const img=node('img','','thumb');img.src='https://i.ytimg.com/vi/'+e.id+'/hqdefault.jpg';img.alt='';img.loading='lazy';img.onerror=()=>img.replaceWith(textCover(e));a.append(img,node('span','▶','playmark'))}
- else if(typeof e.image==='string'&&/^https:\/\/(?:assets\.st-note\.com|note-cdn\.imgix\.net|d2l930y2yx77uc\.cloudfront\.net)\//.test(e.image)){const img=node('img','','thumb');window.portalApplyNoteCover(img,e);img.alt='';img.loading='lazy';img.onerror=()=>img.replaceWith(textCover(e));a.append(img)}
+ if(e.media==='YouTube'){const img=node('img','','thumb');img.src='https://i.ytimg.com/vi/'+e.id+'/hqdefault.jpg';img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(textCover(e));a.append(img,node('span','▶','playmark'))}
+ else if(typeof e.image==='string'&&/^https:\/\/(?:assets\.st-note\.com|note-cdn\.imgix\.net|d2l930y2yx77uc\.cloudfront\.net)\//.test(e.image)){const img=node('img','','thumb');window.portalApplyNoteCover(img,e);img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(textCover(e));a.append(img)}
  else a.append(textCover(e));
  return a;
  }

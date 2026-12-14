@@ -9,6 +9,10 @@ on:
       - 'scripts/test_video_metadata.py'
       - 'scripts/test_video_preference.cjs'
       - 'editorial.js'
+      - 'video-versions.js'
+      - 'discovery.js'
+      - 'scripts/generate_archives.cjs'
+      - 'scripts/test_discovery.cjs'
   schedule:
     - cron: '11,26,41,56 * * * *'
 permissions:
@@ -31,7 +35,9 @@ jobs:
           python3 -m py_compile scripts/sync_feeds.py
           python3 scripts/test_video_metadata.py
           node scripts/test_video_preference.cjs
+          node scripts/test_discovery.cjs
           python3 scripts/sync_feeds.py
+          node scripts/generate_archives.cjs
           git diff --stat
       - name: Check public live broadcasts
         env:
@@ -40,7 +46,7 @@ jobs:
         continue-on-error: true
       - name: Commit changed public entries
         run: |
-          git add content.js
+          git add content.js archives sitemap.xml robots.txt
           if test -f live-status.json; then git add live-status.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

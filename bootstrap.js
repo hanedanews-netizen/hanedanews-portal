@@ -21,7 +21,7 @@ window.portalApplyNoteCover=function(img,entry){
 (async()=>{
  const d=window.PORTAL_DATA;
  try{
- const r=await fetch('https://raw.githubusercontent.com/hanedanews-netizen/hanedanews-portal/main/content.js',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ const r=await fetch('https://raw.githubusercontent.com/hanedanews-netizen/hanedanews-portal/main/content.js',{cache:'no-store',signal:AbortSignal.timeout(2000)});
  if(!r.ok)throw Error('feed unavailable');
  const raw=(await r.text()).trim();
  if(!raw.startsWith('window.PORTAL_DATA=')||!raw.endsWith(';'))throw Error('format');

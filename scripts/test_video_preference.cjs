@@ -1,7 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const text=fs.readFileSync('editorial.js','utf8');
 const code=text.slice(text.indexOf('function preferredVideoRows('),text.indexOf(' const rows=sorted.filter(valid);'));
-const fn=vm.runInNewContext(code+'\npreferredVideoRows');
+const context=vm.createContext({});
+vm.runInContext(fs.readFileSync('video-versions.js','utf8'),context);
+assert.equal(typeof context.PortalVideoVersions.select,'function');
+const fn=vm.runInContext(code+'\npreferredVideoRows',context);
 const mk=(id,title,date,state)=>({id,title,date,media:'YouTube',...(state?{videoMeta:{source:'youtube-data-api',state}}:{})});
 const title='テスト市長の立候補表明記者会見 2026年12月1日';
 const a=mk('a',title,'2026-12-01','ended'),b=mk('b',title,'2026-12-02','recorded');

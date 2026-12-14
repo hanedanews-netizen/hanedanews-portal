@@ -14,6 +14,8 @@ on:
       - 'scripts/generate_archives.cjs'
       - 'scripts/test_discovery.cjs'
       - 'scripts/check_portal_quality.cjs'
+      - 'portal-search.js'
+      - 'scripts/test_portal_search.cjs'
   schedule:
     - cron: '11,26,41,56 * * * *'
 permissions:
@@ -37,6 +39,7 @@ jobs:
           python3 scripts/test_video_metadata.py
           node scripts/test_video_preference.cjs
           node scripts/test_discovery.cjs
+          node scripts/test_portal_search.cjs
           python3 scripts/sync_feeds.py
           node scripts/generate_archives.cjs
           node scripts/check_portal_quality.cjs
@@ -48,7 +51,7 @@ jobs:
         continue-on-error: true
       - name: Commit changed public entries
         run: |
-          git add content.js archives items sitemap.xml robots.txt
+          git add content.js archives items updates sitemap.xml robots.txt
           if test -f live-status.json; then git add live-status.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

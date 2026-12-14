@@ -30,5 +30,5 @@ window.portalApplyNoteCover=function(img,entry){
  const valid=fresh.entries.filter(e=>typeof e.title==='string'&&Array.isArray(e.tags)&&typeof e.topic==='string'&&((e.media==='YouTube'&&/^[\w-]{11}$/.test(e.id)&&e.video===e.id&&e.url==='https://www.youtube.com/watch?v='+e.id)||(e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)));
  if(valid.length>=d.entries.length){d.entries=valid;d.sync=fresh.sync||d.sync;d.syncModes=fresh.syncModes||d.syncModes;d.syncMode=fresh.syncMode||d.syncMode;}
  }catch(e){console.warn('Using bundled feed snapshot');}
- const script=document.createElement('script');script.src='app.js?v=20261213-note-brand';script.onload=()=>{if(!document.getElementById('editorLead'))return;const e=document.createElement('script');e.src='editorial.js?v=20261214-video-dedup';document.body.append(e);};document.body.append(script);
+ const script=document.createElement('script');script.src='app.js?v=20261214-video-versions-v21';script.onload=()=>{if(!document.getElementById('editorLead'))return;const e=document.createElement('script');e.src='editorial.js?v=20261214-video-versions-v21';document.body.append(e);};document.body.append(script);
 })();

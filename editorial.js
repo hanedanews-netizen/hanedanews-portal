@@ -5,44 +5,36 @@
  const node=(tag,t,c)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(c)n.className=c;return n};
  const href=(e,t)=>{const a=node('a',t);a.href=e.url;return a};
  const valid=e=>e&&((e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)||(e.media==='YouTube'&&/^[A-Za-z0-9_-]{11}$/.test(e.id)&&e.url==='https://www.youtube.com/watch?v='+e.id));
- function preferredVideoRows(rows){
- const liveMark=/(?:^|[\s【(])(?:ライブ(?:配信(?:中)?|版)?|生配信(?:中)?|生中継|live(?:stream)?)(?=$|[\s!‼️】)])/iu;
- const editMark=/(?:4k(?:画質)?版|高画質(?:版)?|編集(?:済み)?版|録画版|hd(?:画質)?版|ai字幕入り版)[\s!‼️。・【】()]*$/iu;
- const partial=/(?:ダイジェスト|切り抜き|ショート|shorts|別視点|予告|前編|後編)/iu;
+ function preferredVideoRows(rows,auditOnly=false){
+ const marker=/(?:^|[\s【(])(?:ライブ(?:配信(?:中)?|版)?|生配信(?:中)?|生中継|live(?:stream)?|速報版|暫定版|先行公開版|(?:360p|480p|720p|1080p|1440p|2160p|4k|fhd|uhd|hd)(?:画質)?(?:版)?|高画質(?:版)?|低画質版|編集(?:済み)?版|完全版|完成版|(?:ai)?字幕入り版|字幕修正版|訂正版|修正版|録画版)(?=$|[\s!！‼️。・】)])/giu;
+ const datePattern=/(?:(\d{4})年\s*)?(\d{1,2})月\s*(\d{1,2})日/gu;
  const parse=x=>{
-  const title=x.title.normalize('NFKC').trim(),state=x.videoMeta?.source==='youtube-data-api'?x.videoMeta.state:null;
-  const live=state==='ended'||state==='live'||state==='upcoming'||(!state&&(x.kind==='ライブ'||liveMark.test(title)));
-  const edited=editMark.test(title);
-  const clean=title.replace(/(?:^|[\s【(])(?:ライブ(?:配信(?:中)?|版)?|生配信(?:中)?|生中継|live(?:stream)?)(?=$|[\s!‼️】)])/giu,' ').replace(editMark,'').replace(/速報版[\s!‼️]*$/u,'').replace(/定例記者会見/g,'定例会見');
-  const dates=[...clean.matchAll(/(?:(\d{4})年\s*)?(\d{1,2})月\s*(\d{1,2})日/gu)];
-  const event=dates.length===1?dates[0]:null;
-  const core=clean.replace(/(?:(\d{4})年\s*)?\d{1,2}月\s*\d{1,2}日/gu,'').replace(/[\s!‼️。・【】()]/gu,'').toLowerCase();
-  return {x,state,live,edited,core,event,time:Date.parse(x.publishedAt||x.date||''),partial:partial.test(title)};
+  const t=x.title.normalize('NFKC'),state=x.videoMeta?.source==='youtube-data-api'?x.videoMeta.state:null;
+  const marks=[...t.matchAll(marker)].map(m=>m[0].trim().toLowerCase()),dates=[...t.matchAll(datePattern)];
+  const event=dates.length===1&&dates[0][1]?dates[0].slice(1).map(Number).join('-'):null;
+  const core=t.replace(marker,' ').replace(datePattern,'').replace(/定例記者会見/g,'定例会見').replace(/[\s\p{P}\p{S}\uFE0F]/gu,'').toLowerCase();
+  const live=state==='ended'||(!state&&(x.kind==='ライブ'||marks.some(m=>/ライブ|live|生配信|生中継/i.test(m))));
+  const active=state==='live'||state==='upcoming'||(!state&&/ライブ配信中|生配信中/u.test(t));
+  const rank=marks.some(m=>/訂正版|修正版/.test(m))?60:marks.some(m=>/4k|2160p|uhd|高画質/.test(m))?50:marks.some(m=>/字幕|完全版|完成版|編集/.test(m))?40:marks.some(m=>/1080p|1440p|fhd|hd|録画版/.test(m))?30:marks.some(m=>/速報|暫定|先行|720p|480p|360p|低画質/.test(m))?10:live?5:20;
+  return {x,core,event,dates,live,active,rank,partial:/ダイジェスト|切り抜き|ショート|shorts|別視点|前編|後編|予告/iu.test(t)||x.kind==='ショート',time:Date.parse(x.publishedAt||x.date||'')};
  };
- const sameDate=(a,b)=>!a||!b||(+a[2]===+b[2]&&+a[3]===+b[3]&&(!a[1]||!b[1]||a[1]===b[1]));
- const similarity=(a,b)=>{
-  if(a===b)return 1;
-  let prev=Array.from({length:b.length+1},(_,i)=>i);
-  for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
-  return 1-prev[b.length]/Math.max(a.length,b.length,1);
- };
- const videos=rows.filter(x=>x.media==='YouTube'&&typeof x.title==='string').map(parse);
- const hide=new Set();
- for(const old of videos){
-  if(old.state==='live'||old.state==='upcoming'||old.edited||old.partial||!Number.isFinite(old.time)||old.core.length<12)continue;
-  for(const newer of videos){
-   if(newer.x.id===old.x.id||newer.live||newer.partial||(newer.state&&newer.state!=='recorded')||!Number.isFinite(newer.time)||newer.time<=old.time)continue;
-   if(!old.live&&!newer.edited)continue;
-   if(!sameDate(old.event,newer.event))continue;
-   const bothDates=old.event&&newer.event;
-   const delta=newer.time-old.time;
-   if(delta>(bothDates?7:2)*86400000)continue;
-   const exact=old.core===newer.core;
-   // Fuzzy matching is limited to dated, explicitly marked live/edit pairs with a shared long prefix.
-   const fuzzy=bothDates&&old.live&&newer.edited&&old.core.length>=24&&newer.core.length>=24&&old.core.slice(0,12)===newer.core.slice(0,12)&&similarity(old.core,newer.core)>=0.9;
-   if(exact||fuzzy){hide.add(old.x.id);break;}
-  }
+ const sim=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return 1-p[b.length]/Math.max(a.length,b.length,1);};
+ const v=rows.filter(x=>x.media==='YouTube'&&typeof x.title==='string').map(parse),candidates=[],edges=new Map();
+ for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){
+  const a=v[i],b=v[j],sameEvent=!!a.event&&a.event===b.event;
+  if(a.x.id===b.x.id||a.partial||b.partial||Math.min(a.core.length,b.core.length)<(sameEvent?8:12))continue;
+  if(a.event&&b.event&&a.event!==b.event)continue;
+  if(a.dates.length===1&&b.dates.length===1&&(Number(a.dates[0][2])!==Number(b.dates[0][2])||Number(a.dates[0][3])!==Number(b.dates[0][3])))continue;
+  const score=sim(a.core,b.core);if(score<.85)continue;
+  const high=a.rank>b.rank?a:b,low=high===a?b:a;
+  const durationOK=!(Number.isFinite(a.x.durationSeconds)&&Number.isFinite(b.x.durationSeconds))||Math.min(a.x.durationSeconds,b.x.durationSeconds)>=.8*Math.max(a.x.durationSeconds,b.x.durationSeconds);
+  const safe=!a.active&&!b.active&&!high.live&&durationOK&&sameEvent&&score===1&&Number.isFinite(high.time)&&Number.isFinite(low.time)&&high.time>=low.time&&high.rank>low.rank&&(high.rank>=30||low.live);
+  candidates.push({a:a.x.id,b:b.x.id,score,decision:safe?'eligible':'review',preferred:safe?high.x.id:null});
+  if(safe){if(!edges.has(low.x.id))edges.set(low.x.id,new Set());edges.get(low.x.id).add(high.x.id);}
  }
+ const hide=new Set();
+ for(const [id,targets] of edges)if([...targets].some(t=>!edges.has(t)))hide.add(id);
+ if(auditOnly)return {candidates,hidden:[...hide]};
  return rows.filter(x=>x.media!=='YouTube'||!hide.has(x.id));
 }
  const rows=sorted.filter(valid);

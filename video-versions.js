@@ -33,21 +33,44 @@
   const relatedSafe=durationOK&&score===1&&sameEvent;
   return {score,safe,relatedSafe,preferred:safe?high.x.id:null};
  }
- function select(rows,{exclude=null,limit=Infinity,mode='editorial'}={}){
-  const unique=[];const ids=new Set();
+ function select(rows,{exclude=null,limit=Infinity,mode='editorial',overrides={}}={}){
+  const unique=[],ids=new Set();
   for(const e of rows){if(!e||ids.has(e.id))continue;ids.add(e.id);unique.push(e);}
-  const videos=unique.filter(isVideo).map(norm),edges=new Map(),candidates=[];
-  const put=(a,b)=>{if(!edges.has(a))edges.set(a,new Set());edges.get(a).add(b);};
-  for(let i=0;i<videos.length;i++)for(let j=i+1;j<videos.length;j++){
-   const a=videos[i],b=videos[j],r=compare(a,b);if(!r)continue;
-   candidates.push({a:a.x.id,b:b.x.id,...r});
-   if(r.safe)put(r.preferred===a.x.id?b.x.id:a.x.id,r.preferred);
-   else if(mode==='recommendation'&&r.relatedSafe)put(b.x.id,a.x.id);
+  const videos=unique.filter(isVideo).map(norm),candidates=[],decisions=[],hidden=new Set();
+  const keep=new Set(Array.isArray(overrides.keep)?overrides.keep:[]);
+  const pairs=new Set((Array.isArray(overrides.separate)?overrides.separate:[]).filter(p=>Array.isArray(p)&&p.length===2).map(p=>JSON.stringify([...p].sort())));
+  const separated=(a,b)=>pairs.has(JSON.stringify([a,b].sort()));
+  const forced=new Map();
+  for(const p of Array.isArray(overrides.prefer)?overrides.prefer:[]){
+   if(p&&typeof p.from==='string'&&typeof p.to==='string'&&p.from!==p.to&&!forced.has(p.from))forced.set(p.from,p.to);
   }
-  const hidden=new Set();
-  for(const [id,targets] of edges)if([...targets].some(t=>!edges.has(t)))hidden.add(id);
-  if(exclude&&isVideo(exclude)){const anchor=norm(exclude);for(const v of videos){const r=compare(anchor,v);if(r&&(r.safe||r.relatedSafe))hidden.add(v.x.id);}}
-  return {rows:unique.filter(e=>e.id!==exclude?.id&&(!isVideo(e)||!hidden.has(e.id))).slice(0,limit),candidates,hidden:[...hidden]};
+  const order=new Map(unique.map((e,i)=>[e.id,i]));
+  const ranked=[...videos].sort((a,b)=>Number(keep.has(b.x.id))-Number(keep.has(a.x.id))||Number([...forced.values()].includes(b.x.id))-Number([...forced.values()].includes(a.x.id))||b.rank-a.rank||order.get(a.x.id)-order.get(b.x.id));
+  const survivors=[];
+  const anchor=isVideo(exclude)?norm(exclude):null;
+  const record=(v,other,reason)=>{hidden.add(v.x.id);decisions.push({id:v.x.id,representative:other.x.id,reason});};
+  for(const v of ranked){
+   const id=v.x.id;
+   if(id===exclude?.id)continue;
+   if(!keep.has(id)&&!v.active&&!v.partial&&anchor&&!separated(id,anchor.x.id)){
+    const r=compare(anchor,v);
+    if(r&&(r.safe||r.relatedSafe)){record(v,anchor,'same-as-current');continue;}
+   }
+   let match=null,reason='';
+   if(!keep.has(id)&&!v.active&&!v.partial)for(const s of survivors){
+    if(s.active||s.partial||separated(id,s.x.id))continue;
+    const r=compare(v,s);
+    if(forced.get(id)===s.x.id){match=s;reason='manual-preference';break;}
+    if(r?.safe&&r.preferred===s.x.id){match=s;reason='quality-upgrade';break;}
+    if(mode==='recommendation'&&r?.relatedSafe&&(!r.safe||r.preferred===s.x.id)){match=s;reason='same-event-recommendation';break;}
+   }
+   if(match)record(v,match,reason);else survivors.push(v);
+  }
+  for(let i=0;i<videos.length;i++)for(let j=i+1;j<videos.length;j++){
+   const a=videos[i],b=videos[j];if(separated(a.x.id,b.x.id))continue;
+   const r=compare(a,b);if(r)candidates.push({a:a.x.id,b:b.x.id,...r});
+  }
+  return {rows:unique.filter(e=>e.id!==exclude?.id&&(!isVideo(e)||!hidden.has(e.id))).slice(0,limit),candidates,hidden:[...hidden],decisions};
  }
- root.PortalVideoVersions=Object.freeze({select,version:'2.1'});
+ root.PortalVideoVersions=Object.freeze({select,version:'2.2'});
 })(typeof window==='undefined'?globalThis:window);

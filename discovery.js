@@ -1,7 +1,7 @@
 'use strict';
 (function(root){
 const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
-const municipalities=['大田区','品川区','世田谷区','新宿区','千代田区','杉並区','練馬区','豊島区','目黒区','葛飾区','板橋区','小平市','清瀬市','山形市','秋田市'];
+const municipalities=['大田区','品川区','世田谷区','新宿区','千代田区','杉並区','練馬区','豊島区','目黒区','葛飾区','板橋区','港区','中央区','文京区','台東区','墨田区','江東区','渋谷区','中野区','北区','荒川区','足立区','江戸川区','八王子市','立川市','武蔵野市','三鷹市','青梅市','府中市','昭島市','調布市','町田市','小金井市','日野市','東村山市','国分寺市','国立市','福生市','狛江市','東大和市','東久留米市','武蔵村山市','多摩市','稲城市','羽村市','あきる野市','西東京市','小平市','清瀬市','山形市','秋田市'];
 const people=['内藤ゆうや','小林洋子','山片けんいち','浜田けんたろう','はまもりかおり','はまもとかおり','大門さちえ','吉住健一','竹本はるか','山下こういち','鈴木晶雅','森沢きょうこ','竹谷とし子','黒田あさひ','桃野芳文','高際みゆき','岡たかし'];
 const series=[
  {id:'ota-convenience',title:'大田区・コンビニ交付停止',test:t=>t.includes('大田区')&&t.includes('コンビニ交付')},
@@ -10,7 +10,8 @@ const series=[
  {id:'ota-sagawa',title:'大田区・佐川急便の情報流出懸念',test:t=>t.includes('大田区')&&t.includes('佐川急便')},
  {id:'ota-izu',title:'大田区立伊豆高原学園・情報管理',test:t=>t.includes('伊豆高原学園')&&/情報流出|個人情報/.test(t)}
 ];
-const valid=e=>e&&typeof e.title==='string'&&((e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)||(e.media==='YouTube'&&/^[\w-]{11}$/.test(e.id)&&e.url==='https://www.youtube.com/watch?v='+e.id));
+const safeTitle=t=>!/(?:LAN\s*専用|内部\s*業務|独自.{0,15}閲覧システム|議会動画.{0,5}字幕検索|localhost|https?:\/\/|\/share\/)/iu.test(t);
+const valid=e=>e&&typeof e.title==='string'&&safeTitle(e.title)&&e.visibility!=='private'&&e.approved!==false&&((e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)||(e.media==='YouTube'&&/^[\w-]{11}$/.test(e.id)&&e.url==='https://www.youtube.com/watch?v='+e.id));
 function classify(e){
  const t=normalize(e.title),tags=(Array.isArray(e.tags)?e.tags:[]).map(normalize);
  return {places:municipalities.filter(n=>t.includes(n)||tags.includes(n)),names:people.filter(n=>t.includes(normalize(n))),series:series.filter(s=>s.test(t)).map(s=>s.id),topic:e.topic&&e.topic!=='未分類'?e.topic:null,tags};

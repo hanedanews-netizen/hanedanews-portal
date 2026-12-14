@@ -13,6 +13,7 @@ on:
       - 'discovery.js'
       - 'scripts/generate_archives.cjs'
       - 'scripts/test_discovery.cjs'
+      - 'scripts/check_portal_quality.cjs'
   schedule:
     - cron: '11,26,41,56 * * * *'
 permissions:
@@ -38,6 +39,7 @@ jobs:
           node scripts/test_discovery.cjs
           python3 scripts/sync_feeds.py
           node scripts/generate_archives.cjs
+          node scripts/check_portal_quality.cjs
           git diff --stat
       - name: Check public live broadcasts
         env:
@@ -46,7 +48,7 @@ jobs:
         continue-on-error: true
       - name: Commit changed public entries
         run: |
-          git add content.js archives sitemap.xml robots.txt
+          git add content.js archives items sitemap.xml robots.txt
           if test -f live-status.json; then git add live-status.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

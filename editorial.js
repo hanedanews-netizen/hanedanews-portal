@@ -5,7 +5,7 @@
  const node=(tag,t,c)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(c)n.className=c;return n};
  const href=(e,t)=>{const a=node('a',t);a.href=e.url;return a};
  const valid=e=>e&&((e.media==='note'&&/^n[0-9a-f]+$/.test(e.id)&&e.url==='https://note.com/hanedayukimasa/n/'+e.id)||(e.media==='YouTube'&&/^[A-Za-z0-9_-]{11}$/.test(e.id)&&e.url==='https://www.youtube.com/watch?v='+e.id));
- function preferredVideoRows(rows){return window.PortalVideoVersions?window.PortalVideoVersions.select(rows).rows:rows;}
+ function preferredVideoRows(rows){const engine=globalThis.PortalVideoVersions;return engine?engine.select(rows).rows:rows;}
  const rows=sorted.filter(valid);
  const preferredRows=preferredVideoRows(rows);
  const meta=e=>node('div',e.media+' ｜ '+(e.date||'公開日未設定'),'muted');

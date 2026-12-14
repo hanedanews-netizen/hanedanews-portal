@@ -110,7 +110,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "m5sCaTJEZyM",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-24T11:00:10+00:00",
+        "ended": "2026-10-24T11:56:09+00:00",
+        "scheduled": "2026-10-24T11:00:00+00:00",
+        "durationSeconds": 3243,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "f17fB48XT3g",
@@ -124,7 +133,13 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "f17fB48XT3g",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 1495,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "AkSnK2vt5GE",
@@ -138,7 +153,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "AkSnK2vt5GE",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-23T12:00:08+00:00",
+        "ended": "2026-10-23T13:39:44+00:00",
+        "scheduled": "2026-10-23T12:00:00+00:00",
+        "durationSeconds": 5859,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "9Vt692stkKQ",
@@ -152,7 +176,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "9Vt692stkKQ",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-19T06:29:40+00:00",
+        "ended": "2026-10-19T06:54:53+00:00",
+        "scheduled": "2026-10-19T06:26:59+00:00",
+        "durationSeconds": 1521,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "YlvWiCzfwDk",
@@ -166,7 +199,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "YlvWiCzfwDk",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-19T05:28:23+00:00",
+        "ended": "2026-10-19T06:19:46+00:00",
+        "scheduled": "2026-10-19T05:30:00+00:00",
+        "durationSeconds": 3090,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "t2VR2xFqRJ4",
@@ -180,7 +222,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "t2VR2xFqRJ4",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-18T01:00:07+00:00",
+        "ended": "2026-10-18T01:57:36+00:00",
+        "scheduled": "2026-10-18T01:00:00+00:00",
+        "durationSeconds": 3331,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "7iziEnjn9G4",
@@ -194,7 +245,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "7iziEnjn9G4",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-16T00:57:33+00:00",
+        "ended": "2026-10-16T01:53:02+00:00",
+        "scheduled": "2026-10-16T01:00:00+00:00",
+        "durationSeconds": 3336,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "NEJKXxtCwsI",
@@ -208,7 +268,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "NEJKXxtCwsI",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-08T01:27:58+00:00",
+        "ended": "2026-10-08T02:23:07+00:00",
+        "scheduled": "2026-10-08T01:30:00+00:00",
+        "durationSeconds": 3313,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "CCqEjhBhL74",
@@ -222,7 +291,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "CCqEjhBhL74",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-01T06:28:45+00:00",
+        "ended": "2026-10-01T06:58:38+00:00",
+        "scheduled": "2026-10-01T06:30:00+00:00",
+        "durationSeconds": 1796,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "2k_drPw872s",
@@ -236,7 +314,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "video": "2k_drPw872s",
-      "topic": "選挙・政治活動"
+      "topic": "選挙・政治活動",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-10-01T05:01:31+00:00",
+        "ended": "2026-10-01T05:55:35+00:00",
+        "scheduled": "2026-10-01T05:00:00+00:00",
+        "durationSeconds": 3251,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "n2884f428e745",
@@ -266,7 +353,13 @@ window.PORTAL_DATA={
         "会見"
       ],
       "topic": "記者会見",
-      "video": "ihmuKJx3Y7E"
+      "video": "ihmuKJx3Y7E",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 2334,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "aOwLqJnvV0U",
@@ -280,7 +373,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "aOwLqJnvV0U"
+      "video": "aOwLqJnvV0U",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-23T08:10:52+00:00",
+        "ended": "2026-11-23T08:48:56+00:00",
+        "scheduled": "2026-11-23T08:09:08+00:00",
+        "durationSeconds": 1521,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "SdgtwHvfgdk",
@@ -294,7 +396,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "SdgtwHvfgdk"
+      "video": "SdgtwHvfgdk",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-23T07:01:15+00:00",
+        "ended": "2026-11-23T07:33:27+00:00",
+        "scheduled": "2026-11-23T06:55:56+00:00",
+        "durationSeconds": 1928,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "dpwOPlX11c0",
@@ -306,7 +417,13 @@ window.PORTAL_DATA={
       "publishedAt": "2026-11-20T11:45:08+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "dpwOPlX11c0"
+      "video": "dpwOPlX11c0",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 209,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "Tl94AYvLFoo",
@@ -320,7 +437,13 @@ window.PORTAL_DATA={
         "会見"
       ],
       "topic": "記者会見",
-      "video": "Tl94AYvLFoo"
+      "video": "Tl94AYvLFoo",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 2276,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "WLzJYoEaC1w",
@@ -334,7 +457,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "topic": "記者会見",
-      "video": "WLzJYoEaC1w"
+      "video": "WLzJYoEaC1w",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-17T01:28:43+00:00",
+        "ended": "2026-11-17T01:54:52+00:00",
+        "scheduled": "2026-11-17T01:30:00+00:00",
+        "durationSeconds": 1575,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "3LFoTmbExC0",
@@ -346,7 +478,16 @@ window.PORTAL_DATA={
       "publishedAt": "2026-11-17T00:45:45+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "3LFoTmbExC0"
+      "video": "3LFoTmbExC0",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-17T00:42:11+00:00",
+        "ended": "2026-11-17T00:43:41+00:00",
+        "scheduled": "2026-11-17T00:33:06+00:00",
+        "durationSeconds": 105,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "4OtApGDyscU",
@@ -361,7 +502,13 @@ window.PORTAL_DATA={
         "調査報道"
       ],
       "topic": "2連ポスター",
-      "video": "4OtApGDyscU"
+      "video": "4OtApGDyscU",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 80,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "5cusbSP1q_A",
@@ -375,7 +522,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "5cusbSP1q_A"
+      "video": "5cusbSP1q_A",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-14T08:54:31+00:00",
+        "ended": "2026-11-14T09:22:06+00:00",
+        "scheduled": "2026-11-14T08:49:18+00:00",
+        "durationSeconds": 1585,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "t0ewhsGYRN8",
@@ -389,7 +545,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "t0ewhsGYRN8"
+      "video": "t0ewhsGYRN8",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-14T08:00:40+00:00",
+        "ended": "2026-11-14T08:22:05+00:00",
+        "scheduled": "2026-11-14T07:59:24+00:00",
+        "durationSeconds": 1290,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "qqYSxpLImms",
@@ -403,7 +568,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "qqYSxpLImms"
+      "video": "qqYSxpLImms",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-11-14T04:31:54+00:00",
+        "ended": "2026-11-14T05:03:09+00:00",
+        "scheduled": "2026-11-14T04:28:16+00:00",
+        "durationSeconds": 1881,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "eoSlr-Crm54",
@@ -417,7 +591,13 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "eoSlr-Crm54"
+      "video": "eoSlr-Crm54",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 820,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "3uBnfg5uniM",
@@ -429,7 +609,13 @@ window.PORTAL_DATA={
       "publishedAt": "2026-11-14T14:36:13+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "3uBnfg5uniM"
+      "video": "3uBnfg5uniM",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 123,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "Dwiyw72pBFE",
@@ -443,7 +629,13 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "Dwiyw72pBFE"
+      "video": "Dwiyw72pBFE",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 1098,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "LDy4_pI7Y_M",
@@ -457,7 +649,13 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "LDy4_pI7Y_M"
+      "video": "LDy4_pI7Y_M",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 1538,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "n62f87d1f5466",
@@ -771,7 +969,16 @@ window.PORTAL_DATA={
         "交通"
       ],
       "topic": "新空港線",
-      "video": "S4ZxI6Cg_Wg"
+      "video": "S4ZxI6Cg_Wg",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-02T04:00:07+00:00",
+        "ended": "2026-12-02T04:06:01+00:00",
+        "scheduled": "2026-12-02T04:00:00+00:00",
+        "durationSeconds": 236,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "ZTiJbvngyCo",
@@ -785,7 +992,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "ZTiJbvngyCo"
+      "video": "ZTiJbvngyCo",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-02T01:00:07+00:00",
+        "ended": "2026-12-02T02:46:08+00:00",
+        "scheduled": "2026-12-02T01:00:00+00:00",
+        "durationSeconds": 6243,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "GlKeEsubzt0",
@@ -797,7 +1013,16 @@ window.PORTAL_DATA={
       "publishedAt": "2026-12-02T00:48:54+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "GlKeEsubzt0"
+      "video": "GlKeEsubzt0",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-01T11:56:08+00:00",
+        "ended": "2026-12-01T12:42:52+00:00",
+        "scheduled": "2026-12-01T10:25:58+00:00",
+        "durationSeconds": 2810,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "keq1IkemL_s",
@@ -811,7 +1036,13 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "keq1IkemL_s"
+      "video": "keq1IkemL_s",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 6195,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "n6256131f9a45",
@@ -838,7 +1069,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "topic": "記者会見",
-      "video": "i_Ylg9AvBZE"
+      "video": "i_Ylg9AvBZE",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-08T06:30:04+00:00",
+        "ended": "2026-12-08T07:00:06+00:00",
+        "scheduled": "2026-12-08T06:30:00+00:00",
+        "durationSeconds": 1811,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "9yJWksEXdgs",
@@ -850,7 +1090,16 @@ window.PORTAL_DATA={
       "publishedAt": "2026-12-11T11:00:10+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "9yJWksEXdgs"
+      "video": "9yJWksEXdgs",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-11T11:00:10+00:00",
+        "ended": "2026-12-11T12:56:03+00:00",
+        "scheduled": "2026-12-11T11:00:00+00:00",
+        "durationSeconds": 6837,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "hqE4IrM3QBA",
@@ -864,7 +1113,16 @@ window.PORTAL_DATA={
         "会見"
       ],
       "topic": "記者会見",
-      "video": "hqE4IrM3QBA"
+      "video": "hqE4IrM3QBA",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-11T04:59:48+00:00",
+        "ended": "2026-12-11T06:04:23+00:00",
+        "scheduled": "2026-12-11T05:00:00+00:00",
+        "durationSeconds": 3881,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "mLaA8phzoF8",
@@ -878,7 +1136,16 @@ window.PORTAL_DATA={
         "選挙"
       ],
       "topic": "選挙・政治活動",
-      "video": "mLaA8phzoF8"
+      "video": "mLaA8phzoF8",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-12T07:00:09+00:00",
+        "ended": "2026-12-12T07:11:51+00:00",
+        "scheduled": "2026-12-12T07:00:00+00:00",
+        "durationSeconds": 586,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     },
     {
       "id": "ZiErxAn4DT0",
@@ -890,7 +1157,16 @@ window.PORTAL_DATA={
       "publishedAt": "2026-12-12T16:14:02+00:00",
       "tags": [],
       "topic": "未分類",
-      "video": "ZiErxAn4DT0"
+      "video": "ZiErxAn4DT0",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-12T01:02:34+00:00",
+        "ended": "2026-12-12T02:52:04+00:00",
+        "scheduled": "2026-12-12T01:01:38+00:00",
+        "durationSeconds": 6575,
+        "checkedAt": "2026-12-14T13:08:26.034290+00:00"
+      }
     }
   ],
   "projects": [
@@ -924,8 +1200,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-14T12:33:09.078895+00:00",
-    "note": "2026-12-14T12:33:09.585998+00:00"
+    "YouTube": "2026-12-14T13:08:25.484776+00:00",
+    "note": "2026-12-14T13:08:26.034157+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

@@ -1200,12 +1200,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-14T13:38:53.782872+00:00",
-    "note": "2026-12-14T13:38:54.216878+00:00"
+    "YouTube": "2026-12-14T23:26:47.803110+00:00",
+    "note": "2026-12-14T23:26:48.173044+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "manual",
-    "YouTube": "manual"
+    "note": "automatic",
+    "YouTube": "automatic"
   }
 };

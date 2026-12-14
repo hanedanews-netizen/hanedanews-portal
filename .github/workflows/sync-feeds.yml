@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/sync-feeds.yml'
       - 'scripts/sync_feeds.py'
+      - 'scripts/test_video_metadata.py'
+      - 'scripts/test_video_preference.cjs'
+      - 'editorial.js'
   schedule:
     - cron: '11,26,41,56 * * * *'
 permissions:
@@ -22,8 +25,12 @@ jobs:
       - name: Record trigger
         run: echo "Trigger=$GITHUB_EVENT_NAME UTC=$(date -u +%FT%TZ)"
       - name: Validate and refresh public feed data
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           python3 -m py_compile scripts/sync_feeds.py
+          python3 scripts/test_video_metadata.py
+          node scripts/test_video_preference.cjs
           python3 scripts/sync_feeds.py
           git diff --stat
       - name: Check public live broadcasts

@@ -2,7 +2,7 @@ import os,time,json,re,urllib.request,urllib.error,xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,urlencode
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 CHANNEL="UCZAzKqO5n_NgQMTbzzoE5Fw"
@@ -112,6 +112,61 @@ def validate(data, original):
     if any((e["media"],e["id"]) not in seen for e in original["entries"]):
         raise ValueError("Unexpected deletion")
 
+
+def video_metadata(item):
+    snippet=item.get("snippet",{})
+    if snippet.get("channelId")!=CHANNEL or item.get("status",{}).get("privacyStatus")!="public":
+        return None
+    details=item.get("liveStreamingDetails") or {}
+    mode=snippet.get("liveBroadcastContent")
+    if mode=="live": state="live"
+    elif mode=="upcoming": state="upcoming"
+    elif details.get("actualEndTime"): state="ended"
+    elif details.get("actualStartTime") or details: state="unknown"
+    elif mode=="none": state="recorded"
+    else: state="unknown"
+    if state=="unknown": return None
+    result={"state":state,"source":"youtube-data-api"}
+    for src,dst in (("actualStartTime","started"),("actualEndTime","ended"),("scheduledStartTime","scheduled")):
+        if details.get(src) and timestamp(details[src]): result[dst]=timestamp(details[src])
+    duration=item.get("contentDetails",{}).get("duration","")
+    m=re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",duration)
+    if m and any(m.groups()):
+        result["durationSeconds"]=sum(int(x or 0)*scale for x,scale in zip(m.groups(),(3600,60,1)))
+    return result
+
+def refresh_video_metadata(entries):
+    key=os.getenv("YOUTUBE_API_KEY")
+    if not key:
+        print("YouTube video metadata: API key not configured; preserve previous results")
+        return
+    now=datetime.now(timezone.utc)
+    rows=[e for e in entries if e.get("media")=="YouTube"]
+    def due(e):
+        old=e.get("videoMeta",{})
+        if old.get("state") in ("ended","recorded"): return False
+        try: return (now-datetime.fromisoformat(old.get("checkedAt",""))).total_seconds()>=600
+        except (ValueError,TypeError): return True
+    candidates=[e for e in rows if due(e)]
+    candidates.sort(key=lambda e:(e.get("videoMeta",{}).get("checkedAt",""),e["id"]))
+    candidates=candidates[:50]
+    if not candidates: return
+    try:
+        params=urlencode({"part":"snippet,liveStreamingDetails,status,contentDetails","id":",".join(e["id"] for e in candidates),"key":key})
+        with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?"+params,timeout=20) as r:
+            payload=json.load(r)
+        items={v["id"]:v for v in payload["items"]}
+    except Exception as ex:
+        print("YouTube metadata request failed:",type(ex).__name__)
+        return
+    count=0
+    for row in candidates:
+        meta=video_metadata(items.get(row["id"],{}))
+        if meta:
+            row["videoMeta"]={**meta,"checkedAt":now.isoformat()}
+            count+=1
+    print("YouTube metadata checked",len(candidates),"updated",count)
+
 def main():
     p=Path("content.js");original=p.read_text(encoding="utf-8");baseline=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"));data=json.loads(json.dumps(baseline))
     existing={(e["media"],e["id"]):e for e in data["entries"]}
@@ -145,6 +200,7 @@ def main():
             checked+=1
             changed+=int(before[row["id"]]!=row.get("image"))
     print("note preview refresh attempted",len(due),"succeeded",checked,"changed",changed,"failed",len(due)-checked)
+    refresh_video_metadata(data['entries'])
     validate(data,baseline)
     print('Validated entries',len(data['entries']))
     if data!=baseline:

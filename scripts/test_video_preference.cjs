@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const text=fs.readFileSync('editorial.js','utf8');
+const code=text.slice(text.indexOf('function preferredVideoRows('),text.indexOf(' const rows=sorted.filter(valid);'));
+const fn=vm.runInNewContext(code+'\npreferredVideoRows');
+const mk=(id,title,date,state)=>({id,title,date,media:'YouTube',...(state?{videoMeta:{source:'youtube-data-api',state}}:{})});
+const title='テスト市長の立候補表明記者会見 2026年12月1日';
+const a=mk('a',title,'2026-12-01','ended'),b=mk('b',title,'2026-12-02','recorded');
+assert.equal(fn([a,b]).map(x=>x.id).join(','),'b');
+assert.equal(fn([{...a,videoMeta:{source:'youtube-data-api',state:'live'}},b]).length,2);
+assert.equal(fn([{...a,videoMeta:{source:'youtube-data-api',state:'recorded'}},b]).length,2);
+assert.equal(fn([a,{...b,title:title.replace('12月1日','12月2日')}]).length,2);
+assert.equal(fn([a,{...b,videoMeta:{source:'youtube-data-api',state:'ended'}}]).length,2);
+assert.equal(fn([mk('a',title,'2026-12-01'),mk('b',title+' 4K画質版','2026-12-02')]).map(x=>x.id).join(','),'b');
+console.log('Video metadata preference tests passed');

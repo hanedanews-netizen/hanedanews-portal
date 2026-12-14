@@ -9,17 +9,17 @@
  const liveSuffix=/(?:ライブ(?:配信(?:中)?|版)?|生配信(?:中)?|live(?:stream)?)[\s!！‼️。・【】()（）]*$/iu;
  const editSuffix=/(?:4k(?:画質)?版|高画質(?:版)?|編集(?:済み)?版|録画版|hd(?:画質)?版|ai字幕入り版)[\s!！‼️。・【】()（）]*$/iu;
  const parse=x=>{
-  const title=x.title.normalize('NFKC').trim(),live=liveSuffix.test(title),edited=editSuffix.test(title);
+  const title=x.title.normalize('NFKC').trim(),state=x.videoMeta?.source==='youtube-data-api'?x.videoMeta.state:null,live=state?state==='ended'||state==='live'||state==='upcoming':liveSuffix.test(title),edited=editSuffix.test(title);
   const core=title.replace(liveSuffix,'').replace(editSuffix,'').replace(/[\s!！‼️。・【】()（）]+$/gu,'').replace(/定例記者会見/g,'定例会見').replace(/\s+/g,'').toLowerCase();
   const date=core.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
-  return {x,live,edited,core,event:date?`${date[1]}-${+date[2]}-${+date[3]}`:'',time:Date.parse(x.publishedAt||x.date||'')};
+  return {x,state,live,edited,core,event:date?`${date[1]}-${+date[2]}-${+date[3]}`:'',time:Date.parse(x.publishedAt||x.date||'')};
  };
  const videos=rows.filter(x=>x.media==='YouTube'&&typeof x.title==='string').map(parse);
  const hide=new Set();
  for(const old of videos){
-  if(old.edited||!Number.isFinite(old.time)||old.core.length<12)continue;
+  if(old.state==='live'||old.state==='upcoming'||old.state==='recorded'||old.edited||!Number.isFinite(old.time)||old.core.length<12)continue;
   for(const newer of videos){
-   if(newer.x.id===old.x.id||newer.live||!Number.isFinite(newer.time)||newer.time<=old.time)continue;
+   if(newer.x.id===old.x.id||newer.live||(newer.state&&newer.state!=='recorded')||!Number.isFinite(newer.time)||newer.time<=old.time)continue;
    if(newer.time-old.time>7*86400000||old.core!==newer.core)continue;
    if(old.event&&newer.event&&old.event!==newer.event)continue;
    if(old.live&&(old.event||newer.time-old.time<=2*86400000)||newer.edited&&(old.event||newer.time-old.time<=2*86400000)){hide.add(old.x.id);break;}
@@ -39,7 +39,7 @@
  }
  function textCover(e){const d=node('div','','news-text-cover');d.append(node('small',e.media+' / '+(e.topic||'ニュース')),node('strong',e.title));return d}
  function tile(e,lead=false){const c=node('article','',lead?'lead-story':'news-tile'),h=node('h3');h.append(href(e,e.title));c.append(cover(e),meta(e),h);return c}
- const pick=rows.find(e=>e.media==='note'&&e.image)||rows[0];
+ const pick=preferredRows.find(e=>e.media==='note'&&e.image)||preferredRows[0];
  if(pick)document.getElementById('editorLead').append(tile(pick,true));
  const headlines=document.getElementById('editorHeadlines');
  for(const e of preferredRows.filter(e=>e.id!==pick?.id).slice(0,5)){const a=node('article','','headline'),h=node('h3');h.append(href(e,e.title));a.append(meta(e),h);headlines.append(a)}

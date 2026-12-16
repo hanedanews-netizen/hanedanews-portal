@@ -167,6 +167,73 @@ def refresh_video_metadata(entries):
             count+=1
     print("YouTube metadata checked",len(candidates),"updated",count)
 
+# Optional read-only supplement: the channel's official uploads playlist can
+# contain a video before Atom RSS exposes it. No private/unlisted or foreign
+# channel item is admitted; never delete previous entries on an API failure.
+def youtube_api(resource, key, **params):
+    query=urlencode({**params,"key":key})
+    with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/"+resource+"?"+query,timeout=15) as r:
+        data=json.load(r)
+    if not isinstance(data.get("items"),list):
+        raise ValueError("Unexpected YouTube API response")
+    return data["items"]
+
+def supplement_youtube_uploads(known_ids, now=None):
+    key=os.getenv("YOUTUBE_API_KEY")
+    if not key or os.getenv("YOUTUBE_UPLOADS_FALLBACK","").lower() not in ("1","true","yes"):
+        return []
+    now=now or datetime.now(timezone.utc)
+    channels=youtube_api("channels",key,part="contentDetails",id=CHANNEL)
+    own=next((c for c in channels if c.get("id")==CHANNEL),None)
+    uploads=(own or {}).get("contentDetails",{}).get("relatedPlaylists",{}).get("uploads")
+    if not isinstance(uploads,str) or not re.fullmatch(r"[A-Za-z0-9_-]+",uploads):
+        raise ValueError("Uploads playlist unavailable")
+    playlist=youtube_api("playlistItems",key,part="contentDetails",playlistId=uploads,maxResults=50)
+    ids=list(dict.fromkeys(v.get("contentDetails",{}).get("videoId","") for v in playlist))
+    ids=[i for i in ids if isinstance(i,str) and re.fullmatch(r"[A-Za-z0-9_-]{11}",i) and i not in known_ids][:50]
+    if not ids: return []
+    items=youtube_api("videos",key,part="snippet,liveStreamingDetails,status,contentDetails",id=",".join(ids))
+    rows=[]
+    seen=set()
+    for item in items:
+        ident=item.get("id")
+        if ident not in ids or ident in seen: continue
+        meta=video_metadata(item)
+        if not meta: continue
+        snippet=item["snippet"]
+        published=timestamp(snippet.get("publishedAt"))
+        if not published: continue
+        delta=(now-datetime.fromisoformat(published)).total_seconds()
+        if not 0<=delta<=7*86400: continue
+        raw_title=snippet.get("title")
+        if not isinstance(raw_title,str): continue
+        title=" ".join(raw_title.split())[:500]
+        if not title or re.search(r"LAN専用|内部業務|閲覧システム|字幕検索|https?://|192\.168\.|127\.0\.0\.1|localhost|/share/",title,re.I): continue
+        row=dict(id=ident,media="YouTube",kind="動画",title=title,
+                 url="https://www.youtube.com/watch?v="+ident,date=date(published),
+                 publishedAt=published,tags=[],topic="未分類",video=ident,
+                 videoMeta={**meta,"checkedAt":now.isoformat()})
+        rows.append(row)
+        seen.add(ident)
+    return rows
+
+def collect_rows(media,url,known_ids):
+    rows=[]; rss_error=None
+    try: rows=parse(fetch(url),media)
+    except Exception as e: rss_error=e
+    if media=="YouTube":
+        try:
+            extra=supplement_youtube_uploads(set(known_ids)|{e["id"] for e in rows})
+            rows+=extra
+            if extra: print("YouTube uploads API added",len(extra))
+        except Exception as e:
+            # Exception text can contain the API-key query, so log type only.
+            print("YouTube uploads API supplement failed:",type(e).__name__)
+    if rss_error:
+        if not rows: raise rss_error
+        print(media,"RSS failed; recovered new public uploads via API",type(rss_error).__name__)
+    return rows
+
 def main():
     p=Path("content.js");original=p.read_text(encoding="utf-8");baseline=json.loads(original.strip().removeprefix("window.PORTAL_DATA=").removesuffix(";"));data=json.loads(json.dumps(baseline))
     existing={(e["media"],e["id"]):e for e in data["entries"]}
@@ -174,7 +241,7 @@ def main():
     status=data.setdefault('sync',{})
     modes=data.setdefault('syncModes',{})
     for media,url in FEEDS.items():
-        try: rows=parse(fetch(url),media)
+        try: rows=collect_rows(media,url,{ident for m,ident in existing if m==media})
         except Exception as e: print(media,"FAILED",type(e).__name__);continue
         ok+=1
         status[media]=datetime.now(timezone.utc).isoformat()

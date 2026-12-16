@@ -7,6 +7,8 @@ on:
       - '.github/workflows/sync-feeds.yml'
       - 'scripts/sync_feeds.py'
       - 'scripts/test_video_metadata.py'
+      - 'scripts/test_youtube_uploads.py'
+      - 'scripts/fixtures/video-versions-20261216.json'
       - 'scripts/test_video_preference.cjs'
       - 'editorial.js'
       - 'video-versions.js'
@@ -34,9 +36,11 @@ jobs:
       - name: Validate and refresh public feed data
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_UPLOADS_FALLBACK: "false"
         run: |
           python3 -m py_compile scripts/sync_feeds.py
           python3 scripts/test_video_metadata.py
+          python3 scripts/test_youtube_uploads.py
           node scripts/test_video_preference.cjs
           node scripts/test_discovery.cjs
           node scripts/test_portal_search.cjs

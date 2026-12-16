@@ -15,3 +15,44 @@ assert.equal(fn([a,{...b,title:title.replace('12月1日','12月2日')}]).length,
 assert.equal(fn([a,{...b,videoMeta:{source:'youtube-data-api',state:'ended'}}]).length,2);
 assert.equal(fn([mk('a',title,'2026-12-01'),mk('b',title+' 4K画質版','2026-12-02')]).map(x=>x.id).join(','),'b');
 console.log('Video metadata preference tests passed');
+
+// Actual public-feed rows, pinned to the 2026-12-16 17:00 JST snapshot.
+const fixture=JSON.parse(fs.readFileSync('scripts/fixtures/video-versions-20261216.json','utf8'));
+const find=id=>fixture.find(x=>x.id===id);
+const hq=find('vlR2bOSN3xw'),flash=find('1j6kcI9gfjg');
+const sorted=[...fixture].sort((a,b)=>(b.publishedAt||b.date).localeCompare(a.publishedAt||a.date));
+const select=(rows,opts)=>context.PortalVideoVersions.select(rows,opts);
+const ids=(rows,opts)=>Array.from(select(rows,opts).rows,e=>e.id);
+assert.deepEqual(ids([flash,hq]),[hq.id],'Real attached full-width 4K and dated title');
+assert.deepEqual(ids([hq,flash]),[hq.id],'Independent of input order');
+assert.deepEqual(ids([flash]),[flash.id],'Only low version available');
+assert.deepEqual(ids([hq]),[hq.id],'Only high version available');
+assert.deepEqual(ids(sorted,{limit:4}),['vlR2bOSN3xw','ZiErxAn4DT0','mLaA8phzoF8','hqE4IrM3QBA'],'Refill the freed fourth slot');
+assert.deepEqual(ids([flash,{...hq,title:hq.title.replace('会見４K版','会見4K画質版')}]),[hq.id]);
+assert.deepEqual(ids([flash,{...hq,title:hq.title.replace('４K版 ２０２６年','４K版２０２６年')}]),[hq.id]);
+assert.deepEqual(ids([flash,{...hq,title:hq.title.replace('４K版','４Kテレビ')}]),[flash.id,hq.id],'Do not erase topic words');
+assert.deepEqual(ids([flash,{...hq,videoMeta:{...hq.videoMeta,durationSeconds:90}}]),[flash.id,hq.id],'Actual nested duration protects unrelated short videos');
+assert.deepEqual(ids([flash,{...hq,title:hq.title+' ダイジェスト'}]),[flash.id,hq.id]);
+assert.deepEqual(ids([flash,{...hq,title:hq.title.replace('杉並区長','練馬区長')}]),[flash.id,hq.id],'Similar but distinct subject');
+assert.deepEqual(ids([flash,{...hq,videoMeta:{...hq.videoMeta,state:'upcoming'}}]),[flash.id,hq.id]);
+assert.deepEqual(ids([flash,{...hq,videoMeta:{...hq.videoMeta,state:'live'}}]),[flash.id,hq.id]);
+assert.deepEqual(ids([{...flash,title:flash.title+' 2026年12月15日'},{...hq,title:hq.title.replace('１５日','１６日')}]),[flash.id,hq.id],'Explicit differing event dates never merge');
+assert.deepEqual(ids([flash,{...hq,publishedAt:'2026-12-19T12:48:05+00:00'}]),[flash.id,hq.id],'Separate after 48h if date absent on low version');
+assert.deepEqual(ids([flash,hq],{overrides:{keep:[flash.id]}}),[flash.id,hq.id]);
+assert.deepEqual(ids([flash,hq],{overrides:{separate:[[flash.id,hq.id]]}}),[flash.id,hq.id]);
+assert.deepEqual(ids([find('keq1IkemL_s'),find('ZTiJbvngyCo')]),['ZTiJbvngyCo'],'Real finished 4K premiere');
+assert.deepEqual(ids([find('Tl94AYvLFoo'),find('ihmuKJx3Y7E')]),['ihmuKJx3Y7E'],'Existing Kodaira edited/subtitle case');
+assert.equal(fixture.length,9,'Raw feed retained');
+
+// Test the actual editorial entry point (minimal DOM; no browser or network).
+const makeNode=()=>({children:[],textContent:'',style:{},append(...nodes){this.children.push(...nodes)},setAttribute(){},addEventListener(){}});
+const nodes=new Map();
+const doc={createElement:makeNode,getElementById:id=>{if(!nodes.has(id))nodes.set(id,makeNode());return nodes.get(id)},querySelectorAll:()=>[]};
+const browser=vm.createContext({document:doc,location:{search:''},URLSearchParams});
+browser.window=browser;
+browser.PORTAL_DATA={entries:fixture,sync:{}};
+vm.runInContext(fs.readFileSync('video-versions.js','utf8'),browser);
+vm.runInContext(fs.readFileSync('editorial.js','utf8'),browser);
+const actual=nodes.get('latestVideos').children.map(n=>n.children[2].children[0].href.split('v=')[1]);
+assert.deepEqual(actual,['vlR2bOSN3xw','ZiErxAn4DT0','mLaA8phzoF8','hqE4IrM3QBA']);
+console.log('Pinned video versions + editorial rendering: 21 additional assertions passed');

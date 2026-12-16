@@ -1207,6 +1207,29 @@ window.PORTAL_DATA={
         "durationSeconds": 1331,
         "checkedAt": "2026-12-16T08:00:06.418225+00:00"
       }
+    },
+    {
+      "id": "4qXYaGdYCCU",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "メルカリ関係者への投稿で起訴された田端信太郎氏、無罪判決後の記者会見４K版 ２０２６年１２月１５日",
+      "url": "https://www.youtube.com/watch?v=4qXYaGdYCCU",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T12:00:08+00:00",
+      "tags": [
+        "会見"
+      ],
+      "topic": "記者会見",
+      "video": "4qXYaGdYCCU",
+      "videoMeta": {
+        "state": "ended",
+        "source": "youtube-data-api",
+        "started": "2026-12-16T12:00:08+00:00",
+        "ended": "2026-12-16T12:29:52+00:00",
+        "scheduled": "2026-12-16T12:00:00+00:00",
+        "durationSeconds": 1667,
+        "checkedAt": "2026-12-16T12:46:04.506962+00:00"
+      }
     }
   ],
   "projects": [
@@ -1240,12 +1263,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-16T08:00:06.048154+00:00",
-    "note": "2026-12-16T08:00:06.418094+00:00"
+    "YouTube": "2026-12-16T12:46:03.674460+00:00",
+    "note": "2026-12-16T12:46:04.506785+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "automatic",
-    "YouTube": "automatic"
+    "note": "manual",
+    "YouTube": "manual"
   }
 };

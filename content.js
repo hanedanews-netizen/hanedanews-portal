@@ -1187,6 +1187,26 @@ window.PORTAL_DATA={
         "durationSeconds": 1360,
         "checkedAt": "2026-12-15T17:02:17.059999+00:00"
       }
+    },
+    {
+      "id": "vlR2bOSN3xw",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "岸本聡子杉並区長 田中ゆうたろう氏によるSNS上の誹謗中傷に対する名誉毀損訴訟記者会見４K版 ２０２６年１２月１５日",
+      "url": "https://www.youtube.com/watch?v=vlR2bOSN3xw",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T12:48:05+00:00",
+      "tags": [
+        "会見"
+      ],
+      "topic": "記者会見",
+      "video": "vlR2bOSN3xw",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 1331,
+        "checkedAt": "2026-12-16T08:00:06.418225+00:00"
+      }
     }
   ],
   "projects": [
@@ -1220,8 +1240,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-15T17:02:11.063098+00:00",
-    "note": "2026-12-15T17:02:11.613165+00:00"
+    "YouTube": "2026-12-16T08:00:06.048154+00:00",
+    "note": "2026-12-16T08:00:06.418094+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

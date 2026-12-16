@@ -48,7 +48,7 @@ window.PORTAL_DATA={
       "topic": "新空港線",
       "publishedAt": "2026-10-01T02:09:03.000Z",
       "image": "https://assets.st-note.com/production/uploads/images/319471390/rectangle_large_type_2_b4dd0ac523ec806820d6be0fd016301e.jpeg?fit=bounds&quality=85&width=1280",
-      "imageCheckedAt": "2026-12-15T17:02:17.059948+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999500+00:00"
     },
     {
       "id": "n86ff1a942838",
@@ -64,7 +64,7 @@ window.PORTAL_DATA={
       "topic": "2連ポスター",
       "publishedAt": "2026-11-12T01:45:46.000Z",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/329419455450b10c4cacec3a7c2f6b12f283f017.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059955+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999507+00:00"
     },
     {
       "id": "n64b14fc0dd12",
@@ -80,7 +80,7 @@ window.PORTAL_DATA={
       "topic": "議会・AI",
       "publishedAt": "2026-11-18T14:43:40+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/59f74329e5d404b0f411a69a4285d6e126382725.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059946+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999498+00:00"
     },
     {
       "id": "nc294e5265a47",
@@ -96,7 +96,7 @@ window.PORTAL_DATA={
       "topic": "選挙・政治活動",
       "publishedAt": "2026-11-20T14:15:45+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/c1edf1c17fda6f543ca92db6c4d3c66d97ad7a84.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059963+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999512+00:00"
     },
     {
       "id": "m5sCaTJEZyM",
@@ -339,7 +339,7 @@ window.PORTAL_DATA={
       "topic": "教育・社会",
       "publishedAt": "2026-11-28T16:01:37+00:00",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/334322ab84d6ebbb46f9385fba0bcd0fe5275b96.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059922+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999478+00:00"
     },
     {
       "id": "ihmuKJx3Y7E",
@@ -671,7 +671,7 @@ window.PORTAL_DATA={
       ],
       "topic": "個人情報管理",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/dc15cd2e61cc956b0271fc118dfa718318638be3.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059940+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999494+00:00"
     },
     {
       "id": "n966301d0c8af",
@@ -687,7 +687,7 @@ window.PORTAL_DATA={
       ],
       "topic": "個人情報管理",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/ccc3263ff800cbed3c2ca667c7b1e990970a07e9.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059958+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999509+00:00"
     },
     {
       "id": "n4cb42ba0e416",
@@ -703,7 +703,7 @@ window.PORTAL_DATA={
       ],
       "topic": "個人情報管理",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/1dffd8cf6348cdcc0ec730cebae36fc3e24a3e5b.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059933+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999488+00:00"
     },
     {
       "id": "n81f85b62ff2c",
@@ -719,7 +719,7 @@ window.PORTAL_DATA={
       ],
       "topic": "コンビニ交付",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/24c696f848a1bbdcbde6bf9cc6557b7fc1853f6b.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059953+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999505+00:00"
     },
     {
       "id": "na8e3650a7cc9",
@@ -734,7 +734,7 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/1aa3027c7d054cdb01fe7f9738646ac99d4a921d.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059960+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999510+00:00"
     },
     {
       "id": "n42b9c09f499c",
@@ -750,7 +750,7 @@ window.PORTAL_DATA={
       ],
       "topic": "コンビニ交付",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/64d11594dbd0411bd812f267842996f6ccdb915c.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059930+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999485+00:00"
     },
     {
       "id": "ne2777352b7ff",
@@ -766,7 +766,7 @@ window.PORTAL_DATA={
       ],
       "topic": "議会・AI",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/8082a282c516e19a36d204242bd9dc7126d615ae.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059970+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999518+00:00"
     },
     {
       "id": "n634449533435",
@@ -779,7 +779,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/7e89269acfa12e43b9783aa5c16575e34dcc0117.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059943+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999496+00:00"
     },
     {
       "id": "ne7ee53b65410",
@@ -792,7 +792,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/f203257c60a3d3f2a6f4cfe3c7118b002101b9c0.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059972+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999519+00:00"
     },
     {
       "id": "n1dc75e1ca37f",
@@ -808,7 +808,7 @@ window.PORTAL_DATA={
       ],
       "topic": "新空港線",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/0d9c56e3150d9cd607b9790645c707f08c9e7011.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059914+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999470+00:00"
     },
     {
       "id": "n128fac891274",
@@ -824,7 +824,7 @@ window.PORTAL_DATA={
       ],
       "topic": "新空港線",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/de06dfcee4bd27a31979b683339339bb68792e86.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059885+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999446+00:00"
     },
     {
       "id": "nd6f1bccd2dac",
@@ -837,7 +837,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/0d9fe9b7e4fd89f36d0037daa409c46986310bc7.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059967+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999516+00:00"
     },
     {
       "id": "ncffed2ed3349",
@@ -850,7 +850,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/602d408e63f83cef8a381dc4b565ff9d954d7f48.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059965+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999514+00:00"
     },
     {
       "id": "n290f1f3cdae8",
@@ -866,7 +866,7 @@ window.PORTAL_DATA={
       ],
       "topic": "新空港線",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/f70692ecbf94205225e368735324e294350e9cd4.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059925+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999481+00:00"
     },
     {
       "id": "nf1f40984785a",
@@ -882,7 +882,7 @@ window.PORTAL_DATA={
       ],
       "topic": "新空港線",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/2ccdfb1b822eb388ab22b59384487fde30daa108.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059974+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999521+00:00"
     },
     {
       "id": "n2c3243f7ab74",
@@ -897,7 +897,7 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "image": "https://assets.st-note.com/production/uploads/images/345320629/profile_dd3005db892a3ddf305c2b5cc9b99e5c.png?fit=bounds&format=jpeg&quality=85&width=330",
-      "imageCheckedAt": "2026-12-15T17:02:17.059928+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999483+00:00"
     },
     {
       "id": "nf7b0e1f2f93b",
@@ -912,7 +912,7 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "image": "https://assets.st-note.com/production/uploads/images/345320629/profile_dd3005db892a3ddf305c2b5cc9b99e5c.png?fit=bounds&format=jpeg&quality=85&width=330",
-      "imageCheckedAt": "2026-12-15T17:02:17.059976+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999523+00:00"
     },
     {
       "id": "n6dad553da754",
@@ -927,7 +927,7 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "image": "https://assets.st-note.com/production/uploads/images/42590975/picture_pc_79ba8944121b61155c1a6028b275e761.jpg",
-      "imageCheckedAt": "2026-12-15T17:02:17.059951+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999503+00:00"
     },
     {
       "id": "n2152e56e1a30",
@@ -942,7 +942,7 @@ window.PORTAL_DATA={
       ],
       "topic": "選挙・政治活動",
       "image": "https://assets.st-note.com/production/uploads/images/42587213/picture_pc_c9a3ba764241fc96ea1e6715b3d84e30.jpg",
-      "imageCheckedAt": "2026-12-15T17:02:17.059919+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999476+00:00"
     },
     {
       "id": "n5f12979fa208",
@@ -955,7 +955,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://assets.st-note.com/production/uploads/images/345320629/profile_dd3005db892a3ddf305c2b5cc9b99e5c.png?fit=bounds&format=jpeg&quality=85&width=330",
-      "imageCheckedAt": "2026-12-15T17:02:17.059936+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999490+00:00"
     },
     {
       "id": "S4ZxI6Cg_Wg",
@@ -1055,7 +1055,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/a920a383e958a215ff7c02ba5108721532f23519.png",
-      "imageCheckedAt": "2026-12-15T17:02:17.059938+00:00"
+      "imageCheckedAt": "2026-12-16T18:53:33.999492+00:00"
     },
     {
       "id": "i_Ylg9AvBZE",
@@ -1263,12 +1263,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-16T12:46:03.674460+00:00",
-    "note": "2026-12-16T12:46:04.506785+00:00"
+    "YouTube": "2026-12-16T18:53:30.097061+00:00",
+    "note": "2026-12-16T18:53:30.377762+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "manual",
-    "YouTube": "manual"
+    "note": "automatic",
+    "YouTube": "automatic"
   }
 };

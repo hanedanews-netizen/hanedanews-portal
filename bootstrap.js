@@ -1,20 +1,18 @@
 'use strict';
-// Use the portal's current brand asset for note-generated social/profile covers.
+// Restore note-provided article previews; keep validated image hosts.
 window.portalNoteCover=function(entry){
  const u=entry&&entry.image;
  if(entry?.media!=='note'||typeof u!=='string')return null;
  try{
   const p=new URL(u);
   if(p.protocol!=='https:'||p.username||p.password||p.port||!['assets.st-note.com','note-cdn.imgix.net','d2l930y2yx77uc.cloudfront.net'].includes(p.hostname))return null;
-  const branded=/^\/(?:production\/social_images\/|assets\/default\/)/.test(p.pathname);
-  return {src:branded?'logo.webp?v=20261213-note-brand':u,branded};
+  return {src:u,branded:false};
  }catch{return null}
 };
 window.portalApplyNoteCover=function(img,entry){
  const c=window.portalNoteCover(entry);
  if(!c)return false;
  img.src=c.src;
- if(c.branded){img.style.objectFit='contain';img.style.background='#151f27';img.style.padding='12px';}
  return true;
 };
 

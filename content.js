@@ -1230,6 +1230,19 @@ window.PORTAL_DATA={
         "durationSeconds": 1667,
         "checkedAt": "2026-12-16T12:46:04.506962+00:00"
       }
+    },
+    {
+      "id": "nb21e691728ac",
+      "media": "note",
+      "kind": "記事",
+      "title": "〖第2報〗神奈川維新、前回当選36人の現在地 現職公認発表に名前がなかった15人は今 相次いだ会派分裂・解散と再編",
+      "url": "https://note.com/hanedayukimasa/n/nb21e691728ac",
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T01:45:29+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/e1b23e1d389b890a03f1513c54c6497b2e85494c.png",
+      "imageCheckedAt": "2026-12-18T07:24:07.318101+00:00"
     }
   ],
   "projects": [
@@ -1263,8 +1276,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-18T01:44:23.196543+00:00",
-    "note": "2026-12-18T01:44:23.779650+00:00"
+    "YouTube": "2026-12-18T07:24:06.528364+00:00",
+    "note": "2026-12-18T07:24:06.880889+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

@@ -1243,6 +1243,42 @@ window.PORTAL_DATA={
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/e1b23e1d389b890a03f1513c54c6497b2e85494c.png",
       "imageCheckedAt": "2026-12-18T07:24:07.318101+00:00"
+    },
+    {
+      "id": "IWN_GT6V8Ck",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "【大田区】防犯対策に最大3万円！12月28日までに購入・設置・申請を #Shorts",
+      "url": "https://www.youtube.com/watch?v=IWN_GT6V8Ck",
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T10:37:03+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "IWN_GT6V8Ck",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 46,
+        "checkedAt": "2026-12-18T14:12:01.045565+00:00"
+      }
+    },
+    {
+      "id": "lWOceBK8g-8",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "【大田区の防犯補助金】最大3万円｜防犯カメラの設置条件・補助額の計算・申請方法を2分で解説【12月28日締切】",
+      "url": "https://www.youtube.com/watch?v=lWOceBK8g-8",
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T10:36:50+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "lWOceBK8g-8",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 121,
+        "checkedAt": "2026-12-18T14:12:01.045565+00:00"
+      }
     }
   ],
   "projects": [
@@ -1276,8 +1312,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-18T07:24:06.528364+00:00",
-    "note": "2026-12-18T07:24:06.880889+00:00"
+    "YouTube": "2026-12-18T14:12:00.266251+00:00",
+    "note": "2026-12-18T14:12:01.045409+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

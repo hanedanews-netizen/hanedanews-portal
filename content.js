@@ -1279,6 +1279,42 @@ window.PORTAL_DATA={
         "durationSeconds": 121,
         "checkedAt": "2026-12-18T14:12:01.045565+00:00"
       }
+    },
+    {
+      "id": "yJWCv8-4bNw",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "大田区で政治を身近に。政治カフェCABINってどんなところ？｜会場・チラシ画像付き",
+      "url": "https://www.youtube.com/watch?v=yJWCv8-4bNw",
+      "date": "2026-12-19",
+      "publishedAt": "2026-12-19T14:38:12+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "yJWCv8-4bNw",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 294,
+        "checkedAt": "2026-12-19T17:36:39.559267+00:00"
+      }
+    },
+    {
+      "id": "D68cnLhOA6I",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "政治家って普段、何をしてるの？ 大田区の「政治カフェCABIN」｜対談版",
+      "url": "https://www.youtube.com/watch?v=D68cnLhOA6I",
+      "date": "2026-12-19",
+      "publishedAt": "2026-12-19T14:37:25+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "D68cnLhOA6I",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 294,
+        "checkedAt": "2026-12-19T17:36:39.559267+00:00"
+      }
     }
   ],
   "projects": [
@@ -1312,8 +1348,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-19T13:09:39.775784+00:00",
-    "note": "2026-12-19T13:09:40.071958+00:00"
+    "YouTube": "2026-12-19T17:36:39.153295+00:00",
+    "note": "2026-12-19T17:36:39.559118+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

@@ -1,24 +1,123 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ChatGPTを活用した地方議会会議録システムの無償提供構想。Word・PDFを活用した閲覧、検索、発言集計、事務局業務の効率化を目指します。"><title>議会会議録・テスト公開｜羽田ゆきまさ報道局</title><style>:root{color-scheme:light;--ink:#142d3b;--muted:#536976;--navy:#123c56;--accent:#0c6280;--border:#d5e2e7;--paper:#fff;--bg:#f2f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid #e0a026;outline-offset:4px}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}header{background:var(--navy);color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0}header a{color:#fff;text-decoration:none}header strong{font-size:1.08rem}.brand{display:flex;flex-direction:column;line-height:1.5}.brand small{font-size:.82rem;color:#d5e5ee}nav{display:flex;gap:18px;flex-wrap:wrap}main{padding:28px 0 40px}.hero{padding:26px 28px;border:1px solid var(--border);border-radius:16px;background:white;margin-bottom:26px;border-top:5px solid var(--accent)}h1{font-size:clamp(1.7rem,4.7vw,2.45rem);line-height:1.25;margin:10px 0 12px;letter-spacing:.01em}h2{font-size:1.25rem;margin:0 0 16px}h3{font-size:1.15rem;margin:5px 0}p{margin:8px 0 12px}.muted{color:var(--muted)}.tag{display:inline-flex;background:#e8f3f7;color:#174c65;border-radius:6px;padding:4px 10px;font-size:.88rem;font-weight:650}.status{font-size:.9rem;font-weight:650;color:#315d49}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.tile{display:flex;flex-direction:column;background:white;border:1px solid var(--border);border-radius:12px;padding:20px;min-width:0;box-shadow:0 2px 3px #183d5010}.tile p.desc{flex:1}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:7px;background:var(--accent);color:white;font-weight:650;text-decoration:none;min-height:44px;line-height:1.3;text-align:center}.btn:hover{background:#084a62}.btn.alt{background:white;border:1px solid #a7c0cb;color:#165269}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions a{flex:1;min-width:145px}.office{margin-top:26px;padding:22px;border:1px solid #9db8c5;border-radius:12px;background:#e8f2f6}.office h2{margin-bottom:8px}.notice{margin-top:20px;padding:14px 17px;border-left:4px solid #b78b30;background:#fffaf0;border-radius:4px;font-size:.92rem}.back{font-size:.94rem;margin-bottom:14px}.inline-link{display:inline-block;margin-top:12px}footer{border-top:1px solid var(--border);padding:20px 0;color:#536976;font-size:.9rem;background:white}@media(max-width:600px){.hero{padding:20px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.actions a{width:100%}}.skip{position:absolute;left:8px;top:-100px;background:white;color:var(--navy);padding:10px;z-index:10}.skip:focus{top:8px}.intro{max-width:880px}.hero p{font-size:1.06rem}.hero .actions a{flex:0 1 auto;min-width:0}.section{margin:32px 0}.section h2{font-size:1.45rem;line-height:1.4}.section-intro{max-width:880px;color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:12px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.feature{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:20px}.feature h3{margin:4px 0 8px;line-height:1.4}.feature p{margin:0}.feature .state{display:block;color:var(--muted);font-size:.88rem;font-weight:650;margin-bottom:5px}.workflow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;margin:18px 0}.workflow li{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;counter-increment:step}.workflow li:before{content:counter(step);display:grid;place-items:center;width:30px;height:30px;background:var(--navy);color:#fff;border-radius:50%;font-weight:700;margin-bottom:8px}.workflow h3{font-size:1rem;line-height:1.4}.workflow p{font-size:.94rem;margin:6px 0 0}.data-list{margin:10px 0 0;padding-left:1.4em}.data-list li{margin:.6em 0}.office{border-color:#8daab9}.office .actions a{flex:0 1 auto}.fine{color:var(--muted);font-size:.94rem}.table-status{margin-top:10px}.section[id],.office[id]{scroll-margin-top:20px}@media(max-width:760px){.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feature-grid,.workflow{grid-template-columns:1fr}.panel,.feature{padding:17px}.hero .actions a,.office .actions a{width:100%;flex:auto}.section{margin:25px 0}.section h2{font-size:1.25rem}nav{gap:12px}}</style></head><body><a class="skip" href="#main">本文へ移動</a>
-<header><div class="wrap"><a class="brand" href="./index.html"><strong>議会会議録</strong><small>羽田ゆきまさ報道局</small></a><nav aria-label="ナビゲーション"><a href="#public-title">議会一覧</a><a href="#features">機能</a><a href="#office-title">議会事務局の方へ</a><a href="https://hanedanews.com/">報道局トップ</a></nav></div></header>
-<main class="wrap" id="main">
-<section class="hero"><span class="tag">テスト公開中・無償提供を目指す開発プロジェクト</span><h1>AIを活用した地方議会会議録システム</h1><div class="intro"><p>羽田ゆきまさ報道局では、ChatGPTを活用し、地方議会の会議録を閲覧・検索しやすい総合的なサイトにするシステムを開発しています。</p><p>専用の会議録システムを導入せず、WordやPDFで会議録を掲載している議会を対象に、公開資料をAIと自動処理プログラムで収集・解析・データベース化し、開発したシステムを議会事務局へ無償提供することを目指しています。</p><p>住民への情報公開の充実、議会事務局の業務負担の軽減、システム導入・運用にかかる経費の削減につなげることが目的です。</p></div><div class="actions"><a class="btn" href="#public-title">公開見本を見る</a><a class="btn alt" href="#office-title">議会事務局の方へ</a></div></section>
-<section class="section" aria-labelledby="public-title"><h2 id="public-title">一般公開の見本　議会を選ぶ</h2><p class="section-intro">2024年・2025年の2年分を一般公開の見本としています。中城村は全文閲覧・検索、飯塚市・浜田市は現時点では掲載情報と公式原本へのリンクを案内しています。</p><div class="grid"><article class="tile"><span class="muted">沖縄県</span><h3>中城村議会</h3><p class="status">2024年・2025年｜全文閲覧・検索</p><p class="desc">2024年と2025年の会議録全文を公開見本として収録。発言者別の表示や全文検索を利用できます。</p><a class="btn" href="./47328/index.html">2024・2025年の会議録を閲覧</a></article><article class="tile"><span class="muted">福岡県</span><h3>飯塚市議会</h3><p class="status">2024年・2025年｜会議録案内</p><p class="desc">本会議・常任委員会・議会運営委員会の掲載確認済み情報と公式原本へのリンクを掲載しています。</p><a class="btn" href="./40205/index.html">2024・2025年の会議録を閲覧</a></article><article class="tile"><span class="muted">島根県</span><h3>浜田市議会</h3><p class="status">2024年・2025年｜委員会等の記録案内</p><p class="desc">委員会等の要点記録の掲載情報を案内しています。本会議等は公式検索システムも利用できます。</p><a class="btn" href="./32202/index.html">2024・2025年の会議録を閲覧</a></article></div></section>
-<section class="section" id="features" aria-labelledby="features-title"><h2 id="features-title">会議録を読む・調べるための機能</h2><p class="section-intro">全文検索に加え、発言内容をより理解しやすくする機能や、従来の会議録システムではあまり見られない機能を取り入れています。機能の対応状況は議会・年度によって異なります。</p>
-<div class="feature-grid">
-<article class="feature"><span class="state">中城村公開見本で利用可能</span><h3>年度・会議別閲覧と全文検索</h3><p>開催年、会期、会議を選んで閲覧し、キーワードや発言者などから必要な会議録を探すことができます。</p></article>
-<article class="feature"><span class="state">中城村公開見本で利用可能</span><h3>LINE風の会議録表示</h3><p>議員の質問と行政側の答弁を会話形式で表示し、誰がどのように発言したかを把握しやすくします。通常の文章表示など、複数の形式を選択できます。</p></article>
-<article class="feature"><span class="state">中城村公開見本で利用可能</span><h3>議員・発言者別の集計</h3><p>発言回数、発言文字数、平均文字数などを集計します。議事進行と質問・討論等を区別し、議会活動を確認する参考情報として利用できます。発言量は活動の質を評価する指標ではありません。</p></article>
-<article class="feature"><span class="state">中城村公開見本で利用可能</span><h3>発言種別の自動分類</h3><p>議事進行、一般質問、議案質疑、答弁、討論、提案理由説明、委員長報告などを分類します。判定が難しい場合は前後の発言も参照し、自動分類の根拠を確認できる仕組みを取り入れています。</p></article>
-<article class="feature"><span class="state">中城村公開見本で利用可能・精度検証中</span><h3>表や数値の検索・文書出力</h3><p>予算書、給与表、新旧対照表などの表を、可能な限り元の構造を保ってデータベース化し、文字や数値の検索、Word用文書や印刷・PDF出力に活用します。表の再現精度と出力形式は検証中です。</p></article>
-<article class="feature"><span class="state">HDI-MIN-ERRとの連携を開発中</span><h3>誤字・脱字・不整合のチェック</h3><p>独自の会議録誤記検証システムを活用し、誤字、脱字、重複、誤変換、人名・役職、法令名、議案番号、年月日、金額などの確認候補を検出する仕組みです。原文を自動的に書き換えるものではありません。</p></article>
-</div></section>
-<section class="section" id="management" aria-labelledby="management-title"><h2 id="management-title">新任の職員でも迷わず更新できる管理システム</h2><p class="section-intro">新しい会議の会議録を掲載するときは、現在ホームページへの掲載に使用しているWordやPDFを用意し、更新用の画面に読み込ませるだけで、登録に必要な処理を始められる仕組みを開発しています。</p>
-<p>専門的なIT知識がない職員や、議会事務局に異動してきたばかりで議会業務にまだ慣れていない職員でも、画面の案内に沿って確認・訂正・公開を進められる、使いやすくミスの起きにくいシステムを目指します。</p>
-<div class="panel"><h3>これまでの業務をほとんど変えずに導入</h3><p>現在ホームページに掲載するために作成しているWord・PDF文書があれば、新しい会議の追加に利用できます。議事録サイト専用の原稿を別途作成したり、発言内容を一件ずつ入力したりする必要はありません。</p><p>これまでの会議録作成業務はそのままに、用意した文書を更新画面に読み込ませ、自動解析・誤記候補の確認を経て公開する仕組みです。職員の業務負担がほとんど増えないことを目指し、日常の更新作業の効率化を図ります。</p></div>
-<ol class="workflow"><li><h3>会議録を読み込む</h3><p>これまでホームページに掲載してきた形式のWord・PDFを用意し、更新用の画面に読み込ませます。</p></li><li><h3>自動解析・ERRチェック</h3><p>開催日、会議名、発言者などを自動抽出し、検索用データを作成。HDI-MIN-ERRで誤字・脱字や不整合の候補を検出します。</p></li><li><h3>職員が確認・訂正</h3><p>抽出内容と誤記候補を画面で確認。原稿を照合し、必要な訂正を行い、公開前の表示を確認します。</p></li><li><h3>会議録を公開</h3><p>内容を確認し、公開の操作を行います。指定した日時に予約公開することも想定しています。</p></li></ol>
-<div class="panel"><h3>外部業者への依頼を減らし、事務局内で更新できる仕組みへ</h3><p>新しい会議のたびに外部業者へデータ加工・登録を依頼するのではなく、事務局の職員自身が会議録を追加・更新できる仕組みを目指します。</p><p>画面には必要な操作や確認事項を分かりやすく表示し、必須項目の入力漏れ、会議の重複登録、誤った年度への登録、確認前の公開などを防ぐためのチェック機能も整備します。担当者が代わっても同じ手順で更新できることを重視します。</p><p class="fine">これは開発・検証中の管理機能です。ERRチェックは誤りの候補を提示するもので、会議録原文を自動で書き換えるものではありません。訂正と公開は議会事務局が内容を確認・判断したうえで行う仕組みとします。</p><p class="fine">Word・PDFの書式は議会ごとに異なります。複雑な書式への対応、誤記検査との完全連携、登録・承認・予約公開等は開発・検証中です。</p></div></section>
-<section class="section" id="portability" aria-labelledby="portability-title"><h2 id="portability-title">特定の業者に依存しない会議録データの管理</h2><div class="panel"><p>議会自身が会議録データを管理・活用し、将来にわたって自由にシステムを選択できることを重視しています。無償提供したシステムを使い続けることを前提とはしません。</p><ul class="data-list"><li><strong>汎用形式で再利用：</strong> 会議録本文、発言者、会議情報、発言分類などをCSVやExcel等で出力・再利用できる仕組みを整備します。</li><li><strong>職員にも理解しやすいデータ：</strong> データ項目の意味を日本語で説明し、専門知識がなくても確認できるようにします。文字コードや外字・使用制限のある漢字にも配慮します。</li><li><strong>他社システムへの移行：</strong> 将来、別のシステムを導入する際にも、蓄積したデータを再利用できるよう、各社の受入仕様に対応した変換機能の開発を進めています。</li></ul><p class="fine">他社システムへの直接移行の可否は、移行先のデータ受入仕様等によります。変換機能の対応範囲や移行費用は未確定であり、加工費が必ず不要になることを保証するものではありません。</p></div></section>
-<section class="office" aria-labelledby="office-title"><h2 id="office-title">議会事務局の方へ</h2><p>中城村議会の事務局向け検証サイトでは、2012～2025年の収録資料・全文検索・発言表示等を、専用IDとパスワードで確認できます。</p><p>導入を検討される際は、既存の公開書式や運用方法、必要な機能などを確認し、無償提供に向けた検証を進めたいと考えています。</p><div class="actions"><a class="btn" href="./47328/review/index.html">中城村議会　事務局用ログイン</a></div><p class="muted">事務局用の認証情報は個別にご案内します。他の議会の事務局用検証サイトは準備中です。無償提供はシステムの提供を想定しており、設置・運用環境等の条件は今後確認します。</p></section>
-<aside class="notice"><strong>テスト公開について</strong><p>本サイトは羽田ゆきまさ報道局による非公式の検証用サイトです。公開見本の抽出・分類結果には誤りが含まれる可能性があります。会議録の内容・訂正については各議会が公表している公式原本をご確認ください。</p></aside>
-</main><footer><div class="wrap">羽田ゆきまさ報道局｜非公式・テスト公開<br>各議会の公式サイトではありません。</div></footer></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="議事録検索システムを無償提供することで、導入していない地方議会の費用負担を抑え、議会情報の公開を支援する取り組みです。全国の議員・住民・議会事務局が更新デモを無料で体験できます。">
+<title>議事録検索システム無償提供プロジェクト | 羽田ゆきまさ報道局</title>
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+.project-home{--project-title:#143e4a;--project-accent:#08736e;--project-text:#263e4e;--project-muted:#4a6170}
+.project-home section{margin:0 0 30px}
+.project-home h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.025em;line-height:1.4;margin:0 0 10px;color:var(--project-title)}
+.project-home p{overflow-wrap:anywhere}
+.project-hero{background:linear-gradient(125deg,#163b49 0%,#155f61 100%);border-radius:18px;color:#fff;padding:clamp(26px,4.5vw,52px);margin-top:26px!important;box-shadow:0 7px 25px #133d4910}
+.project-hero .project-name{font-size:14px;font-weight:700;color:#c9eee7;margin:0 0 12px}
+.project-hero h1{font-size:clamp(32px,4.5vw,47px);font-weight:800;line-height:1.27;letter-spacing:-.045em;margin:0 0 20px;max-width:850px}
+.project-hero .lead{font-size:clamp(16px,2vw,18px);line-height:1.9;color:#e4f3f2;margin:0;max-width:850px}
+.project-hero .hero-link{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#125753;border-radius:7px;padding:12px 19px;margin-top:22px;font-weight:800;text-decoration:none;font-size:15px}
+.project-hero .hero-link:hover{background:#dcefea}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.project-hero .hero-actions .hero-link{margin:0}
+.project-hero .hero-link.secondary{background:transparent;border:1px solid #b9e2dd;color:white}
+.project-hero .hero-link.secondary:hover{background:#fff2}
+.try-demo{border:1px solid #bed9d4;border-radius:12px;background:#fff;padding:clamp(20px,3vw,31px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:25px;align-items:center;scroll-margin-top:16px}
+.try-demo p{color:var(--project-text);line-height:1.8;margin:0 0 12px}
+.try-demo .audience{font-size:14px;font-weight:800;color:var(--project-accent);margin:0 0 8px}
+.try-demo .demo-cta{display:inline-flex;background:#08736e;color:#fff;padding:12px 18px;font-weight:800;border-radius:7px;text-decoration:none;align-items:center;gap:10px}
+.try-demo .demo-cta:hover{background:#075e5a}
+.try-demo .demo-cta:focus-visible{outline:3px solid #e0aa41;outline-offset:3px}
+.try-demo .checks{background:#edf6f4;border-radius:8px;padding:16px 19px}
+.try-demo .checks h3{font-size:16px;color:var(--project-title);margin:0 0 7px}
+.try-demo .checks ul{padding-left:1.25em;margin:0;color:var(--project-text);line-height:1.8;font-size:14px}
+@media(max-width:760px){.try-demo{grid-template-columns:1fr;gap:14px}}
+.project-home .section-intro{margin:0 0 17px;color:var(--project-muted);font-size:15px}
+.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.benefit{border:1px solid var(--line);border-top:3px solid #18847b;background:#fff;padding:19px 21px;border-radius:9px}
+.benefit h3{color:var(--project-title);font-size:18px;margin:0 0 7px;line-height:1.45}
+.benefit p{font-size:15px;color:var(--project-text);margin:0;line-height:1.8}
+.cost-note{font-size:13px;color:var(--project-muted);margin:10px 0 0}
+.update-flow{background:#e7f1ef;border-radius:10px;padding:19px 22px;margin-top:14px}
+.update-flow h3{font-size:16px;margin:0 0 10px;color:var(--project-title)}
+.flow-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.flow-steps li{background:#fff;border:1px solid #ccdfdc;border-radius:7px;padding:10px 12px;color:#1d4c4c;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flow-steps .arrow{color:#56817e;flex-shrink:0}
+.oss{border:1px solid #ccdeda;border-radius:12px;background:#fff;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:18px;align-items:start}
+.oss h2{margin:0 0 9px;font-size:21px}
+.oss-status{display:inline-block;background:#fff2d5;color:#6e4c13;font-size:13px;font-weight:800;border-radius:5px;padding:4px 9px}
+.oss p{margin:0;color:var(--project-text);font-size:15px;line-height:1.8}
+.oss p+p{margin-top:7px;font-size:13px;color:var(--project-muted)}
+.demo-section{border-top:1px solid #cbd8dc;padding-top:26px;scroll-margin-top:16px}
+.demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.demo-card{display:flex;flex-direction:column;min-height:194px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:20px;color:var(--project-text);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.demo-card:hover{border-color:#08736e;box-shadow:0 5px 15px #17414c16}
+.demo-card .prefecture{color:var(--project-accent);font-size:13px;font-weight:700}
+.demo-card strong{font-size:23px;line-height:1.45;margin:5px 0 7px;color:var(--project-title)}
+.demo-card .coverage{color:var(--project-muted);font-size:14px;margin-bottom:14px}
+.demo-card .demo-action{font-size:14px;font-weight:800;color:var(--project-accent);display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid #e2e9e9;padding-top:11px}
+.demo-note{font-size:13px;color:var(--project-muted);margin:14px 0 0;line-height:1.8}
+@media(max-width:960px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.benefits,.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.oss{grid-template-columns:1fr;gap:12px}.project-hero h1{letter-spacing:-.025em}}
+@media(max-width:520px){.project-hero{margin-top:16px!important;border-radius:12px;padding:25px 22px}.project-home section{margin-bottom:25px}.project-hero h1{font-size:clamp(20px,6.5vw,28px);line-height:1.38;letter-spacing:-.035em}.project-hero .lead{font-size:15px}.benefits,.demo-grid,.flow-steps{grid-template-columns:1fr;gap:9px}.benefit,.demo-card{padding:17px}.demo-card{min-height:156px}.flow-steps .arrow{transform:rotate(90deg)}.oss,.update-flow{padding:17px}.project-home h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.demo-card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="mast"><div class="wrap top">
+<a class="brand" href="./"><span class="logo" aria-hidden="true">議</span><div>議会議事録<span>羽田ゆきまさ報道局</span></div></a>
+<nav aria-label="ページ内メニュー"><a href="#purpose">無償提供の取り組み</a><a href="#experience">更新体験デモ</a><a href="#software">プログラム公開</a><a href="#test-councils">試験公開議会</a></nav>
+</div></header>
+<main id="main" class="wrap project-home">
+<section class="project-hero" id="purpose" aria-labelledby="purpose-title">
+<p class="project-name">議事録検索システム無償提供プロジェクト</p>
+<h1 id="purpose-title">議事録検索システムを、<br>無償で、全国の議会へ。</h1>
+<p class="lead">議事録検索システムをまだ導入していない地方議会が、費用負担を抑えてシステム化できるように。羽田ゆきまさ報道局は、自治体向けの議事録検索・公開プログラムを開発し、無償提供を目指しています。住民が議会の議論を手軽に調べられる環境づくりをお手伝いします。</p>
+<div class="hero-actions"><a class="hero-link" href="update-demo/">誰でも更新デモを体験する <span aria-hidden="true">→</span></a><a class="hero-link secondary" href="#test-councils">試験公開議会を見る <span aria-hidden="true">↓</span></a></div>
+</section>
+<section aria-labelledby="benefits-title">
+<h2 id="benefits-title">議会事務局の負担を軽く、住民には使いやすく</h2>
+<p class="section-intro">現在の議事録作成・掲載業務を生かしながら、検索できる会議録への移行を支援します。</p>
+<div class="benefits">
+<article class="benefit"><h3>導入費用の負担を抑える</h3><p>プログラムは無償提供を予定。新たなシステムの導入にかかる負担を軽減し、小規模な議会でも活用できる仕組みを目指します。</p></article>
+<article class="benefit"><h3>今あるWord・PDFを活用</h3><p>既存の会議録ファイルを読み込み、議会事務局の職員が専門的なIT知識を必要とせず更新できるよう開発を進めています。</p></article>
+<article class="benefit"><h3>住民が会議録を探しやすく</h3><p>開催日や会議種別に加え、複数年を横断する全文検索などにより、必要な発言や議論を見つけやすい環境を目指します。</p></article>
+</div>
+<div class="update-flow">
+<h3>新しい会議録の更新イメージ（開発中）</h3>
+<ol class="flow-steps"><li>Word・PDFを読み込む <span class="arrow" aria-hidden="true">→</span></li><li>誤記候補を自動検査・職員が確認 <span class="arrow" aria-hidden="true">→</span></li><li>確認後に会議録を公開</li></ol>
+</div>
+<p class="cost-note">※プログラム自体の無償提供を予定しています。利用環境の整備、導入作業・運用保守などに費用が発生する場合があります。</p>
+</section>
+<section class="try-demo" id="experience" aria-labelledby="experience-title">
+<div><p class="audience">全国の議会議員・住民・議会事務局の皆さまへ</p><h2 id="experience-title">会議録を更新する側も、誰でも体験できます。</h2>
+<p>議会の経費節減と情報公開の充実を考えるきっかけとして、議会事務局の更新作業を疑似体験してみませんか。事前の登録や専門知識は不要。2026年の公式会議録を読み込み、意図的に作った練習用の誤記を訂正します。抽出した原文への復元を確認した上で、Word出力と試験登録を体験できます。議会によっては公式原本をダウンロードして読み込む必要があります。</p>
+<p>議員の方は、ご自身の議会での導入・更新方法や既存システムの費用を見直す際の比較材料として、住民の方は議会情報をもっと利用しやすくするための参考としてご活用ください。</p>
+<a class="demo-cta" href="update-demo/">無料の更新体験デモを開く <span aria-hidden="true">→</span></a></div>
+<div class="checks"><h3>体験できること</h3><ul><li>Word・PDFの会議録を読み込む</li><li>ERR候補を一件ずつ確認・訂正する</li><li>訂正済みWordをダウンロードする</li><li>訂正後の本文で2026年の試験ページを生成する</li></ul><p class="cost-note">公開サイトや他の利用者には反映されません。60分で終了します。</p></div>
+</section>
+<section class="oss" id="software" aria-labelledby="software-title">
+<div><h2 id="software-title">公開プログラムについて</h2><span class="oss-status">公開準備中</span></div>
+<div><p>開発プログラムは、<strong>Apache License 2.0</strong> に基づくオープンソースとして、ソースコードを無償公開する予定です。現在、外部ライブラリのライセンス確認や動作検証、導入手順の整備を進めており、プログラムの公開はまだ開始していません。</p>
+<p>公開するのはプログラム本体と関連文書です。各議会の議事録データはプログラムの配布物に含めません。</p></div>
+</section>
+<section class="demo-section" id="test-councils" aria-labelledby="demo-title">
+<h2 id="demo-title">試験公開中の議会</h2>
+<p class="section-intro">実際の会議録を用いた試験公開です。掲載対象は2023～2025年とし、収録済みの年・対応機能は議会ごとに表示しています。</p>
+<div class="demo-grid">
+<a class="demo-card" href="40205/"><span class="prefecture">福岡県</span><strong>飯塚市議会</strong><span class="coverage">2023～2025年<br>86件の本文検索・86件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="32202/"><span class="prefecture">島根県</span><strong>浜田市議会</strong><span class="coverage">2023～2025年<br>528件の本文検索・528件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="47350/"><span class="prefecture">沖縄県</span><strong>南風原町議会</strong><span class="coverage">2023～2025年（3年分）<br>84会議日の全文閲覧・横断検索</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="47328/"><span class="prefecture">沖縄県</span><strong>中城村議会</strong><span class="coverage">2023～2025年<br>98件の本文検索・98件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="10523/"><span class="prefecture">群馬県</span><strong>千代田町議会</strong><span class="coverage">2023～2025年<br>18件の本文検索・18件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="12426/"><span class="prefecture">千葉県</span><strong>長柄町議会</strong><span class="coverage">2023～2025年<br>14件の本文検索・14件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="46468/"><span class="prefecture">鹿児島県</span><strong>大崎町議会</strong><span class="coverage">2023～2025年<br>15件の本文検索・15件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="01432/"><span class="prefecture">北海道</span><strong>新十津川町議会</strong><span class="coverage">2023～2025年<br>26件の本文検索・26件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+<a class="demo-card" href="01586/"><span class="prefecture">北海道</span><strong>むかわ町議会</strong><span class="coverage">2023～2025年<br>24件の本文検索・24件の原本案内</span><span class="demo-action">会議録を見る <span aria-hidden="true">→</span></span></a>
+</div>
+<p class="demo-note">試験公開の収録範囲・対応機能は議会ごとに異なります。これらは各議会の公式システムではありません。議事録の正確な内容や訂正は公式原本をご確認ください。</p>
+</section>
+</main>
+<footer><div class="wrap">羽田ゆきまさ報道局　｜　議事録検索システム無償提供プロジェクト<br>各議会の公式サイトではありません。</div></footer>
+<script type="module" src="assets/demo-nav.mjs?v=20261224-nine"></script></body>
+</html>

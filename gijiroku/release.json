@@ -1,7 +1,7 @@
 {
-  "portal_commit": "2ddb7b6acc883a0fb71cf8649cfb28b0fcd2c941",
-  "minutes_commit": "82907c8b1b2c4a0fa318fffc089a89967d0ad2ff",
+  "portal_commit": "b2f8708595c02946d50a952484751da14aab140d",
+  "minutes_commit": "397beea743dc37ad0e890e190ffe4e8d74a15739",
   "portal_files": 129,
-  "minutes_files": 890,
-  "minutes_bytes": 45292388
+  "minutes_files": 912,
+  "minutes_bytes": 45516238
 }

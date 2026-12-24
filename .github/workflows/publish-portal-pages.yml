@@ -1,0 +1,65 @@
+name: Publish portal and latest public minutes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portal-pages-deployment
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      changed: ${{ steps.versions.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: portal
+          persist-credentials: false
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: hanedanews-netizen/gijiroku
+          ref: main
+          path: minutes
+          persist-credentials: false
+      - name: Build and verify tracked public files
+        run: python3 portal/scripts/build_pages_release.py --portal portal --minutes minutes --output _site
+      - name: Compare deployed release
+        id: versions
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          changed=true
+          if [ "$FORCE" = "false" ] && curl --silent --show-error --fail --max-time 20 --header 'Cache-Control: no-cache' 'https://hanedanews.com/gijiroku/release.json' -o deployed.json; then
+            if cmp -s deployed.json _site/gijiroku/release.json; then changed=false; fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Configure Pages
+        if: steps.versions.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+      - name: Upload public site
+        if: steps.versions.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    if: needs.build.outputs.changed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to hanedanews.com
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1315,6 +1315,42 @@ window.PORTAL_DATA={
         "durationSeconds": 294,
         "checkedAt": "2026-12-19T17:36:39.559267+00:00"
       }
+    },
+    {
+      "id": "18oQOcPJHjM",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "【大田区・入場無料】1月31日開催！morimoriスマイルフェスタ｜ステージ・親子体験・グルメガイド",
+      "url": "https://www.youtube.com/watch?v=18oQOcPJHjM",
+      "date": "2026-12-25",
+      "publishedAt": "2026-12-25T04:47:56+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "18oQOcPJHjM",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 202,
+        "checkedAt": "2026-12-25T09:28:54.190011+00:00"
+      }
+    },
+    {
+      "id": "ZhRhfJgq0y0",
+      "media": "YouTube",
+      "kind": "動画",
+      "title": "【1月31日必着】品川区制80周年記念セレモニー｜入場無料・小中学生優先枠と応募方法",
+      "url": "https://www.youtube.com/watch?v=ZhRhfJgq0y0",
+      "date": "2026-12-25",
+      "publishedAt": "2026-12-25T04:19:25+00:00",
+      "tags": [],
+      "topic": "未分類",
+      "video": "ZhRhfJgq0y0",
+      "videoMeta": {
+        "state": "recorded",
+        "source": "youtube-data-api",
+        "durationSeconds": 216,
+        "checkedAt": "2026-12-25T09:28:54.190011+00:00"
+      }
     }
   ],
   "projects": [
@@ -1348,8 +1384,8 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-25T02:34:24.676300+00:00",
-    "note": "2026-12-25T02:34:25.206578+00:00"
+    "YouTube": "2026-12-25T09:28:53.836831+00:00",
+    "note": "2026-12-25T09:28:54.189850+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

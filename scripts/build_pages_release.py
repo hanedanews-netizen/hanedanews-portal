@@ -6,6 +6,7 @@ import argparse, hashlib, json, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
 
 REVIEW = 'gijiroku/47328/review/index.html'
+PUBLIC_WASM = 'assets/hdi-search-v1.wasm'
 SAFE_SOURCE_ROOTS = {'assets', 'update-demo'}
 SAFE_SUFFIXES = {'.html','.css','.js','.mjs','.json','.gz','.txt','.pdf','.docx','.part','.svg','.png','.webp','.jpg','.jpeg','.woff','.woff2','.ico','.xml'}
 FORBIDDEN_NAMES = {'private','internal','secrets','credentials','credential','passwords','tokens','raw-private','program-source','tests','tools','.git','.github'}
@@ -35,6 +36,8 @@ def copy_file(repo, name, expected, destination):
     actual = hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
     if actual != expected:
         raise ValueError('Uncommitted or corrupt input: '+name)
+    if name == PUBLIC_WASM and not b.startswith(b'\x00asm\x01\x00\x00\x00'):
+        raise ValueError('Invalid WebAssembly v1 header: '+name)
     destination.parent.mkdir(parents=True,exist_ok=True)
     destination.write_bytes(b)
     return len(b)
@@ -47,6 +50,7 @@ def approved_minutes(name):
     if root not in SAFE_SOURCE_ROOTS and not re.fullmatch(r'\d{5}',root): return False
     if any(s.lower() in FORBIDDEN_NAMES or s.startswith('.') for s in p.parts):
         raise ValueError('Non-public source path in public runtime: '+name)
+    if name == PUBLIC_WASM: return True
     if p.name!='LICENSE' and p.suffix.lower() not in SAFE_SUFFIXES:
         raise ValueError('Unexpected file format in public runtime: '+name)
     return True

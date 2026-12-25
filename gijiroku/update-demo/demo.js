@@ -1,18 +1,26 @@
+import {verifyWordBody} from '../assets/word-integrity.mjs?v=20261225-rusttext2';
+import {initTextRust} from '../assets/rust-text.mjs?v=2';
 import {mountSeatEditor,showSeatReview} from '../assets/seat-editor.mjs?v=20261225-seat3';
-import {normalizePdfPages,pdfItemsToPage} from '../assets/pdf-page-normalizer.mjs?v=20261224-cross1';
-import {detectErrors,unresolvedErrors,applyCorrection,keepOriginal,makeWord,seedOfficialTraining,exactTrainingMatch,alternativeTrainingAnswer} from './err-tools.mjs?v=20261224-choice';
-import {loadState,saveState,clearState,compactMeeting,councilURL,meetingURL} from '../assets/demo-state.mjs?v=20261225-seat2';
+import {normalizePdfPages,pdfItemsToPage} from '../assets/pdf-page-normalizer.mjs?v=20261225-rusttext2';
+import {detectErrors,unresolvedErrors,applyCorrection,keepOriginal,makeWord,seedOfficialTraining,exactTrainingMatch,alternativeTrainingAnswer} from './err-tools.mjs?v=20261225-rusttext2';
+import {loadState,saveState,clearState,compactMeeting,councilURL,meetingURL} from '../assets/demo-state.mjs?v=20towns';
 const $=id=>document.getElementById(id), MAX=25*1024*1024, TTL=60*60*1000, NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 let deadline=0, epoch=0, pending=[], meetings=[], selected=null, busy=false, pdfTask=null;
 const downloadUrls=new Set();
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(label,fn,cls)=>{const b=node('button',label,cls);b.type='button';b.addEventListener('click',()=>{if(active())fn();});return b;};
 const link=(label,href,external=false)=>{const a=node('a',label);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+Object.assign(window.realSamples,{"19365":{"page":"https://www.town.minobu.lg.jp/page/1455.html","files":[]},"22301":{"page":"https://www.town.higashiizu.lg.jp/soshiki/gikai_jimukyoku/1/2/588.html","files":[]},"29362":{"page":"https://www.town.miyake.lg.jp/site/gikai/8736.html","files":[]},"42321":{"page":"https://www.town.higashisonogi.lg.jp/gyoseijoho/gikai/796.html","files":[]},"43444":{"page":"https://www.town.kosa.lg.jp/q/aview/149/464.html","files":[]},"45361":{"page":"https://www.town.takaharu.lg.jp/site/gikai/296447.html","files":[]},"46490":{"page":"https://www.town.kinko.lg.jp/gikai-h/chose/gikai/kaigiroku/kaigiroku.html","files":[]},"46525":{"page":"https://www.town.setouchi.lg.jp/gikai/gikaikaigiroku.html","files":[]},"46527":{"page":"https://www.town.tatsugo.lg.jp/gikai/r402teirei.html","files":[]},"01520":{"page":"https://www.town.horonobe.lg.jp/www4/section/gikai/le009f0000008a13.html","files":[]},"03483":{"page":"https://www.town.iwaizumi.lg.jp/docs/2018091200016/","files":[]}});
 function sourceLinks(){
  const code=$('council').value,catalog=window.realSamples[code],s=$('sources'),opts=$('officialExamples');
  s.replaceChildren();opts.replaceChildren();
  s.append(link('公式の会議録掲載ページ',catalog.page,true));
  if(catalog.search)s.append(node('p'),link('公式会議録検索システム',catalog.search,true));
+ if(!catalog.files.length){
+ const btn=node('button','架空のWordで追加・更新を体験');btn.type='button';btn.onclick=()=>importFiles(async()=>{
+ const text='【操作練習用・架空の会議録】\\n令和8年3月5日 第1回定例会\\n○議長（練習議長）　これより本会議を開きます。\\n○１番（練習議員）　図書館の開館時間について、委員員会での検討結果を伺います。\\n○町長（練習町長）　次の会議で報告します。'.replaceAll('\\n','\n');
+ return [new File([makeWord(text)],'令和8年第1回定例会.docx')]},false);opts.append(btn,node('p','架空の練習文書です。実際の会議録は下のファイル選択から読み込めます。'));
+ }
  if(catalog.note)opts.append(node('p',catalog.note,'warn'));
  for(const f of catalog.files){
   const row=node('div',null,'source-card');
@@ -38,7 +46,7 @@ function alive(e){ensure(e===epoch&&active(),'デモが終了しました。');}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');}
 async function inflateLimited(bytes,limit){const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts=[];let n=0;try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;ensure(n<=limit,'展開上限を超えています。');parts.push(value);}}finally{await reader.cancel().catch(()=>{});}const all=new Uint8Array(n);let i=0;for(const part of parts){all.set(part,i);i+=part.length;}return all;}
 async function docx(bytes){const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength), u16=o=>d.getUint16(o,true),u32=o=>d.getUint32(o,true);let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(u32(i)===0x06054b50&&i+22+u16(i+20)===bytes.length){end=i;break;}ensure(end>=0,'WordファイルのZIP構造を確認できません。');ensure(u16(end+4)===0&&u16(end+6)===0&&u16(end+8)===u16(end+10),'分割ZIPは未対応です。');let pos=u32(end+16), size=u32(end+12), count=u16(end+10), total=0, body=null;ensure(count<=2000&&pos+size===end,'Wordファイルの構造が上限外です。');const names=new Set(), decoder=new TextDecoder('utf-8',{fatal:true});
-for(let i=0;i<count;i++){ensure(pos+46<=end&&u32(pos)===0x02014b50,'中央ディレクトリが破損しています。');const flag=u16(pos+8),method=u16(pos+10),comp=u32(pos+20),raw=u32(pos+24),nl=u16(pos+28),el=u16(pos+30),cl=u16(pos+32),offset=u32(pos+42);ensure(pos+46+nl+el+cl<=end,'ZIP項目が破損しています。');const name=decoder.decode(bytes.subarray(pos+46,pos+46+nl));pos+=46+nl+el+cl;ensure(!(flag&1)&&!names.has(name)&&!name.includes('..')&&!name.includes('\\')&&!name.startsWith('/'),'暗号化または不正なZIP形式です。');names.add(name);total+=raw;ensure(total<=50*1024*1024,'Word展開サイズが上限を超えています。');ensure(!/vbaProject|word\/embeddings\//i.test(name),'マクロ・埋め込みオブジェクトを含むファイルは対象外です。');if(name!=='word/document.xml')continue;ensure(offset+30<=end&&u32(offset)===0x04034b50,'Word本文の位置が不正です。');const start=offset+30+u16(offset+26)+u16(offset+28);ensure(start+comp<=end&&raw<=30*1024*1024,'Word本文が上限外です。');ensure(method===0||method===8,'未対応の圧縮方式です。');body=method===0?bytes.subarray(start,start+comp):await inflateLimited(bytes.subarray(start,start+comp),raw);ensure(body.length===raw,'Word本文の展開サイズが一致しません。');}
+for(let i=0;i<count;i++){ensure(pos+46<=end&&u32(pos)===0x02014b50,'中央ディレクトリが破損しています。');const flag=u16(pos+8),method=u16(pos+10),crc=u32(pos+16),comp=u32(pos+20),raw=u32(pos+24),nl=u16(pos+28),el=u16(pos+30),cl=u16(pos+32),offset=u32(pos+42);ensure(pos+46+nl+el+cl<=end,'ZIP項目が破損しています。');const name=decoder.decode(bytes.subarray(pos+46,pos+46+nl));pos+=46+nl+el+cl;ensure(!(flag&1)&&!names.has(name)&&!name.includes('..')&&!name.includes('\\')&&!name.startsWith('/'),'暗号化または不正なZIP形式です。');names.add(name);total+=raw;ensure(total<=50*1024*1024,'Word展開サイズが上限を超えています。');ensure(!/vbaProject|word\/embeddings\//i.test(name),'マクロ・埋め込みオブジェクトを含むファイルは対象外です。');if(name!=='word/document.xml')continue;ensure(offset+30<=end&&u32(offset)===0x04034b50,'Word本文の位置が不正です。');const start=offset+30+u16(offset+26)+u16(offset+28);ensure(start+comp<=end&&raw<=30*1024*1024,'Word本文が上限外です。');ensure(method===0||method===8,'未対応の圧縮方式です。');body=method===0?bytes.subarray(start,start+comp):await inflateLimited(bytes.subarray(start,start+comp),raw);ensure(body.length===raw,'Word本文の展開サイズが一致しません。');verifyWordBody(body,crc);}
 ensure(pos===end&&body,'Word本文が見つかりません。');const xml=decoder.decode(body);ensure(!/<!DOCTYPE|<!ENTITY/i.test(xml),'外部実体のあるXMLは対象外です。');const doc=new DOMParser().parseFromString(xml,'application/xml');ensure(!doc.querySelector('parsererror'),'Word本文XMLが破損しています。');const root=doc.getElementsByTagNameNS(NS,'body')[0];ensure(root,'Word本文がありません。');for(const tag of ['ins','del','moveFrom','moveTo','vanish','webHidden','object','altChunk'])ensure(!root.getElementsByTagNameNS(NS,tag).length,'変更履歴・非表示文字・埋め込み図版等があります。公式原本を確認してください。');
 // Only a text-free, image-free horizontal line is presentation formatting.
 for(const drawing of root.getElementsByTagNameNS(NS,'drawing')){
@@ -78,9 +86,10 @@ async function pdf(bytes,e){ensure(bytes[0]===37&&bytes[1]===80&&bytes[2]===68&&
 function infer(text,file,sha){const source=window.realSamples[$('council').value]?.files.find(f=>f.sha===sha);if(source)return {...source,match:true};const practice=window.practiceSamples?.[sha];if(practice)return {...practice,match:false};const official=$('council').value==='47350'&&window.officialSamples[sha];if(official)return {...official,match:true};const t=(file+'\n'+text.slice(0,3500)).normalize('NFKC');const m=t.match(/(?:令和\s*8\s*年|2026\s*年)[度\s]*(?:第\s*(\d+)\s*回)?[^\n]{0,30}?(定例会|臨時会|本会議)/);const y=t.match(/(?:令和\s*8\s*年|2026\s*年)\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/)||t.match(/2026[-/.](\d{1,2})[-/.](\d{1,2})/);const date=y?'2026-'+y[1].padStart(2,'0')+'-'+y[2].padStart(2,'0'):'';return {title:m?'令和8年'+(m[1]?'第'+m[1]+'回':'')+m[2]:'',date,match:false,practice:text.trimStart().startsWith('【操作練習用・架空の会議録】'),reimported:true};}
 async function importFiles(getFiles,training=false,expected=null){
  if(!active()||busy)return;
+ const rustReady=initTextRust();
  busy=true;setInputBusy(true);const e=epoch;const errors=[];
  try{
-  const files=await getFiles();alive(e);
+  const files=await getFiles();alive(e);await rustReady;alive(e);
   ensure(pending.length+meetings.length+files.length<=10,'追加できる原本は合計10件までです。');
   for(const file of files){
    alive(e);$('status').textContent=file.name+' を読み込み中…';
@@ -288,3 +297,5 @@ const requestedCouncil=new URLSearchParams(location.search).get('council');if(re
 const saved=loadState();if(saved){deadline=saved.deadline;$('council').value=saved.council;meetings=saved.meetings;pending=saved.pending;epoch++;resumeControls();}
 sourceLinks();render();renderReview();
 $('seat-editor').addEventListener('seat-draft-changed',renderReview);
+
+

@@ -1242,7 +1242,7 @@ window.PORTAL_DATA={
       "tags": [],
       "topic": "未分類",
       "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/e1b23e1d389b890a03f1513c54c6497b2e85494c.png",
-      "imageCheckedAt": "2026-12-25T02:34:26.509753+00:00"
+      "imageCheckedAt": "2026-12-26T07:55:56.163430+00:00"
     },
     {
       "id": "IWN_GT6V8Ck",
@@ -1385,7 +1385,7 @@ window.PORTAL_DATA={
   ],
   "sync": {
     "YouTube": "2026-12-26T01:52:10.766712+00:00",
-    "note": "2026-12-26T01:52:11.341111+00:00"
+    "note": "2026-12-26T07:55:55.574953+00:00"
   },
   "syncMode": "manual",
   "syncModes": {

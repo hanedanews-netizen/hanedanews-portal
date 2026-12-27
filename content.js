@@ -1381,6 +1381,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews-netizen.github.io/gikai-converter-lab/errcheck-view/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "議事録検索システム無償提供プロジェクト",
+      "desc": "地方議会向け議事録検索・公開システムの試験公開と更新体験デモ。",
+      "url": "https://hanedanews.com/gijiroku/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

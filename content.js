@@ -1402,6 +1402,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews-netizen.github.io/political-finance/polreg.html",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "議会文書表ラボ（多機能版）",
+      "desc": "請願・陳情文書表の作成、自治体別ひな型、一括処理・品質検査を試せる公開デモ版（試作・非公式）。",
+      "url": "https://hanedanews-netizen.github.io/gikai-converter-lab/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

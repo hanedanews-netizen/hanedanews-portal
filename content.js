@@ -1395,6 +1395,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews.com/gikai/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "全国政治団体名簿検索",
+      "desc": "団体名・代表者・会計責任者などから政治団体の公式名簿を検索。",
+      "url": "https://hanedanews-netizen.github.io/political-finance/polreg.html",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

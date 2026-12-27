@@ -34,4 +34,8 @@ assert.equal(S.services([{title:'議会文書表ラボ（多機能版）',approv
 assert.equal(S.services([{title:'議会文書表ラボ（多機能版）',approved:true,visibility:'private',url:'https://hanedanews-netizen.github.io/gikai-converter-lab/'}],'多機能版').length,0);
 assert.ok(search.services('議会文書表').some(s=>s.url==='https://hanedanews-netizen.github.io/gikai-converter/'));
 assert.ok(search.services('議会文書表').some(s=>s.url==='https://hanedanews-netizen.github.io/gikai-converter-lab/'));
-console.log('Portal search regression tests passed (28 assertions)');
+assert.equal(search.services('議会とお金').length,1);
+assert.equal(search.services('議会とお金')[0].url,'https://money.hanedanews.com/');
+assert.equal(S.services([{title:'議会とお金',approved:false,visibility:'public',url:'https://money.hanedanews.com/'}],'議会とお金').length,0);
+assert.equal(S.services([{title:'議会とお金',approved:true,visibility:'private',url:'https://money.hanedanews.com/'}],'議会とお金').length,0);
+console.log('Portal search regression tests passed (32 assertions)');

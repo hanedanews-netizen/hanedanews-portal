@@ -20,4 +20,8 @@ assert.equal(search.services('議事録検索システム無償提供プロジ�
 assert.equal(search.services('議事録検索システム無償提供プロジェクト')[0].url,'https://hanedanews.com/gijiroku/');
 assert.equal(S.services([{title:'議事録検索システム',approved:false,visibility:'public',url:'https://hanedanews.com/gijiroku/'}],'議事録検索').length,0);
 assert.equal(S.services([{title:'議事録検索システム',approved:true,visibility:'private',url:'https://hanedanews.com/gijiroku/'}],'議事録検索').length,0);
-console.log('Portal search regression tests passed (14 assertions)');
+assert.equal(search.services('みらい議会').length,1);
+assert.equal(search.services('みらい議会')[0].url,'https://hanedanews.com/gikai/');
+assert.equal(S.services([{title:'みらい議会',approved:false,visibility:'public',url:'https://hanedanews.com/gikai/'}],'みらい議会').length,0);
+assert.equal(S.services([{title:'みらい議会',approved:true,visibility:'private',url:'https://hanedanews.com/gikai/'}],'みらい議会').length,0);
+console.log('Portal search regression tests passed (18 assertions)');

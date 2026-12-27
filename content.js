@@ -1388,6 +1388,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews.com/gijiroku/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "羽田ゆきまさ版 みらい議会",
+      "desc": "全国1,788議会の議案名や議会資料を検索・閲覧。収録範囲は議会ごとに異なります。",
+      "url": "https://hanedanews.com/gikai/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

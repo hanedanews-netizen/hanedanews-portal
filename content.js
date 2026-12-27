@@ -1409,6 +1409,13 @@ window.PORTAL_DATA={
       "url": "https://hanedanews-netizen.github.io/gikai-converter-lab/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "議会とお金",
+      "desc": "東京23区の区議に関わる政治団体の収入・支出、議員名簿・会派・選挙歴を調べる資料サイト（開発中・原本確認推奨）。",
+      "url": "https://money.hanedanews.com/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

@@ -6,7 +6,7 @@ import argparse, hashlib, json, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
 
 REVIEW = 'gijiroku/47328/review/index.html'
-PUBLIC_WASM = {'assets/hdi-search-v1.wasm', 'assets/hdi-text-v1.wasm'}
+PUBLIC_WASM = {'assets/hdi-search-v1.wasm', 'assets/hdi-text-v1.wasm', 'assets/hdi-text-v2.wasm'}
 SAFE_SOURCE_ROOTS = {'assets', 'update-demo'}
 SAFE_SUFFIXES = {'.html','.css','.js','.mjs','.json','.gz','.txt','.pdf','.docx','.part','.svg','.png','.webp','.jpg','.jpeg','.woff','.woff2','.ico','.xml'}
 FORBIDDEN_NAMES = {'private','internal','secrets','credentials','credential','passwords','tokens','raw-private','program-source','tests','tools','.git','.github'}
@@ -44,7 +44,13 @@ def copy_file(repo, name, expected, destination):
 
 def approved_minutes(name):
     p=PurePosixPath(name)
-    if name=='index.html': return True
+    if name in {'index.html','favicon.ico','favicon.svg','apple-touch-icon.png',
+                'town-councils.csv','tokyo-cities.csv','town-review-185.csv','town-review-235.csv',
+                '公開会議録.csv','council-flow-2026.zip','assets/meeting-library.sha256'}: return True
+    # Project Pages serves archive120/ independently. Mirror city pages and
+    # their data using the exact layouts produced by the public builders.
+    if re.fullmatch(r'[0-9]{5}/(?:sources[.]csv|(?:pages|[12][0-9]{3}|data/[12][0-9]{3}-[0-9a-f]{16})[.]bin)',name):
+        return True
     if len(p.parts)<2: return False
     root=p.parts[0]
     if root not in SAFE_SOURCE_ROOTS and not re.fullmatch(r'\d{5}',root): return False
@@ -70,6 +76,8 @@ def main():
     if (portal/'CNAME').read_text().strip() != 'hanedanews.com':
         raise ValueError('Unexpected portal hostname')
     required={'index.html','assets/archive.mjs','assets/demo-nav.mjs','update-demo/index.html','update-demo/demo.js'}
+    required |= {'assets/overview.js','assets/overview.css','assets/public-records.js',
+                 'assets/meeting-library.js','assets/fzstd.js','assets/meeting-library.sha256'}
     required |= {f'{c}/{y}/index.html' for c in KNOWN for y in ('2023','2024','2025','2026')}
     required |= {f'{c}/index.html' for c in KNOWN}
     if required.difference(mfiles):
@@ -87,6 +95,11 @@ def main():
         if dest.exists(): raise ValueError('Public minutes path collides with portal gateway: '+name)
         byte_count+=copy_file(minutes,name,sha,dest);n_minutes+=1
     if not (out/'index.html').is_file() or not (out/'gijiroku/index.html').is_file(): raise ValueError('Incomplete output')
+    directory=out/'gijiroku'
+    for entry in (directory/'assets/meeting-library.sha256').read_text().splitlines():
+        digest, name=entry.split('  ',1)
+        if name not in mfiles or not approved_minutes(name) or hashlib.sha256((directory/name).read_bytes()).hexdigest()!=digest:
+            raise ValueError('Missing or inconsistent public file: '+name)
     manifest={'portal_commit':git(portal,'rev-parse','HEAD').decode().strip(),
               'minutes_commit':git(minutes,'rev-parse','HEAD').decode().strip(),
               'portal_files':n_portal,'minutes_files':n_minutes,'minutes_bytes':byte_count}

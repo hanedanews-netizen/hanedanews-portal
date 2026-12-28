@@ -1384,7 +1384,7 @@ window.PORTAL_DATA={
     },
     {
       "title": "議事録検索システム無償提供プロジェクト",
-      "desc": "地方議会向け議事録検索・公開システムの試験公開と更新体験デモ。",
+      "desc": "都道府県と市・区・町・村から議会を選び、収録期間や会議の種類を確認できます。三鷹市・調布市の全文検索にも対応。",
       "url": "https://hanedanews.com/gijiroku/",
       "visibility": "public",
       "approved": true

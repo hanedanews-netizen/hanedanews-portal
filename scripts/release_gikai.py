@@ -72,6 +72,9 @@ if sys.argv[2]=="icons":apply_icons()
 elif sys.argv[2]=="copy":copy()
 elif sys.argv[2]=="verify":
     paths.extend(icons)
+    paths.extend(f"regions/{i:02}.json" for i in range(1,48))
+    if (OUT/"sitemap.xml").exists():
+        paths.append("sitemap.xml")
     for i in range(30):
         if check("index.html"):break
         time.sleep(10)

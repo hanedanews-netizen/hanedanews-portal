@@ -20,9 +20,9 @@ paths+=["titles.json","updates.json"]
 # The portal owns the branding. Keep the files here across upstream exports.
 icons = ("council-sun.ico", "council-sun.svg", "council-sun-180.png")
 icon_links = (
-    '<link rel="icon" href="/gikai/council-sun.ico" sizes="16x16 32x32 48x48"/>'
-    '<link rel="icon" href="/gikai/council-sun.svg" type="image/svg+xml" sizes="any"/>'
-    '<link rel="apple-touch-icon" href="/gikai/council-sun-180.png" sizes="180x180"/>'
+    '<link rel="icon" href="/gikai/council-sun.ico?v=823279" sizes="16x16 32x32 48x48"/>'
+    '<link rel="icon" href="/gikai/council-sun.svg?v=823279" type="image/svg+xml" sizes="any"/>'
+    '<link rel="apple-touch-icon" href="/gikai/council-sun-180.png?v=823279" sizes="180x180"/>'
 ).encode()
 
 
@@ -55,7 +55,7 @@ def copy():
     if total>750_000_000:raise ValueError("near Pages limit")
 
 def check(path):
-    url=site+path.removesuffix("index.html")
+    url=site+path.removesuffix("index.html") + ("?v=823279" if path in icons else "")
     for pause in [0,5,15]:
         time.sleep(pause)
         try:

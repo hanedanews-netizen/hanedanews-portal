@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: e3916955e0609a0bf6967e71d7dc73f4c00a9c01
+      SOURCE: b70ac1012eb68e0b6109850e229437e1e734d061
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -45,36 +45,37 @@ jobs:
         working-directory: src/web/tokyo
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
           python3 -m venv "$RUNNER_TEMP/venv"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           source "$RUNNER_TEMP/venv/bin/activate"
-          pip install requests beautifulsoup4
-          python -m unittest test_daily test_automatic
+          pip install requests beautifulsoup4 pdfplumber==0.11.9
+          tesseract --list-langs | grep -Fx jpn
+          python -c 'import pdfplumber'
+          python -m unittest test_daily test_automatic test_scan
           python daily.py restore ../../../portal/gikai
           mkdir "$RUNNER_TEMP/scan"
       - name: Scan all 1788 councils
-        if: github.event_name != 'push'
         working-directory: src/web/tokyo
         run: |
-          python crawl.py "$RUNNER_TEMP/scan" > "$RUNNER_TEMP/counts"
+          set -eo pipefail
+          python crawl.py "$RUNNER_TEMP/scan" | tee "$RUNNER_TEMP/counts" | awk 'NR%100==0 {print NR,"councils";fflush()}'
           test "$(wc -l < "$RUNNER_TEMP/counts")" = 1788
       - name: Validate complete data and compare last release
         working-directory: src/web/tokyo
         id: updates
         run: |
           scan="$RUNNER_TEMP/scan"
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then scan=rebuild; fi
           python daily.py "$scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
           cat "$RUNNER_TEMP/report"
-          tail -2 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
+          tail -3 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
           if ! cmp -s public/updates.json ../../../portal/gikai/updates.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Build and validate all pages and search indexes
         if: steps.updates.outputs.changed == 'yes'
         working-directory: src/web/tokyo
         run: |
           python order.py > "$RUNNER_TEMP/order"
-          python -m unittest test_daily test_automatic
+          python -m unittest test_daily test_automatic test_scan
           npm ci --no-audit --no-fund
           npm run build
           python verify_export.py

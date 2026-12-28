@@ -1426,12 +1426,12 @@ window.PORTAL_DATA={
     }
   ],
   "sync": {
-    "YouTube": "2026-12-28T00:01:49.226795+00:00",
-    "note": "2026-12-28T00:01:49.631175+00:00"
+    "YouTube": "2026-12-28T00:04:02.076383+00:00",
+    "note": "2026-12-28T00:04:02.611287+00:00"
   },
   "syncMode": "manual",
   "syncModes": {
-    "note": "manual",
-    "YouTube": "manual"
+    "note": "automatic",
+    "YouTube": "automatic"
   }
 };

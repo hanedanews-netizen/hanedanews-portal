@@ -1,0 +1,99 @@
+name: National council daily
+on:
+  schedule:
+    - cron: '13 19 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gikai-daily.yml']
+concurrency:
+  group: national-gikai
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  national:
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      GIKAI_DAILY: '1'
+      SOURCE: 659ab0bc988b38f0f11be9a8f44996848407ddc0
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: portal
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: hanedanews-netizen/mirai-gikai-otaku
+          path: src
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout: |
+            web/tokyo
+            web/src/features/bills/shared
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check archive and restore verified updates
+        working-directory: src/web/tokyo
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python3 -m venv "$RUNNER_TEMP/venv"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          pip install requests beautifulsoup4
+          python -m unittest test_daily test_automatic
+          python daily.py restore ../../../portal/gikai
+          mkdir "$RUNNER_TEMP/scan"
+      - name: Scan all 1788 councils
+        if: github.event_name != 'push'
+        working-directory: src/web/tokyo
+        run: |
+          python crawl.py "$RUNNER_TEMP/scan" > "$RUNNER_TEMP/counts"
+          test "$(wc -l < "$RUNNER_TEMP/counts")" = 1788
+      - name: Validate complete data and compare last release
+        working-directory: src/web/tokyo
+        id: updates
+        run: |
+          python daily.py "$RUNNER_TEMP/scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
+          tail -2 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
+          if ! cmp -s public/updates.json ../../../portal/gikai/updates.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Build and validate all pages and search indexes
+        if: steps.updates.outputs.changed == 'yes'
+        working-directory: src/web/tokyo
+        run: |
+          python order.py > "$RUNNER_TEMP/order"
+          python -m unittest test_daily test_automatic
+          npm ci --no-audit --no-fund
+          npm run build
+          python verify_export.py
+          python search_coverage.py > "$RUNNER_TEMP/coverage.csv"
+      - name: Publish only gikai on current main
+        if: steps.updates.outputs.changed == 'yes'
+        working-directory: portal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --depth=100 origin main
+          git diff --quiet HEAD FETCH_HEAD -- gikai scripts/release_gikai.py .github/workflows/gikai-daily.yml
+          git merge --ff-only FETCH_HEAD
+          python scripts/release_gikai.py ../src/web/tokyo/out copy
+          git commit -q -m "Publish validated national council updates"
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Check live national and regional pages
+        if: steps.updates.outputs.changed == 'yes'
+        working-directory: portal
+        run: python scripts/release_gikai.py ../src/web/tokyo/out verify

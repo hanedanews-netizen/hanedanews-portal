@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 659ab0bc988b38f0f11be9a8f44996848407ddc0
+      SOURCE: e3916955e0609a0bf6967e71d7dc73f4c00a9c01
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -63,7 +63,10 @@ jobs:
         working-directory: src/web/tokyo
         id: updates
         run: |
-          python daily.py "$RUNNER_TEMP/scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
+          scan="$RUNNER_TEMP/scan"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then scan=rebuild; fi
+          python daily.py "$scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
+          cat "$RUNNER_TEMP/report"
           tail -2 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
           if ! cmp -s public/updates.json ../../../portal/gikai/updates.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Build and validate all pages and search indexes
@@ -93,6 +96,17 @@ jobs:
           git commit -q -m "Publish validated national council updates"
           git push origin HEAD:main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Check that the previous release is still live
+        if: steps.updates.outputs.changed != 'yes'
+        working-directory: portal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! curl -fsSL --max-time 45 --retry 2 https://hanedanews.com/gikai/updates.json | cmp - gikai/updates.json; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            python scripts/release_gikai.py gikai verify
+          fi
       - name: Check live national and regional pages
         if: steps.updates.outputs.changed == 'yes'
         working-directory: portal

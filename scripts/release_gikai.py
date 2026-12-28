@@ -37,8 +37,12 @@ def check(path):
     for pause in [0,5,15]:
         time.sleep(pause)
         try:
-            with urllib.request.urlopen(url,timeout=20) as response:
-                if response.status==200 and response.read()==(OUT/path).read_bytes():return True
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"HanedaNews-PublicationCheck/1.0 (+https://hanedanews.com/)"}),timeout=20) as response:
+                body=response.read()
+                if path.endswith(".html"):
+                    # Only the hosting provider's injected analytics tag may vary.
+                    body=re.sub(rb"""<script (?:type="module" |defer )?src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[^"]+" [^>]*data-cf-beacon=[^>]+></script>\s*(?=</body></html>)""", b"", body)
+                if response.status==200 and body==(OUT/path).read_bytes():return True
         except OSError:pass
     return False
 

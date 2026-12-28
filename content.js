@@ -1416,6 +1416,13 @@ window.PORTAL_DATA={
       "url": "https://money.hanedanews.com/",
       "visibility": "public",
       "approved": true
+    },
+    {
+      "title": "まちのお金",
+      "desc": "自治体の当初予算・歳入・歳出を図と数字で可視化し、自治体間の予算を比較できる資料サイト（開発中・速報版）。",
+      "url": "https://machi.hanedanews.com/",
+      "visibility": "public",
+      "approved": true
     }
   ],
   "sync": {

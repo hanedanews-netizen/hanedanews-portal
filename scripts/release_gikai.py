@@ -17,6 +17,27 @@ paths=["index.html"]+[p.name+"/index.html" for p in OUT.iterdir() if p.is_dir() 
 if len(paths)!=1836:raise ValueError("incomplete export")
 paths+=["titles.json","updates.json"]
 
+# The portal owns the branding. Keep the files here across upstream exports.
+icons = ("council-sun.ico", "council-sun.svg", "council-sun-180.png")
+icon_links = (
+    '<link rel="icon" href="/gikai/council-sun.ico" sizes="16x16 32x32 48x48"/>'
+    '<link rel="icon" href="/gikai/council-sun.svg" type="image/svg+xml" sizes="any"/>'
+    '<link rel="apple-touch-icon" href="/gikai/council-sun-180.png" sizes="180x180"/>'
+).encode()
+
+
+def apply_icons():
+    for name in icons:
+        if not (DEST/name).is_file() or (OUT != DEST and (OUT/name).exists()):
+            raise ValueError("missing or conflicting portal icon: " + name)
+    for path in OUT.rglob("*.html"):
+        body = path.read_bytes()
+        if body.count(b"</head>") != 1:
+            raise ValueError("invalid page head: " + str(path))
+        if icon_links not in body:
+            path.write_bytes(body.replace(b"</head>", icon_links + b"</head>"))
+
+
 def copy():
     if any(p.is_symlink() for p in OUT.rglob("*")):raise ValueError("unsafe export")
     if any(p.is_symlink() for p in DEST.rglob("*")):raise ValueError("unsafe target")
@@ -25,6 +46,7 @@ def copy():
     for file in OUT.rglob("*"):
         if file.is_file() and (file.stat().st_size>48_000_000 or file.suffix not in {".js",".css",".html",".json",".xml",".woff2",".txt",".ico",".map"}):
             raise ValueError("Unexpected export file: "+str(file.relative_to(OUT)))
+    apply_icons()
     shutil.copytree(OUT,DEST,dirs_exist_ok=True)
     subprocess.run(["git","add","--","gikai"],check=True,cwd=ROOT)
     tree=subprocess.check_output(["git","write-tree"],text=True,cwd=ROOT).strip()
@@ -42,12 +64,14 @@ def check(path):
                 if path.endswith(".html"):
                     # Only the hosting provider's injected analytics tag may vary.
                     body=re.sub(rb"""<script (?:type="module" |defer )?src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[^"]+" [^>]*data-cf-beacon=[^>]+></script>\s*(?=</body></html>)""", b"", body)
-                if response.status==200 and body==(OUT/path).read_bytes():return True
+                if response.status==200 and body==((DEST if path in icons else OUT)/path).read_bytes():return True
         except OSError:pass
     return False
 
-if sys.argv[2]=="copy":copy()
+if sys.argv[2]=="icons":apply_icons()
+elif sys.argv[2]=="copy":copy()
 elif sys.argv[2]=="verify":
+    paths.extend(icons)
     for i in range(30):
         if check("index.html"):break
         time.sleep(10)

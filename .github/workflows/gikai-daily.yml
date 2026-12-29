@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: c867ba1f7d32125a12bc390cced27274644eb84a
+      SOURCE: a7450b9b5a28fa653b2e3e7a1e9d1b6233604bd9
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -52,7 +52,7 @@ jobs:
           pip install requests beautifulsoup4 pdfplumber==0.11.9
           tesseract --list-langs | grep -Fx jpn
           python -c 'import pdfplumber'
-          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery
+          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery
           python daily.py restore ../../../portal/gikai
           mkdir "$RUNNER_TEMP/scan"
       - name: Scan all 1788 councils
@@ -79,7 +79,7 @@ jobs:
         working-directory: src/web/tokyo
         run: |
           python order.py > "$RUNNER_TEMP/order"
-          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery
+          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery
           npm ci --no-audit --no-fund
           npm run build
           python verify_export.py

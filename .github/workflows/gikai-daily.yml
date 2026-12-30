@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 7edc7e48fe23bb36397844d90f269f36b56f1bed
+      SOURCE: c1a73a06dd90a1f8813aabe241b3d23877b73283
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -159,7 +159,7 @@ jobs:
           set -o pipefail
           previous=../../../portal/gikai
           strict=()
-          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$previous/updates.json")" = "94d5cc1098430e8900045fa3b871df313a15e0e8" ]; then
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$previous/updates.json")" = "7edc7e48fe23bb36397844d90f269f36b56f1bed" ]; then
             strict=(--strict --supplement)
           fi
           python gap_audit.py "$previous/titles.json" out/titles.json "${strict[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

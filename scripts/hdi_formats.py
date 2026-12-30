@@ -86,7 +86,7 @@ def _unzstd(data):
         _require(lib.ZSTD_decompress(out, n, data, len(data)) == n, 'zstd invalid frame')
         return out.raw
     try:
-        d = zstd.ZstdDecompressor(options={zstd.DParameter.window_log_max: 24})
+        d = zstd.ZstdDecompressor(options={zstd.DecompressionParameter.window_log_max: 24})
         raw = d.decompress(data, max_length=LIMIT + 1)
         _require(0 < len(raw) <= LIMIT and d.eof and not d.unused_data, 'zstd bounds or trailing data')
         return raw

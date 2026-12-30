@@ -1,0 +1,76 @@
+name: Complete the initial national topic collection
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gikai-initial-20261230.yml']
+permissions:
+  contents: read
+concurrency:
+  group: national-gikai
+  cancel-in-progress: false
+jobs:
+  initial:
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GIKAI_DAILY: '1'
+      OMP_THREAD_LIMIT: '1'
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: portal
+          persist-credentials: false
+          sparse-checkout: gikai
+      - uses: actions/checkout@v6
+        with:
+          repository: hanedanews-netizen/mirai-gikai-otaku
+          ref: c6a43d745750701889b03c8044edf1de320ea17b
+          sparse-checkout: web/tokyo
+          path: src
+          persist-credentials: false
+      - name: Resume outstanding councils only
+        working-directory: src/web/tokyo
+        run: |
+          set -euo pipefail
+          umask 077
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          pip install requests beautifulsoup4 pdfplumber==0.11.9 -r collect/requirements.txt
+          python daily.py restore ../../../portal/gikai
+          python topic_scan.py --output "$RUNNER_TEMP/roster"
+          python - <<'PY'
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import Counter
+          import json, os, subprocess, sys, hashlib
+          work=Path(os.environ['RUNNER_TEMP'])
+          seeds={json.loads(l)['code']:l for l in (work/'roster/seeds.jsonl').read_text().splitlines()}
+          assert len(seeds)==1788 and seeds.keys()==json.load(open('councils.json')).keys()
+          codes=[k for k in sorted(seeds) if k>'36202']
+          assert len(codes)==378
+          root=work/'review'
+          root.mkdir()
+          def one(code):
+              path=work/(code+'.input')
+              path.write_text(seeds[code]+'\n')
+              out=root/code
+              subprocess.run([sys.executable,'-m','collect','--input',str(path),'--output',str(out),'--cache',str(work/'shared-cache'),'--limit','9','--timeout','9','--max-seconds','39','--ocr-pages','2'],check=True,timeout=150,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              records=[json.loads(l) for l in out.read_text().splitlines()]
+              assert {x['code'] for x in records}=={code}
+              status=Counter(x['status'] for x in records)
+              n=sum(x['status'] in ('ok','partial') and x['chars']>0 for x in records)
+              leads={(x['url'],h['topic'],h['page'],h['excerpt']) for x in records for h in x['hits']}
+              print('COUNCIL-RESULT',json.dumps([code,n,status,sum(k[1]=='公共施設' for k in leads),sum(k[1]=='付帯決議' for k in leads),hashlib.sha256(out.read_bytes()).hexdigest()]),flush=True)
+          with ThreadPoolExecutor(max_workers=24) as workers:list(workers.map(one,codes))
+          assert len(list(root.glob('?????')))==378
+          PY
+          tar -C "$RUNNER_TEMP" -czf - review shared-cache/pages | openssl cms -encrypt -binary -outform DER -aes-256-gcm -out "$RUNNER_TEMP/initial.cms" topics/review-cert.crt
+          test -s "$RUNNER_TEMP/initial.cms"
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ${{ runner.temp }}/initial.cms
+          key: national-initial-20261230-${{ github.run_id }}

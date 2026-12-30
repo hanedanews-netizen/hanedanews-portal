@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: e7ea3623392987ee87590418aad9dfbcd647fb4e
+      SOURCE: c6a43d745750701889b03c8044edf1de320ea17b
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -45,14 +45,35 @@ jobs:
         working-directory: src/web/tokyo
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn fonts-noto-cjk
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert fonts-noto-cjk
           python3 -m venv "$RUNNER_TEMP/venv"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           source "$RUNNER_TEMP/venv/bin/activate"
-          pip install requests beautifulsoup4 pdfplumber==0.11.9
+          pip install requests beautifulsoup4 pdfplumber==0.11.9 -r collect/requirements.txt -r topics/finance/requirements.txt
           tesseract --list-langs | grep -Fx jpn
           python -c 'import pdfplumber'
           python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery
+          tesseract --list-langs | grep -Fx jpn_vert
+          python topics/check.py
+          python -m unittest test_topics collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
+          (cd topics/finance && python -m unittest test_finance test_annual)
+          # Restore the most recent verified annual release across scheduled runs.
+          current=../../../portal/gikai/annual.json
+          if [ -f "$current" ]; then
+            python - "$current" <<'PYTHON'
+          import json, pathlib, shutil, sys
+          source=pathlib.Path(sys.argv[1])
+          target=pathlib.Path('topics/finance/annual.json')
+          if json.loads(source.read_bytes())['years'][-1]>json.loads(target.read_bytes())['years'][-1]:
+              shutil.copyfile(source,target)
+          PYTHON
+          fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python topics/finance/annual.py
+          else
+            python topics/finance/annual.py --update
+          fi
+          cp topics/finance/annual.json public/annual.json
           python daily.py restore ../../../portal/gikai
           mkdir "$RUNNER_TEMP/scan"
       - name: Scan all 1788 councils
@@ -73,7 +94,39 @@ jobs:
           python daily.py "$scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
           cat "$RUNNER_TEMP/report"
           tail -3 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
-          if ! cmp -s public/updates.json ../../../portal/gikai/updates.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+          if ! cmp -s public/updates.json ../../../portal/gikai/updates.json || ! cmp -s public/annual.json ../../../portal/gikai/annual.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Restore document fingerprints and retry dates
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ${{ runner.temp }}/sealed
+          key: council-topics-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: council-topics-v1-
+      - name: Process council topics
+        working-directory: src/web/tokyo
+        run: |
+          set -euo pipefail
+          umask 077
+          data="$RUNNER_TEMP/topics"
+          sealed="$RUNNER_TEMP/sealed"
+          mkdir -p "$sealed"
+          args=()
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            args=(--scan-dir "$RUNNER_TEMP/scan" --daily --state "$sealed/state.json")
+          fi
+          python topic_scan.py --output "$data" "${args[@]}" > "$RUNNER_TEMP/topic-counts"
+          test "$(wc -l < "$data/seeds.jsonl")" -eq 1788
+          tail -1 "$RUNNER_TEMP/topic-counts" | tee -a "$GITHUB_STEP_SUMMARY"
+          tar -C "$data" -czf - status.jsonl review.jsonl | openssl cms -encrypt -binary -outform DER -aes-256-gcm -out "$sealed/review.cms" topics/review-cert.crt
+          test -s "$sealed/review.cms"
+          # Fail closed before saving if an unexpectedly large review would consume the shared cache.
+          test "$(du -sb "$sealed" | cut -f1)" -le 64000000
+      - name: Keep encrypted review separate from the public site
+        if: github.event_name != 'push'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ${{ runner.temp }}/sealed
+          key: council-topics-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build and validate all pages and search indexes
         if: steps.updates.outputs.changed == 'yes'
         working-directory: src/web/tokyo

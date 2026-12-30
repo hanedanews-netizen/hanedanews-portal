@@ -27,10 +27,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main' && (vars.HDI_STOP == '' || vars.HDI_STOP == '0' || vars.HDI_STOP == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Record trigger
         run: echo "Trigger=$GITHUB_EVENT_NAME UTC=$(date -u +%FT%TZ)"
       - name: Validate and refresh public feed data
@@ -57,6 +60,17 @@ jobs:
         run: |
           git add content.js archives items updates sitemap.xml robots.txt
           if test -f live-status.json; then git add live-status.json; fi
+          # Fingerprint only the validated public data. Never grant approval here.
+          if ! git diff --cached --quiet -- content.js; then
+            set -euo pipefail
+            test ! -L hdi-release.json
+            test -f hdi-release.json
+            git show :content.js | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/public-data.sha256"
+            digest=$(cat "$RUNNER_TEMP/public-data.sha256")
+            [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+            printf '{"approval":false,"schema":"hdi-pages-observation/1","scope":"portal","sha256":"%s"}\n' "$digest" > hdi-release.json
+            git add -- hdi-release.json
+          fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

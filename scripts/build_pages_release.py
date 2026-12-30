@@ -114,6 +114,20 @@ def verify_runtime(directory, names, portal_files):
         raise ValueError('Pending ledger set changed; review the public inventory')
     return dict(binaries=binary_count,listed=len(listed),preserved=len(preserved))
 
+def check_observation(repo, role, name, source, entries):
+    # The digest describes public data only. It is not a release authorization.
+    data=(repo/source).read_bytes()
+    marker=(repo/name).read_bytes()
+    for path,raw in [(source,data),(name,marker)]:
+        blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        if (repo/path).is_symlink() or entries.get(path)!=blob:
+            raise ValueError('Unexpected data or observation input')
+    expected=dict(approval=False,schema='hdi-pages-observation/1',scope=role,
+                  sha256=hashlib.sha256(data).hexdigest())
+    if marker!=(json.dumps(expected,separators=(',',':'))+'\n').encode():
+        raise ValueError('Public observation does not match its source')
+    return marker
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--portal', type=Path, required=True)
@@ -135,11 +149,14 @@ def main():
     required |= {f'{c}/index.html' for c in KNOWN}
     if required.difference(mfiles):
         raise ValueError('Incomplete minutes publication: '+str(sorted(required.difference(mfiles))))
+    observed=check_observation(portal,'portal','hdi-release.json','content.js',pfiles)
+    check_observation(minutes,'minutes','release.json','assets/meeting-library.sha256',mfiles)
     out.mkdir()
+    (out/'hdi-release.json').write_bytes(observed)
     n_portal=n_minutes=byte_count=0
     for name,sha in pfiles.items():
         root=PurePosixPath(name).parts[0]
-        if root.startswith('.') or root=='scripts' or (root=='gijiroku' and name!=REVIEW):
+        if name=='hdi-release.json' or root.startswith('.') or root=='scripts' or (root=='gijiroku' and name!=REVIEW):
             continue
         copy_file(portal,name,sha,out/name);n_portal+=1
     for name,sha in mfiles.items():

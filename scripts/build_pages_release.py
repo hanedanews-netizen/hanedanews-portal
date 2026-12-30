@@ -62,7 +62,7 @@ def approved_minutes(name):
         raise ValueError('Unexpected file format in public runtime: '+name)
     return True
 
-REVIEWED_LEDGER='adf45b4996fc35f060381234e3248d899ae383175e2f15d0a242de03e88b4c40'
+REVIEWED_LEDGER='a8fc009aee05d8b397232419720bd3c7bc30bd168d8fba8028f9cd4e7811c1c0'
 PRESERVED_SET='915d3742256235abeccb93180d057f8d64261f6f2c883f0861ec5aa1bae43d75'
 
 def verify_runtime(directory, names, portal_files):
@@ -128,6 +128,28 @@ def check_observation(repo, role, name, source, entries):
         raise ValueError('Public observation does not match its source')
     return marker
 
+def check_minutes_layout(minutes, entries):
+    # Inspect tracked source as data. Never execute programs from the minutes checkout.
+    required = {
+        'archive120/index.html': ('type="module" src="search.js',),
+        'archive120/search.js': ('minutes-layout.mjs', 'body:cleanPages(body)', 'appendLayout(body,d.body)'),
+        'assets/minutes-layout.mjs': ('function cleanPages(', 'function appendLayout(', 'function blocks('),
+        'assets/demo-reader.mjs': ('minutes-layout.mjs','appendLayout(span,'),
+        'assets/meeting-library.js': ('appendLayout(box,x.s)', 'speeches(cleanPages(b))'),
+        '13204/index.html': ('appendLayout(box,x.s)', 'speeches(cleanPages(b))'),
+        '13208/index.html': ('assets/meeting-library.js',),
+        '13220/index.html': ('assets/meeting-library.js',)
+    }
+    for name in entries:
+        if re.fullmatch(r'[0-9]{5}/(?:minutes|bulletins)[.]html',name):
+            required[name]=required['13204/index.html']
+    for name, tokens in required.items():
+        if name not in entries:
+            raise ValueError('Missing shared minutes reader: '+name)
+        content=(minutes/name).read_text(encoding='utf-8')
+        if not all(token in content for token in tokens):
+            raise ValueError('Review required: minutes layout integration changed in '+name)
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--portal', type=Path, required=True)
@@ -149,6 +171,7 @@ def main():
     required |= {f'{c}/index.html' for c in KNOWN}
     if required.difference(mfiles):
         raise ValueError('Incomplete minutes publication: '+str(sorted(required.difference(mfiles))))
+    check_minutes_layout(minutes,mfiles)
     observed=check_observation(portal,'portal','hdi-release.json','content.js',pfiles)
     check_observation(minutes,'minutes','release.json','assets/meeting-library.sha256',mfiles)
     out.mkdir()

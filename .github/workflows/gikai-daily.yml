@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 4e36c627002e4fc0bccc4553d94315cb0b1a3caa
+      SOURCE: 6cc409e83834165e5a4038e6f1353bcb04ad6e74
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -57,6 +57,8 @@ jobs:
           python topics/check.py
           python -m unittest test_topics test_official_links collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
           (cd topics/finance && python -m unittest test_finance test_annual)
+          python -m unittest insights.donation.test_donation insights.population.test_population
+          node --test insights/classify/test-types.mjs insights/test-coverage.mjs
           # Restore the most recent verified annual release across scheduled runs.
           current=../../../portal/gikai/annual.json
           if [ -f "$current" ]; then
@@ -140,7 +142,19 @@ jobs:
           pip install playwright==1.56.0
           python mobile_check.py
           python check_topics.py
-          sha256sum out/titles.json out/annual.json
+          python insights/check_ui.py
+          test -s out/insights.json
+          node insights/classify/audit.mjs out/titles.json > "$RUNNER_TEMP/types.json"
+          python - <<'PY'
+          from pathlib import Path
+          import json, os
+          out = Path('out')
+          assert json.loads((out/'updates.json').read_bytes())['version'] == os.environ['SOURCE']
+          assert len(json.loads((out/'insights.json').read_bytes())['comparison']) == 1788
+          assert not any(p.suffix in {'.zip','.patch','.sha256','.jsonl','.py','.md'} or p.name in {'SHA256SUMS.txt','review.cms'} for p in out.rglob('*') if p.is_file())
+          print("INDEX_TOTAL", json.loads((Path(os.environ['RUNNER_TEMP'])/'types.json').read_bytes())['stats']['全国']['n'])
+          PY
+          sha256sum out/titles.json out/annual.json out/insights.json
           python search_coverage.py > "$RUNNER_TEMP/coverage.csv"
       - name: Publish only gikai on current main
         id: publish
@@ -160,6 +174,7 @@ jobs:
           # Only generated files from unmodified older builds are eligible.
           python scripts/prune_gikai.py --apply
           python scripts/release_gikai.py ../src/web/tokyo/out copy
+          git diff --cached --quiet -- . ':(exclude)gikai/**'
           git commit -q -m "Publish validated national council updates"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then break; fi
@@ -189,7 +204,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! curl -fsSL --max-time 45 --retry 2 https://hanedanews.com/gikai/updates.json | cmp - gikai/updates.json; then
+          if ! curl -fsSL --max-time 45 --retry 2 https://hanedanews.com/gikai/updates.json | cmp - gikai/updates.json ||
+             ! curl -fsSL --max-time 45 --retry 2 https://hanedanews.com/gikai/insights.json | cmp - gikai/insights.json; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
             python scripts/release_gikai.py gikai verify
           fi
@@ -218,3 +234,32 @@ jobs:
           set -euo pipefail
           curl -fsSL --max-time 45 --retry 3 https://hanedanews.com/gikai/annual.json | cmp - out/annual.json
           python check_topics.py --live
+          python insights/check_ui.py --live
+      - name: Measure first mobile display for Kyoto and Aomori
+        if: steps.updates.outputs.changed == 'yes' && github.event_name == 'push'
+        working-directory: src/web/tokyo
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from statistics import median
+          import shutil
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
+              for code in ("26100","02201"):
+                  times=[]
+                  sizes=[]
+                  for n in range(3):
+                      ctx=b.new_context(viewport={"width":360,"height":810},locale="ja-JP", service_workers="block")
+                      p=ctx.new_page()
+                      r=p.goto("https://hanedanews.com/gikai/"+code+"/",wait_until="load",timeout=45000)
+                      assert r.ok and p.locator("#insights").count()==1 and p.locator("#coverage").count()==1
+                      p.wait_for_function("window.next?.router?.isReady && performance.getEntriesByName('first-contentful-paint').length")
+                      sample=p.evaluate("""()=>{const nav=performance.getEntriesByType('navigation')[0];return [nav.responseStart,performance.getEntriesByName('first-contentful-paint')[0].startTime,nav.domContentLoadedEventEnd,nav.loadEventEnd,performance.now()].map(Math.round)}""")
+                      assert p.evaluate("document.documentElement.scrollWidth<=360")
+                      times.append(sample)
+                      sizes.append(p.evaluate("""()=>new TextEncoder().encode(document.getElementById('__NEXT_DATA__').textContent).length"""))
+                      ctx.close()
+                  print("SSR_BYTES",code,sizes)
+                  print("FIRST_DISPLAY_MS",code,"ttfb,fcp,dcl,load,ready",times,"median",list(map(median,zip(*times))))
+              b.close()
+          PY

@@ -16,6 +16,9 @@ site="https://hanedanews.com/gikai/"
 paths=["index.html"]+[p.name+"/index.html" for p in OUT.iterdir() if p.is_dir() and re.fullmatch(r"(?:\d{2}|\d{5})",p.name)]
 if len(paths)!=1836:raise ValueError("incomplete export")
 paths+=["titles.json","updates.json"]
+# The pre-insights release must still be verifiable after a rollback.
+if OUT != DEST or (DEST/"insights.json").is_file():
+    paths.append("insights.json")
 
 # The portal owns the branding. Keep the files here across upstream exports.
 icons = ("council-sun.ico", "council-sun.svg", "council-sun-180.png")

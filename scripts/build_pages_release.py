@@ -62,7 +62,7 @@ def approved_minutes(name):
         raise ValueError('Unexpected file format in public runtime: '+name)
     return True
 
-REVIEWED_LEDGER='0fd96f65f4ce68177dd7be9315889cf832ee8bd466d6c0596467e0236976a265'
+REVIEWED_LEDGER='adf45b4996fc35f060381234e3248d899ae383175e2f15d0a242de03e88b4c40'
 PRESERVED_SET='915d3742256235abeccb93180d057f8d64261f6f2c883f0861ec5aa1bae43d75'
 
 def verify_runtime(directory, names, portal_files):

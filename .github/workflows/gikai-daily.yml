@@ -1,37 +1,30 @@
-name: National council daily
+name: Council insights preflight
 on:
-  schedule:
-    - cron: '13 19 * * *'
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['.github/workflows/gikai-daily.yml']
-concurrency:
-  group: national-gikai
-  cancel-in-progress: false
+    branches: ['haneda/a4-preflight-6cc409e8']
 permissions:
-  contents: write
-  pages: write
+  contents: read
 jobs:
   national:
-    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && github.event.repository.private == false
-    runs-on: ubuntu-latest
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/haneda/a4-preflight-6cc409e8' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 4e36c627002e4fc0bccc4553d94315cb0b1a3caa
+      SOURCE: 6cc409e83834165e5a4038e6f1353bcb04ad6e74
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
         with:
           path: portal
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: hanedanews-netizen/mirai-gikai-otaku
           path: src
+          fetch-depth: 2
           ref: ${{ env.SOURCE }}
           persist-credentials: false
           sparse-checkout: |
@@ -44,6 +37,10 @@ jobs:
       - name: Check archive and restore verified updates
         working-directory: src/web/tokyo
         run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git diff --check HEAD^ HEAD
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 35
+          python3 --version
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert fonts-noto-cjk
           python3 -m venv "$RUNNER_TEMP/venv"
@@ -57,6 +54,8 @@ jobs:
           python topics/check.py
           python -m unittest test_topics test_official_links collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
           (cd topics/finance && python -m unittest test_finance test_annual)
+          python -m unittest insights.donation.test_donation insights.population.test_population
+          node --test insights/classify/test-types.mjs insights/test-coverage.mjs
           # Restore the most recent verified annual release across scheduled runs.
           current=../../../portal/gikai/annual.json
           if [ -f "$current" ]; then
@@ -140,81 +139,85 @@ jobs:
           pip install playwright==1.56.0
           python mobile_check.py
           python check_topics.py
-          sha256sum out/titles.json out/annual.json
+          python insights/check_ui.py
+          test -s out/insights.json
+          sha256sum out/titles.json out/annual.json out/insights.json
           python search_coverage.py > "$RUNNER_TEMP/coverage.csv"
-      - name: Publish only gikai on current main
-        id: publish
-        if: steps.updates.outputs.changed == 'yes'
-        working-directory: portal
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh auth setup-git
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          protected=(gikai scripts/release_gikai.py scripts/prune_gikai.py scripts/gikai_rollback.sh .github/workflows/gikai-daily.yml)
-          git fetch --depth=150 origin main
-          git diff --quiet HEAD FETCH_HEAD -- "${protected[@]}"
-          git merge --ff-only FETCH_HEAD
-          # Only generated files from unmodified older builds are eligible.
-          python scripts/prune_gikai.py --apply
-          python scripts/release_gikai.py ../src/web/tokyo/out copy
-          git commit -q -m "Publish validated national council updates"
-          for attempt in 1 2 3 4; do
-            if git push origin HEAD:main; then break; fi
-            sleep "$((5*attempt))"
-            git fetch --depth=150 origin main
-            # A lost push acknowledgement must never duplicate a release.
-            if git merge-base --is-ancestor HEAD FETCH_HEAD; then break; fi
-            parent=$(git rev-parse HEAD^)
-            git merge-base --is-ancestor "$parent" FETCH_HEAD
-            git diff --quiet "$parent" FETCH_HEAD -- "${protected[@]}" || {
-              echo "::error::Council data or release controls changed during publication"
-              exit 1
-            }
-            if [ "$attempt" = 4 ]; then exit 1; fi
-            # Replay our one local commit, never overwrite another publisher.
-            git rebase --onto FETCH_HEAD "$parent"
-            bytes=$(git ls-tree -rl HEAD | awk '$2=="blob" {n+=$4} END {printf "%.0f",n}')
-            echo "Portal bytes after retry $bytes"
-            test "$bytes" -le 750000000
-          done
-          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Will verify Pages and retry"
-      - name: Check that the previous release is still live
-        if: steps.updates.outputs.changed != 'yes'
-        working-directory: portal
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if ! curl -fsSL --max-time 45 --retry 2 https://hanedanews.com/gikai/updates.json | cmp - gikai/updates.json; then
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-            python scripts/release_gikai.py gikai verify
-          fi
-      - name: Check live national and regional pages
-        if: steps.updates.outputs.changed == 'yes'
-        working-directory: portal
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REVISION: ${{ steps.publish.outputs.revision }}
-        run: |
-          set -euo pipefail
-          if python scripts/release_gikai.py ../src/web/tokyo/out verify; then exit 0; fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
-          sleep 60
-          if python scripts/release_gikai.py ../src/web/tokyo/out verify; then exit 0; fi
-          gh auth setup-git
-          bash scripts/gikai_rollback.sh "$REVISION"
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          python scripts/release_gikai.py gikai verify
-          echo "::error::Release reverted after repeated verification failure"
-          exit 1
-      - name: Verify comparison, original source links and topic filters on mobile
-        if: steps.updates.outputs.changed == 'yes'
+      - name: Verify retained data and search scopes
         working-directory: src/web/tokyo
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 45 --retry 3 https://hanedanews.com/gikai/annual.json | cmp - out/annual.json
-          python check_topics.py --live
+          python - <<'PY'
+          from pathlib import Path
+          import os,json
+          out=Path("out")
+          baseline=Path("../../../portal/gikai")
+          def read(root,filename): return json.loads((root/filename).read_bytes())
+          for name in ["titles.json","annual.json"]+[f"regions/{i:02}.json" for i in range(1,48)]:
+              assert (out/name).read_bytes()==(baseline/name).read_bytes(),name
+          new=read(out,"updates.json")
+          old=read(baseline,"updates.json")
+          assert new.pop("version")==os.environ["SOURCE"]
+          print("PREVIOUS",old.pop("version"))
+          assert old==new
+          assert not any(f.suffix in {".zip",".md",".py",".sha256",".patch",".jsonl"} or f.name in {"SHA256SUMS.txt","review.cms"} for f in out.rglob("*") if f.is_file())
+          print("INDEX_UNCHANGED",len(read(out,"titles.json")["rows"]),"regions=47, annual and updates data OK")
+          print("COUNCIL_RECORDS",len(read(Path("topics/evidence"),"cases.json")))
+          PY
+          node insights/classify/audit.mjs out/titles.json > "$RUNNER_TEMP/class-counts.json"
+          node --input-type=module <<'JS'
+          import {nationalScope} from './insights/coverage.mjs';
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const report=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/class-counts.json'));
+          console.log("TYPES",JSON.stringify(report.stats.全国.after),"BUDGET",report.stats.給食.after.予算);
+          let checks=0;
+          for (let k=0;k<=47;k++){
+            const data=JSON.parse(readFileSync('out/'+(k?'regions/'+('0'+k).slice(-2):'titles')+'.json'));
+            for(const early of [true,false]) for(const year of [0,2021,2022,2023,2024,2025,2026]){
+              const fit=(c,y)=>{let stop=early&&['13107','13118'].includes(c)?2025:2026;return !y||(y<=stop&&y>=stop-4)};
+              const expected=Object.keys(data.councils).filter(c=>fit(c,year));
+              const rows=data.rows.filter(([y,c])=>(!year||y===year)&&fit(c,y));
+              const m=nationalScope(data,2026,early,year||"");
+              assert.equal(m.count,expected.length);
+              assert.equal(m.titles,new Set(rows.map(r=>r[1])).size);
+              assert.equal(m.decisions,new Set(rows.filter(r=>!['candidate','preparing','introduced'].includes(r[5])).map(r=>r[1])).size);
+              checks++;
+            }
+          }
+          console.log("SCOPES",checks);
+          JS
+      - name: Preflight publication guard in disposable checkout
+        working-directory: portal
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          python scripts/release_gikai.py ../src/web/tokyo/out copy
+          git diff --cached --quiet -- . ':(exclude)gikai/**'
+  originals:
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: hanedanews-netizen/mirai-gikai-otaku
+          ref: 6cc409e83834165e5a4038e6f1353bcb04ad6e74
+          persist-credentials: false
+          sparse-checkout: web/tokyo
+      - name: Cross-check two MIC tables including deductions
+        working-directory: web/tokyo
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/check"
+          source "$RUNNER_TEMP/check/bin/activate"
+          pip install -r insights/donation/requirements.txt
+          python insights/donation/collect.py --download --raw "$RUNNER_TEMP/tax-originals" --output "$RUNNER_TEMP/tax-check"
+          cmp insights/donation/data.json "$RUNNER_TEMP/tax-check/data.json"
+          sha256sum "$RUNNER_TEMP/tax-originals/"*.xlsx
+      - name: Cross-check three IPSS population tables
+        if: success() || failure()
+        working-directory: web/tokyo
+        run: |
+          set -euo pipefail
+          python3 insights/population/build.py --download --raw "$RUNNER_TEMP/pop-originals"
+          sha256sum "$RUNNER_TEMP/pop-originals/"*.xlsx

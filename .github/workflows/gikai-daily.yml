@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 6cc409e83834165e5a4038e6f1353bcb04ad6e74
+      SOURCE: 94d5cc1098430e8900045fa3b871df313a15e0e8
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -52,7 +52,7 @@ jobs:
           pip install requests beautifulsoup4 pdfplumber==0.11.9 -r collect/requirements.txt -r topics/finance/requirements.txt
           tesseract --list-langs | grep -Fx jpn
           python -c 'import pdfplumber'
-          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery
+          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery test_gap_pdf test_gap_grid test_gap_html test_gap_bulletin test_gap_recovery
           tesseract --list-langs | grep -Fx jpn_vert
           python topics/check.py
           python -m unittest test_topics test_official_links collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
@@ -156,6 +156,13 @@ jobs:
           PY
           sha256sum out/titles.json out/annual.json out/insights.json
           python search_coverage.py > "$RUNNER_TEMP/coverage.csv"
+          set -o pipefail
+          previous=../../../portal/gikai
+          strict=()
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$previous/updates.json")" = "6cc409e83834165e5a4038e6f1353bcb04ad6e74" ]; then
+            strict=(--strict)
+          fi
+          python gap_audit.py "$previous/titles.json" out/titles.json "${strict[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish only gikai on current main
         id: publish
         if: steps.updates.outputs.changed == 'yes'

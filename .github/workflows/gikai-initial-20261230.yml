@@ -1,4 +1,4 @@
-name: Complete the initial national topic collection
+name: Retry temporary failures from the initial national topic collection
 on:
   push:
     branches: [main]
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: hanedanews-netizen/mirai-gikai-otaku
-          ref: c6a43d745750701889b03c8044edf1de320ea17b
+          ref: 4e36c627002e4fc0bccc4553d94315cb0b1a3caa
           sparse-checkout: web/tokyo
           path: src
           persist-credentials: false
@@ -50,15 +50,22 @@ jobs:
           work=Path(os.environ['RUNNER_TEMP'])
           seeds={json.loads(l)['code']:l for l in (work/'roster/seeds.jsonl').read_text().splitlines()}
           assert len(seeds)==1788 and seeds.keys()==json.load(open('councils.json')).keys()
-          codes=[k for k in sorted(seeds) if k>'36202']
-          assert len(codes)==378
+          import time
+          from datetime import datetime
+          # After the longest initial server hold for all listed sites.
+          earliest=datetime.fromisoformat("2026-12-30T09:58:25+09:00").timestamp()
+          if time.time()<earliest:
+              time.sleep(earliest-time.time())
+          codes="01221 01331 01392 01393 01483 01512 01518 01584 01608 01661 02367 02424 03207 06213 08201 08211 08217 08232 08546 08564 12225 13112 13212 13229 14000 14205 14207 14208 14212 14214 14217 14218 14301 14361 15202 16201 16202 16209 16211 16322 17201 17203 17207 17211 17324 17384 18201 18206 18210 19422 19430 20307 20451 21501 21507 21521 22209 22214 22305 23206 23238 23425 24000 24205 24211 24214 24343 24443 24471 25201 25202 25206 26100 26206 26207 26213 26344 26366 27000 27209 27211 27222 27230 27383 28213 28214 28219 28365 28382 28481 29000 29211 29212 29342 29427 29443 30000 30205 30208 30304 30366 30381 30382 30383 30390 30391 30392 30401 30404 30406 30421 30422 30424 30427 30428 31000 31201 31202 31203 31204 31302 31325 31328 31329 31364 31370 31371 31372 31384 31386 31389 31390 31401 31402 31403 32000 32201 32202 32203 32205 32206 32209 32386 32441 32448 32449 32501 32505 32525 32526 32527 32528 33000 33100 33203 33204 33205 33207 33208 33209 33210 33211 33212 33213 33215 33216 33346 33423 33445 33461 33586 33606 33622 33623 33643 33663 33666 33681 34000 34100 34203 34204 34205 34207 34208 34209 34210 34211 34212 34213 34214 34215 34302 34304 34307 34309 34368 34369 34431 34462 34545 35000 35203 35204 35206 35207 35208 35210 35211 35212 35213 35215 35216 35305 35321 35341 35343 35344 35502 36000 36201 36202".split()
+          assert len(set(codes))==len(codes) and set(codes)<=seeds.keys()
+          assert len(codes)==222
           root=work/'review'
           root.mkdir()
           def one(code):
               path=work/(code+'.input')
               path.write_text(seeds[code]+'\n')
               out=root/code
-              subprocess.run([sys.executable,'-m','collect','--input',str(path),'--output',str(out),'--cache',str(work/'shared-cache'),'--limit','9','--timeout','9','--max-seconds','39','--ocr-pages','2'],check=True,timeout=150,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              subprocess.run([sys.executable,'-m','collect','--input',str(path),'--output',str(out),'--cache',str(work/'shared-cache'),'--limit','8','--timeout','9','--max-seconds','39','--ocr-pages','2'],check=True,timeout=150,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
               records=[json.loads(l) for l in out.read_text().splitlines()]
               assert {x['code'] for x in records}=={code}
               status=Counter(x['status'] for x in records)
@@ -66,11 +73,11 @@ jobs:
               leads={(x['url'],h['topic'],h['page'],h['excerpt']) for x in records for h in x['hits']}
               print('COUNCIL-RESULT',json.dumps([code,n,status,sum(k[1]=='公共施設' for k in leads),sum(k[1]=='付帯決議' for k in leads),hashlib.sha256(out.read_bytes()).hexdigest()]),flush=True)
           with ThreadPoolExecutor(max_workers=24) as workers:list(workers.map(one,codes))
-          assert len(list(root.glob('?????')))==378
+          assert len(list(root.glob('?????')))==222
           PY
           tar -C "$RUNNER_TEMP" -czf - review shared-cache/pages | openssl cms -encrypt -binary -outform DER -aes-256-gcm -out "$RUNNER_TEMP/initial.cms" topics/review-cert.crt
           test -s "$RUNNER_TEMP/initial.cms"
       - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: ${{ runner.temp }}/initial.cms
-          key: national-initial-20261230-${{ github.run_id }}
+          key: national-recovery-20261230-${{ github.run_id }}

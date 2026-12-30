@@ -10,10 +10,11 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: portal-pages-deployment
+  group: portal-feed-sync
   cancel-in-progress: false
 jobs:
   build:
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && (vars.HDI_STOP == '' || vars.HDI_STOP == '0' || vars.HDI_STOP == 'false')
     permissions:
       contents: write
       pages: write
@@ -36,6 +37,21 @@ jobs:
           persist-credentials: false
       - name: Build and verify tracked public files
         run: python3 portal/scripts/build_pages_release.py --portal portal --minutes minutes --output _site
+      - name: Check active Pages source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '
+            if .https_enforced != true or .cname != "hanedanews.com" then "unexpected"
+            elif .build_type == "legacy" and .source.branch == "main" and .source.path == "/" then "branch"
+            elif .build_type == "workflow" then "workflow"
+            else "unexpected" end')
+          case "$mode" in
+            branch|workflow) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unexpected Pages source or HTTPS policy"; exit 1 ;;
+          esac
       - name: Synchronize verified public minutes for branch-based Pages
         run: |
           set -eu
@@ -52,8 +68,28 @@ jobs:
       - name: Compare deployed release
         id: versions
         env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ steps.source.outputs.mode }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
+          set -eu
+          if [ "$MODE" = branch ]; then
+            # Standard Pages publishes main. Never start a second deployment
+            # merely because a project site serves the minutes URL.
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            for delay in 0 15 30 45 60; do
+              sleep "$delay"
+              head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+              built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status == "built") | .commit')
+              if [ -n "$head" ] && [ "$head" = "$built" ]; then
+                echo "Standard Pages build verified: $built"
+                exit 0
+              fi
+            done
+            echo "::error::No matching standard Pages build. Independent deployment remains disabled."
+            exit 1
+          fi
+          test "$MODE" = workflow
           changed=true
           if [ "$FORCE" = "false" ] && curl --silent --show-error --fail --max-time 20 --header 'Cache-Control: no-cache' 'https://hanedanews.com/gijiroku/release.json' -o deployed.json; then
             if cmp -s deployed.json _site/gijiroku/release.json; then changed=false; fi

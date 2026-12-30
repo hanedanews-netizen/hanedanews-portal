@@ -2,6 +2,7 @@
 """Build one public Pages artifact from the portal and the published minutes source.
 Only tracked normal files are copied. Source programs are never executed.
 """
+import hdi_formats
 import argparse, hashlib, json, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
 
@@ -61,6 +62,58 @@ def approved_minutes(name):
         raise ValueError('Unexpected file format in public runtime: '+name)
     return True
 
+REVIEWED_LEDGER='c9b8a5cef6e12a959d7fabd2fd9e0d32bbf504c576e7cd6879d1f288e8e41fdd'
+PRESERVED_SET='915d3742256235abeccb93180d057f8d64261f6f2c883f0861ec5aa1bae43d75'
+
+def verify_runtime(directory, names, portal_files):
+    """Validate bytes already checked against their Git blobs. Do not run source JS."""
+    def read(name):
+        if name not in names:
+            raise ValueError('Untracked runtime dependency')
+        return (directory/name).read_bytes()
+
+    listed=set()
+    ledger=read('assets/meeting-library.sha256')
+    for entry in ledger.decode('utf-8').splitlines():
+        expected, name=entry.split('  ',1)
+        if (not re.fullmatch('[a-f0-9]{64}',expected) or name in listed or
+                hashlib.sha256(read(name)).hexdigest()!=expected):
+            raise ValueError('Duplicate, missing or inconsistent public file')
+        listed.add(name)
+    if not listed:
+        raise ValueError('Empty minutes ledger')
+
+    if hashlib.sha256(ledger).hexdigest()!=REVIEWED_LEDGER:
+        raise ValueError('Changed minutes ledger requires separate review')
+    if not PUBLIC_WASM.issubset(names):
+        raise ValueError('Missing public WebAssembly module')
+    catalogs={n.split('/')[0] for n in names if n.endswith('/catalog.js')}
+    for code in catalogs:
+        if not all(code+'/'+item in names for item in ('index.html','catalog.js','sources.csv')):
+            raise ValueError('Incomplete public catalog')
+    preserved=[]
+    binary_count=0
+    for name in sorted(names):
+        if name.endswith(('.bin','.bin.gz','.wasm')):
+            kind=hdi_formats.validate_links(name,read(name),read)
+            if kind=='meeting-text-pack' and name not in listed:
+                raise ValueError('Unlisted text pack')
+            binary_count+=1
+        code,_,leaf=name.partition('/')
+        if name in listed or not (name.endswith('.bin') or
+                code in catalogs and leaf in {'index.html','catalog.js','sources.csv'}):
+            continue
+        # These are existing public bytes, not a new permit. A new file or
+        # replacement needs its own ledger entry and publication review.
+        raw=read(name)
+        blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        if portal_files.get('gijiroku/'+name)!=blob:
+            raise ValueError('Unreviewed change to an existing minutes file')
+        preserved.append(hashlib.sha256(raw).hexdigest()+'  '+name+'\n')
+    if hashlib.sha256(''.join(preserved).encode()).hexdigest()!=PRESERVED_SET:
+        raise ValueError('Pending ledger set changed; review the public inventory')
+    return dict(binaries=binary_count,listed=len(listed),preserved=len(preserved))
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--portal', type=Path, required=True)
@@ -96,10 +149,15 @@ def main():
         byte_count+=copy_file(minutes,name,sha,dest);n_minutes+=1
     if not (out/'index.html').is_file() or not (out/'gijiroku/index.html').is_file(): raise ValueError('Incomplete output')
     directory=out/'gijiroku'
-    for entry in (directory/'assets/meeting-library.sha256').read_text().splitlines():
-        digest, name=entry.split('  ',1)
-        if name not in mfiles or not approved_minutes(name) or hashlib.sha256((directory/name).read_bytes()).hexdigest()!=digest:
-            raise ValueError('Missing or inconsistent public file: '+name)
+    # The existing branch sync uses --delete. Require a separate review for
+    # changes in scope, so a partial checkout cannot prune public content.
+    before={n[9:] for n in pfiles if n.startswith('gijiroku/') and
+            n not in {REVIEW,'gijiroku/release.json'}}
+    after={n for n in mfiles if approved_minutes(n)}
+    if before!=after:
+        raise ValueError('Minutes scope changed; review additions or removals')
+    summary=verify_runtime(directory,after,pfiles)
+    print('Verified runtime',json.dumps(summary,sort_keys=True))
     manifest={'portal_commit':git(portal,'rev-parse','HEAD').decode().strip(),
               'minutes_commit':git(minutes,'rev-parse','HEAD').decode().strip(),
               'portal_files':n_portal,'minutes_files':n_minutes,'minutes_bytes':byte_count}

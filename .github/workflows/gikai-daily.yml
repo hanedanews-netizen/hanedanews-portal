@@ -153,12 +153,33 @@ jobs:
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch --depth=100 origin main
-          git diff --quiet HEAD FETCH_HEAD -- gikai scripts/release_gikai.py .github/workflows/gikai-daily.yml
+          protected=(gikai scripts/release_gikai.py scripts/prune_gikai.py scripts/gikai_rollback.sh .github/workflows/gikai-daily.yml)
+          git fetch --depth=150 origin main
+          git diff --quiet HEAD FETCH_HEAD -- "${protected[@]}"
           git merge --ff-only FETCH_HEAD
+          # Only generated files from unmodified older builds are eligible.
+          python scripts/prune_gikai.py --apply
           python scripts/release_gikai.py ../src/web/tokyo/out copy
           git commit -q -m "Publish validated national council updates"
-          git push origin HEAD:main
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then break; fi
+            sleep "$((5*attempt))"
+            git fetch --depth=150 origin main
+            # A lost push acknowledgement must never duplicate a release.
+            if git merge-base --is-ancestor HEAD FETCH_HEAD; then break; fi
+            parent=$(git rev-parse HEAD^)
+            git merge-base --is-ancestor "$parent" FETCH_HEAD
+            git diff --quiet "$parent" FETCH_HEAD -- "${protected[@]}" || {
+              echo "::error::Council data or release controls changed during publication"
+              exit 1
+            }
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            # Replay our one local commit, never overwrite another publisher.
+            git rebase --onto FETCH_HEAD "$parent"
+            bytes=$(git ls-tree -rl HEAD | awk '$2=="blob" {n+=$4} END {printf "%.0f",n}')
+            echo "Portal bytes after retry $bytes"
+            test "$bytes" -le 750000000
+          done
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Will verify Pages and retry"
       - name: Check that the previous release is still live

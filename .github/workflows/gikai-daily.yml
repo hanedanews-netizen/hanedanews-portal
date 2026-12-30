@@ -20,7 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: c6a43d745750701889b03c8044edf1de320ea17b
+      SOURCE: 4e36c627002e4fc0bccc4553d94315cb0b1a3caa
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -55,7 +55,7 @@ jobs:
           python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery
           tesseract --list-langs | grep -Fx jpn_vert
           python topics/check.py
-          python -m unittest test_topics collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
+          python -m unittest test_topics test_official_links collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
           (cd topics/finance && python -m unittest test_finance test_annual)
           # Restore the most recent verified annual release across scheduled runs.
           current=../../../portal/gikai/annual.json
@@ -139,6 +139,8 @@ jobs:
           python ../../../portal/scripts/gikai_guard.py ../../../portal/gikai out
           pip install playwright==1.56.0
           python mobile_check.py
+          python check_topics.py
+          sha256sum out/titles.json out/annual.json
           python search_coverage.py > "$RUNNER_TEMP/coverage.csv"
       - name: Publish only gikai on current main
         id: publish
@@ -188,3 +190,10 @@ jobs:
           python scripts/release_gikai.py gikai verify
           echo "::error::Release reverted after repeated verification failure"
           exit 1
+      - name: Verify comparison, original source links and topic filters on mobile
+        if: steps.updates.outputs.changed == 'yes'
+        working-directory: src/web/tokyo
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 45 --retry 3 https://hanedanews.com/gikai/annual.json | cmp - out/annual.json
+          python check_topics.py --live

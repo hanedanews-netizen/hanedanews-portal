@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; connect-src https: http: blob:; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline'; worker-src blob:; connect-src https: http: blob:; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>ウェブ・文書の誤記チェッカー</title>
 <style>
 :root{color-scheme:light;font:16px system-ui;color:#172c36;background:#f3f6f7}
@@ -22,6 +22,8 @@ button,input,select{font:inherit}button,input::file-selector-button{background:#
 <h2 id="input-title">Webページ・文書を検査する</h2>
 <p class="muted">ファイルを選ぶと検査が始まります。</p>
 <label for="file">文書ファイル</label><div class="inputline"><input id="file" type="file" multiple accept=".pdf,.docx,.xlsx,.pptx,.html,.htm,.txt,.csv,.tsv,.md"><button id="sample" class="quiet" type="button">サンプルで試す</button></div>
+<div class="inputline"><button id="ocr" class="quiet" type="button">画像ページをOCR</button><input id="ocrFile" type="file" accept=".pdf,application/pdf" hidden></div>
+<p class="muted">PDFを選ぶと、文字を抽出できないページだけを日本語OCRで読み取り、誤記を検査します。OCRの初回利用には認識用データの取得にインターネット接続が必要です。</p>
 <p class="muted">PDF、Word（.docx）、Excel（.xlsx）、PowerPoint（.pptx）、HTML、テキスト、CSV、TSV、Markdown</p>
 <section id="urlOptions" class="url-options" aria-labelledby="url-title"><h3 id="url-title">文書・掲載ページのURLを使う</h3>
 <form id="urlForm"><p><button id="localHandoff" class="quiet" type="button">ローカル版で検査</button> <a href="./MIN-ERR-Local.zip" download>ローカル版をダウンロード</a></p><label for="url">公開URL</label><div class="inputline"><input id="url" type="url" placeholder="https://…" required><button type="submit">URLを検査</button></div>
@@ -44,7 +46,7 @@ button,input,select{font:inherit}button,input::file-selector-button{background:#
 <h2 id="privacy-title">文書は端末内で処理</h2>
 <p>ファイルの読み込み・検査・修正・出力は、すべてお使いのブラウザで行います。文書や検査結果を配信サーバーに送信しません。外部AIも使いません。</p>
 <p>オフライン版を保存すると、Windows・Macでインターネットに接続せず、同じファイル検査を利用できます。</p>
-<p class="notice muted">PDFの上限は150 MiB・2,000ページです。画像だけのページにはOCRが必要です。候補は原文と照らし合わせて確認してください。</p>
+<p class="notice muted">PDFの上限は150 MiB・2,000ページです。画像だけのページは「画像ページをOCR」から検査できます。候補は原文と照らし合わせて確認してください。</p>
 </aside>
 </div>
 <section id="findingFilters" class="box" aria-labelledby="finding-title" hidden>
@@ -113,10 +115,52 @@ function add(place,body,edit){
 }
 function assertRunning(signal){if(signal.aborted)throw new DOMException('中止','AbortError');}
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
-async function pdf(bytes,signal){
+let ocrLibrary;
+const ocrBase='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/';
+function loadOCR(){
+  if(!ocrLibrary)ocrLibrary=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=ocrBase+'tesseract.min.js';
+    script.onload=()=>globalThis.Tesseract?resolve(globalThis.Tesseract):reject(Error('OCRを初期化できません。'));
+    script.onerror=()=>reject(Error('OCRエンジンを取得できません。通信を確認してください。'));
+    document.head.append(script);
+  }).catch(error=>{ocrLibrary=null;throw error;});
+  return ocrLibrary;
+}
+function normalizeOCR(text){
+  // Remove OCR word breaks between Japanese characters without changing line breaks.
+  const adjacent='[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}0-9０-９（）()]';
+  return text.replace(new RegExp('(?<='+adjacent+')[ \\t\\u3000]+(?='+adjacent+')','gu'),'');
+}
+async function recognizePage(page,worker,signal){
+  const base=page.getViewport({scale:1});
+  const viewport=page.getViewport({scale:Math.min(3,2700/Math.max(base.width,base.height))});
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.ceil(viewport.width));
+  canvas.height=Math.max(1,Math.ceil(viewport.height));
+  const render=page.render({canvasContext:canvas.getContext('2d'),viewport});
+  const stop=()=>render.cancel();
+  signal.addEventListener('abort',stop,{once:true});
+  try{
+    await render.promise;
+    assertRunning(signal);
+    return normalizeOCR((await worker.recognize(canvas)).data.text);
+  }finally{
+    signal.removeEventListener('abort',stop);
+    canvas.width=canvas.height=0;
+  }
+}
+async function pdf(bytes,signal,useOCR=false){
   const api=await parser();
   const job=api.getDocument({data:bytes,isEvalSupported:false,stopAtErrors:true,useSystemFonts:false});
-  const onCancel=()=>{job.destroy().catch(()=>{});};
+  let worker, rejectOCR;
+  const onCancel=()=>{
+    rejectOCR?.(new DOMException('中止','AbortError'));
+    job.destroy().catch(()=>{});
+  };
+  const cancellation=useOCR?new Promise((_,reject)=>{rejectOCR=reject;}):null;
+  cancellation?.catch(()=>{});
+  const untilCancelled=task=>Promise.race([task,cancellation]);
   signal.addEventListener('abort',onCancel,{once:true});
   try{
     const doc=await job.promise;
@@ -126,14 +170,31 @@ async function pdf(bytes,signal){
       assertRunning(signal);
       const page=await doc.getPage(n);
       const content=await page.getTextContent();
-      const body=content.items.map(x=>(x.str??'')+(x.hasEOL?'\n':'')).join('');
+      let body=content.items.map(x=>(x.str??'')+(x.hasEOL?'\n':'')).join('');
+      const fromOCR=useOCR&&!body.trim();
+      if(fromOCR){
+        $('status').textContent=`画像ページをOCR中 · ${n} / ${doc.numPages}ページ`;
+        if(!worker){
+          const engine=await untilCancelled(loadOCR());
+          const loading=engine.createWorker('jpn',1,{workerPath:ocrBase+'worker.min.js',
+            corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0'});
+          loading.then(loaded=>{if(signal.aborted)loaded.terminate().catch(()=>{});},()=>{});
+          worker=await untilCancelled(loading);
+        }
+        body=await untilCancelled(recognizePage(page,worker,signal));
+        state.ocrPages.push(n);
+      }
       if(!body.trim())state.empty++;
-      add(`PDF ${n}ページ`,body);
+      add(`PDF ${n}ページ${fromOCR?'（OCR）':''}`,body);
       page.cleanup();
       if(!batchReport)$('progress').value=n;
       if(n%10===0)await pause();
     }
-  }finally{signal.removeEventListener('abort',onCancel);await job.destroy().catch(()=>{});}
+  }finally{
+    signal.removeEventListener('abort',onCancel);
+    await worker?.terminate().catch(()=>{});
+    await job.destroy().catch(()=>{});
+  }
 }
 function parseXML(bytes){
   const source=decoder.decode(bytes);
@@ -206,9 +267,9 @@ async function textLines(lines,editable,signal){
     if(i%400===0)await pause();
   }
 }
-async function scan(name,bytes,ext,signal){
+async function scan(name,bytes,ext,signal,useOCR=false){
   if(bytes.length>MAX)throw Error('入力上限は150 MiBです。');
-  if(ext==='pdf')await pdf(bytes,signal);
+  if(ext==='pdf')await pdf(bytes,signal,useOCR);
   else if(['docx','xlsx','pptx'].includes(ext))await office(bytes,ext,signal);
   else if(['html','htm'].includes(ext))await textLines(htmlBody(textFile(bytes)),false,signal);
   else{
@@ -288,7 +349,7 @@ $('report').onclick=()=>{
     return;
   }
   const findings=state.hits.map(({edit,...h})=>h);
-  download('MIN-ERR-results.json',JSON.stringify({units:state.units,noTextPages:state.empty,findings,total:state.total,ruleCounts:state.counts},null,2),'application/json');
+  download('MIN-ERR-results.json',JSON.stringify({units:state.units,noTextPages:state.empty,ocrPages:state.ocrPages,findings,total:state.total,ruleCounts:state.counts},null,2),'application/json');
 };
 $('save').onclick=()=>{
   const index=state.name.lastIndexOf('.');
@@ -302,7 +363,7 @@ $('save').onclick=()=>{
   }catch(error){$('status').textContent=error.message;}
 };
 function newState(name,ext){
-  return {name,units:0,chars:0,empty:0,total:0,hits:[],counts:{},changed:new Set(),edits:0,csvLike:['csv','tsv'].includes(ext)};
+  return {name,units:0,chars:0,empty:0,ocrPages:[],total:0,hits:[],counts:{},changed:new Set(),edits:0,csvLike:['csv','tsv'].includes(ext)};
 }
 function beginWork(){
   active=new AbortController();
@@ -314,7 +375,7 @@ function beginWork(){
   delete document.documentElement.dataset.complete;
   $('results').replaceChildren();
   $('report').disabled=$('save').disabled=true;
-  $('file').disabled=$('url').disabled=$('sample').disabled=true;
+  $('file').disabled=$('url').disabled=$('sample').disabled=$('ocr').disabled=true;
   $('urlForm').querySelectorAll('button, select, input[type=checkbox], #departmentPath').forEach(button=>{button.disabled=true;});
   $('cancel').hidden=$('progress').hidden=false;
   $('progress').removeAttribute('value');
@@ -322,12 +383,12 @@ function beginWork(){
   return active.signal;
 }
 function endWork(){
-  active=null;$('file').disabled=$('url').disabled=$('sample').disabled=false;
+  active=null;$('file').disabled=$('url').disabled=$('sample').disabled=$('ocr').disabled=false;
   $('urlForm').querySelectorAll('button, select, input[type=checkbox], #departmentPath').forEach(button=>{button.disabled=false;});
   $('cancel').hidden=$('progress').hidden=true;
   $('file').value='';
 }
-async function start(name,ext,getBytes){
+async function start(name,ext,getBytes,useOCR=false){
   if(active)return;
   const signal=beginWork();
   const start=performance.now();
@@ -336,11 +397,12 @@ async function start(name,ext,getBytes){
     assertRunning(signal);
     const file=input instanceof Uint8Array?{name,ext,bytes:input}:input;
     state=newState(file.name,file.ext);
-    await scan(file.name,file.bytes,file.ext,signal);
+    await scan(file.name,file.bytes,file.ext,signal,useOCR);
     assertRunning(signal);
     let seconds=(performance.now()-start)/1000;
     $('status').textContent=`検査完了 · ${state.units} 区画 · ${state.total} 候補 · ${seconds.toFixed(2)} 秒`
-      +(state.empty?` · テキストなし ${state.empty} ページ（白紙・画像など。OCR未実施）`:'')
+      +(useOCR?` · OCR処理 ${state.ocrPages.length} ページ`:'')
+      +(state.empty?` · 文字なし ${state.empty} ページ${useOCR?'':'（OCR未実施）'}`:'')
       +(state.total>250?' · 画面は先頭250件。結果ファイルは最大10,000件。':'')
       +(state.lines?' · 修正版の文字コードはUTF-8。':'');
     $('report').disabled=false; renderFilters(state.counts,render); render();
@@ -356,6 +418,16 @@ $('cancel').onclick=()=>active?.abort();
 $('sample').onclick=()=>{
   delete document.documentElement.dataset.complete;
   start('MIN-ERR_サンプル.txt','txt',async()=>encoder.encode('区は、この事業を実施いたしまします。\n事業開始は令和8（2025）年度を予定しています。\n申請の締切は19月5日です。'));
+};
+$('ocr').onclick=()=>$('ocrFile').click();
+$('ocrFile').onchange=()=>{
+  const file=$('ocrFile').files[0];
+  $('ocrFile').value='';
+  if(!file||active)return;
+  start(file.name,'pdf',async()=>{
+    if(file.size>MAX)throw Error('入力上限は150 MiBです。');
+    return new Uint8Array(await file.arrayBuffer());
+  },true);
 };
 $('file').onchange=()=>{
   const files=[...$('file').files];if(!files.length)return;

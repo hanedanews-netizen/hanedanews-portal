@@ -1355,6 +1355,13 @@ window.PORTAL_DATA={
   ],
   "projects": [
     {
+      "title": "ウェブ・文書の誤記チェッカー",
+      "desc": "ホームページ、議事録、PDF・Wordなどの誤記を端末内でチェック。画像だけのPDFは日本語OCRに対応。",
+      "url": "https://hanedanews.com/errcheck/",
+      "visibility": "public",
+      "approved": true
+    },
+    {
       "title": "全国政治資金収支報告書検索",
       "desc": "政治団体の収支報告書を検索",
       "url": "https://hanedanews-netizen.github.io/political-finance/",

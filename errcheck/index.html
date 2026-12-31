@@ -13,7 +13,7 @@ button,input,select{font:inherit}button,input::file-selector-button{background:#
 #findingFilters{margin-top:1rem}.filter-list{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.8rem}.filter-list label{font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:.35rem}#status{margin:.8rem 0 0;font-weight:650}#results{display:grid;gap:.75rem;margin-top:1rem}article{overflow-wrap:anywhere}article button{margin-top:.6rem}pre{white-space:pre-wrap;margin:.4rem 0}.footer{margin:1.5rem 0 2.25rem;font-size:.88rem;color:#435d64}:focus-visible{outline:3px solid #007b86;outline-offset:3px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:2.1rem 0 1.2rem}.mast .shell{min-height:3.5rem}}
 </style>
-<header class="mast"><div class="shell"><a id="offlineDownload" download="MIN-ERR_文書チェック.html" hidden>オフライン版を保存</a></div></header>
+<header class="mast"><div class="shell"><a href="https://hanedanews.com/">羽田ゆきまさ報道局</a><a id="offlineDownload" download="MIN-ERR_文書チェック.html" hidden>オフライン版を保存</a></div></header>
 <main class="shell">
 <section class="hero"><h1>ウェブ・文書の誤記チェッカー</h1>
 <p>ホームページ、議事録、PDF・Wordなどの文書をチェック。誤字や表記の不一致を見つけ、修正候補を表示します。</p></section>
@@ -26,7 +26,7 @@ button,input,select{font:inherit}button,input::file-selector-button{background:#
 <p class="muted">PDFを選ぶと、文字を抽出できないページだけを日本語OCRで読み取り、誤記を検査します。OCRの初回利用には認識用データの取得にインターネット接続が必要です。</p>
 <p class="muted">PDF、Word（.docx）、Excel（.xlsx）、PowerPoint（.pptx）、HTML、テキスト、CSV、TSV、Markdown</p>
 <section id="urlOptions" class="url-options" aria-labelledby="url-title"><h3 id="url-title">文書・掲載ページのURLを使う</h3>
-<form id="urlForm"><p><button id="localHandoff" class="quiet" type="button">ローカル版で検査</button> <a href="./MIN-ERR-Local.zip" download>ローカル版をダウンロード</a></p><label for="url">公開URL</label><div class="inputline"><input id="url" type="url" placeholder="https://…" required><button type="submit">URLを検査</button></div>
+<form id="urlForm"><p><button id="localHandoff" class="quiet" type="button">ローカル版で検査</button> <a href="./MIN-ERR-Local.zip?v=ocr1" download>ローカル版をダウンロード</a></p><label for="url">公開URL</label><div class="inputline"><input id="url" type="url" placeholder="https://…" required><button type="submit">URLを検査</button></div>
 <div class="inputline"><label for="urlMode">検査方法</label><select id="urlMode"><option value="documents">掲載文書</option><option value="pages">ページ本文</option></select></div>
 <div class="inputline" id="depthScope" hidden><label for="pageDepth">検査範囲</label><select id="pageDepth"><option value="1">1リンク先まで</option><option value="2">2リンク先まで</option><option value="3">3リンク先まで</option><option value="all" id="allDepth" hidden disabled>到達できる全ページ</option></select></div>
 <div class="inputline" id="siteScopeFields" hidden><label for="siteScope">対象サイトの範囲</label><select id="siteScope"><option value="department">部署のパス内</option><option value="site">サイト全体</option></select></div>

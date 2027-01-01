@@ -42,7 +42,7 @@ def inventory():
     return sizes, groups
 
 
-def plan():
+def plan(before_release=False):
     if git("status", "--porcelain", "--", "gikai").strip():
         raise ValueError("Commit or isolate pending gikai changes first")
     sizes, groups = inventory()
@@ -73,7 +73,8 @@ def plan():
         history.setdefault(key, rev)
         if set(groups) <= history.keys() and len(history) >= 2:
             break
-    keep = list(history)[:2]
+    # The incoming build becomes current in the same commit. Retain the live one for rollback.
+    keep = list(history)[:1 if before_release else 2]
     if not keep or keep[0] != current:
         raise ValueError("Cannot establish current version")
     for key in keep:
@@ -100,8 +101,9 @@ def plan():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--apply", action="store_true")
+    cli.add_argument("--before-release", action="store_true")
     args = cli.parse_args()
-    files = plan()
+    files = plan(args.before_release)
     if args.apply and files:
         subprocess.run(["git", "--literal-pathspecs", "rm", "-q", "--pathspec-from-file=-",
                         "--pathspec-file-nul"], cwd=ROOT, check=True,

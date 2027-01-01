@@ -51,6 +51,11 @@ def plan():
         if not name.endswith(".html"):
             continue
         html = (ROOT / name).read_text()
+        # Static petition archives are independent of the Next.js generation.
+        if re.fullmatch(r"gikai/petitions/[0-9]{5}/(?:index|[0-9]{4})[.]html", name):
+            if name[:-5]+".json" not in sizes or "__NEXT_DATA__" in html:
+                raise ValueError(f"Invalid static archive: {name}")
+            continue
         if build_id(html) != current:
             raise ValueError(f"Mixed builds in {name}")
         if name in ("gikai/404.html", "gikai/404/index.html"):

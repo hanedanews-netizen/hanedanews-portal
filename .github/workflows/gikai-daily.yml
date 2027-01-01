@@ -202,7 +202,7 @@ jobs:
           git diff --quiet HEAD FETCH_HEAD -- "${protected[@]}"
           git merge --ff-only FETCH_HEAD
           # Only generated files from unmodified older builds are eligible.
-          python scripts/prune_gikai.py --apply
+          python scripts/prune_gikai.py --apply --before-release
           # Remove only previously generated archive files with no current counterpart.
           python - <<'PY'
           from pathlib import Path

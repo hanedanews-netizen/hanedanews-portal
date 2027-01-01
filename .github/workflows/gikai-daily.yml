@@ -25,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: cd0316f668fd09611adfaa4fe00ae81cc7c86f38
+      SOURCE: e56159f9dc10639280b66a7782de2fa87292feed
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6

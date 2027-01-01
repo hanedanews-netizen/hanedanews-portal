@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '13 19 * * *'
   workflow_dispatch:
+    inputs:
+      full_petitions:
+        description: Refresh every petition and minutes file
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths: ['.github/workflows/gikai-daily.yml']
@@ -20,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 435b0daa1d1182aeaa89b8c6ac8b2868f89f2c01
+      SOURCE: 1c227b277783623dc5956e3c761aa7cbd51abd53
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -85,6 +90,12 @@ jobs:
           set -eo pipefail
           python crawl.py "$RUNNER_TEMP/scan" | tee "$RUNNER_TEMP/counts" | awk 'NR%100==0 {print NR,"councils";fflush()}'
           test "$(wc -l < "$RUNNER_TEMP/counts")" = 1788
+      - name: Restore speech-presence metadata (no transcripts)
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: src/web/tokyo/.petition-cache.json
+          key: petitions-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: petitions-v1-
       - name: Validate complete data and compare last release
         working-directory: src/web/tokyo
         id: updates
@@ -96,8 +107,16 @@ jobs:
           python daily.py "$scan" ../../../portal/gikai "$SOURCE" > "$RUNNER_TEMP/report"
           cat "$RUNNER_TEMP/report"
           tail -3 "$RUNNER_TEMP/report" | tee -a "$GITHUB_STEP_SUMMARY"
-          python petitions.py ../../../portal/gikai/petitions.json | tee -a "$GITHUB_STEP_SUMMARY"
+          flags=()
+          if [ "${{ inputs.full_petitions }}" = true ]; then flags=(--full); fi
+          python petitions.py ../../../portal/gikai/petitions.json "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           if ! cmp -s public/petitions.json ../../../portal/gikai/petitions.json || ! cmp -s public/updates.json ../../../portal/gikai/updates.json || ! cmp -s public/annual.json ../../../portal/gikai/annual.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Remember speech-presence metadata
+        if: hashFiles('src/web/tokyo/.petition-cache.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: src/web/tokyo/.petition-cache.json
+          key: petitions-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Restore document fingerprints and retry dates
         if: github.event_name != 'push'
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
@@ -142,6 +161,7 @@ jobs:
           python ../../../portal/scripts/gikai_guard.py ../../../portal/gikai out
           pip install playwright==1.56.0
           python check_petitions.py
+          python check_archive.py
           python mobile_check.py
           python check_topics.py
           python insights/check_ui.py
@@ -182,6 +202,18 @@ jobs:
           git merge --ff-only FETCH_HEAD
           # Only generated files from unmodified older builds are eligible.
           python scripts/prune_gikai.py --apply
+          # Remove only previously generated archive files with no current counterpart.
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('gikai/petitions')
+          new=Path('../src/web/tokyo/out/petitions')
+          assert (new/'archive.js').is_file() and any(new.glob('*/index.html'))
+          for f in root.glob('*/*'):
+              rel=f.relative_to(root)
+              if re.fullmatch(r'[0-9]{5}/(index|[0-9]{4})[.](html|json)',str(rel)) and not (new/rel).exists():
+                  f.unlink()
+          PY
           python scripts/release_gikai.py ../src/web/tokyo/out copy
           git diff --cached --quiet -- . ':(exclude)gikai/**'
           git commit -q -m "Publish validated national council updates"
@@ -242,6 +274,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --max-time 45 --retry 3 https://hanedanews.com/gikai/annual.json | cmp - out/annual.json
+          python check_archive.py https://hanedanews.com/gikai/
           python check_petitions.py https://hanedanews.com/gikai/
           python check_topics.py --live
           python insights/check_ui.py --live

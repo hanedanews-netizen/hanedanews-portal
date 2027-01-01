@@ -1,0 +1,26 @@
+#collection #month{margin:14px 0;container-type:inline-size}
+#collection .switcher{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#collection .switcher button{font-size:24px;line-height:1;margin:0;min-width:44px}
+#collection #monthTitle{font-weight:800;font-size:1.2rem}
+#collection #hint{font-size:15px;color:#405d59}
+#collection .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#collection .cal b:first-child{color:#a03423}
+#collection .cal b:nth-child(7){color:#174a91}
+#collection .cal button[data-day]{display:flex;align-items:center;flex-direction:column;margin:0;border:1px solid #ceddd6;border-radius:7px;color:#173e39;font-size:1rem;max-width:none}
+#collection .cal button.today{border:2px solid #006953}
+#collection .cal button[aria-pressed=true]{outline:2px solid #007860;outline-offset:-2px;background:#ecfff3}
+#collection .cal .wk span{color:inherit;font-size:inherit}
+#collection .cal .wk{font-size:clamp(.68rem,3.78cqw,.9rem);letter-spacing:-.02em}
+#collection .cal .wk-hold{font-weight:600;background:#fff2cf;color:#714000}
+#collection #selectedDay b{font-size:.94rem}
+#collection #selectedDay div{font-size:1.15rem;color:#064f45}
+#collection #selectedDay small{display:block;font-weight:400}
+#collection #schedule details button{width:100%;text-align:left}
+#collection #schedule details{margin-bottom:14px}
+#collection summary{cursor:pointer;padding:8px 0}
+#collection .jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#collection .jump input{flex:1;width:auto;min-width:145px}
+#collection :focus-visible,#collection .cal button[data-day]:focus-visible{outline:3px solid #a95208;outline-offset:1px}
+@media(max-width:480px){#collection{padding:12px;margin-inline:-8px}}
+#collection .cal .pairs{padding-inline:max(0px,calc(48% - 1.19em));overflow-wrap:anywhere}
+#collection #month .cal .wk-hold{font-size:clamp(.64rem,3.64cqw,.9rem)}

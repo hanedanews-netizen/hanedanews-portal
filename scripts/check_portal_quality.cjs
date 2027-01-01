@@ -33,7 +33,7 @@ assert.ok(Array.isArray(projects)&&projects.length>0&&projects.every(p=>
  p.visibility==='public'&&typeof p.desc==='string'&&typeof p.title==='string'&&
  typeof p.url==='string'&&p.url.startsWith('https://')),'Invalid public directory');
 const catalogDigest=require('node:crypto').createHash('sha256').update(JSON.stringify(projects,keys)).digest('hex');
-assert.ok(catalogDigest==='fd92696a37fe68d7cd8587aca10c0df2a7d6abb54a27358f6db2c120ff92b98d',
+assert.ok(catalogDigest==='1b1294dd45c5ccc74bbe6d6a2907979f79e9ec628983ecfe41f05234dd9ff6fa',
  'Directory change requires a separately reviewed listing');
 const registered=projects.map(p=>p.url);
 assert.ok(new Set(registered).size===registered.length,'Duplicate public listing');

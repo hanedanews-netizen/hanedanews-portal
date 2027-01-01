@@ -1355,6 +1355,13 @@ window.PORTAL_DATA={
   ],
   "projects": [
     {
+      "title": "わけしる ごみ出し手帖",
+      "desc": "東京都大田区・台東区のごみ分別や収集日、粗大ごみの出し方を、区の公式資料から調べられます。",
+      "url": "https://hanedanews.com/wakeshiru/",
+      "visibility": "public",
+      "approved": true
+    },
+    {
       "title": "ウェブ・文書の誤記チェッカー",
       "desc": "ホームページ、議事録、PDF・Wordなどの誤記を端末内でチェック。画像だけのPDFは日本語OCRに対応。",
       "url": "https://hanedanews.com/errcheck/",

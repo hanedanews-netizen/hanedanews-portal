@@ -275,6 +275,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --max-time 45 --retry 3 https://hanedanews.com/gikai/annual.json | cmp - out/annual.json
+          curl -fsSL --retry 3 https://hanedanews.com/gikai/petitions.json | cmp - out/petitions.json
           python check_archive.py https://hanedanews.com/gikai/
           python check_petitions.py https://hanedanews.com/gikai/
           python check_topics.py --live

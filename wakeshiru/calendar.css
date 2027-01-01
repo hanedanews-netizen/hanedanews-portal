@@ -1,0 +1,36 @@
+#collection{margin:18px auto;color:#143e38;overflow-wrap:anywhere}
+#collection h1{margin-bottom:14px}
+#collection h2{font-size:1.22rem;line-height:1.45;margin:0 0 10px}
+#collection h3{margin:10px 0 5px;font-size:1.1rem}
+#collection small{font-size:.9rem;display:block;color:#425d56;margin:5px 0}
+#collection a{color:#006653;text-decoration:underline;text-underline-offset:3px}
+#collection .box{padding:clamp(13px,3vw,24px);background:white;border-radius:18px;border:1px solid #cdded6;margin-bottom:16px}
+#collection #lookup .box{background:#e3f4ec}
+#collection .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+#collection .row input{width:100px}
+#collection select{font:inherit;width:100%;min-width:0;color:inherit;border:1px solid #82aa9c;border-radius:10px;background:white;padding:11px;margin:5px 0 9px}
+#collection button{min-height:44px}
+#collection .cta{background:#006953;color:white;border:1px solid #006953;padding:10px 15px;border-radius:11px;display:inline-block}
+#collection button:disabled{opacity:.45;cursor:default}
+#collection summary{display:list-item}
+#collection details{padding:9px 0;border-bottom:1px solid #c8ded6}
+#collection .warn{padding:10px;background:#fff3dd;color:#764003;border-radius:10px;margin:9px 0}
+#collection .rule{border-top:1px solid #dfeae6;padding:9px 0}
+#collection .tag{border-radius:6px;padding:3px 6px;display:inline-block;background:#d3eee5;color:#134f40;font-weight:bold;margin:2px 0}
+#collection .c0{background:#ffe5d1;color:#71320d}
+#collection .c1{background:#dfeafa;color:#173e6d}
+#collection .c3{background:#f1e6ff;color:#503669}
+#collection .c4{background:#ffefb6;color:#464000}
+#collection .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#collection .cal button{padding:2px 0;min-height:60px;border:1px solid #d8e5df;border-radius:7px;font-size:1rem;display:flex;align-items:center;flex-direction:column}
+#collection .cal .tag{font-size:.82rem;padding:1px 4px;line-height:1.28;margin:1px 0}
+#collection .cal .today{border:2px solid #006953}
+#collection #photo{max-width:100%;display:block;margin:auto;border-radius:12px}
+#collection #photo[hidden]{display:none}
+#collection .result{background:white;border-radius:12px;padding:12px;margin:9px 0}
+#collection .between{justify-content:space-between}
+#collection :focus-visible{outline:3px solid #b7690c;outline-offset:2px}
+@media(min-width:660px){#collection .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}#collection .cal button{min-height:76px}}
+#collection .row input{flex:1 1 110px;min-width:0;border:1px solid #82aa9c;border-radius:11px;padding:12px 10px;color:#143e38;background:white;font-size:1rem}
+#collection #lookup small a{display:inline-block}
+#collection #lookup .box>small:last-child a{display:block}

@@ -25,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 1c227b277783623dc5956e3c761aa7cbd51abd53
+      SOURCE: cd0316f668fd09611adfaa4fe00ae81cc7c86f38
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -160,6 +160,7 @@ jobs:
           python verify_export.py
           python ../../../portal/scripts/gikai_guard.py ../../../portal/gikai out
           pip install playwright==1.56.0
+          python -m unittest test_petition_records
           python check_petitions.py
           python check_archive.py
           python mobile_check.py

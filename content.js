@@ -1356,7 +1356,7 @@ window.PORTAL_DATA={
   "projects": [
     {
       "title": "わけしる ごみ出し手帖",
-      "desc": "大田区・台東区・品川区・目黒区・世田谷区・江東区のごみ分別、収集日、粗大ごみの案内を区の公式資料から探せます。",
+      "desc": "東京23区のごみ分別、収集日、粗大ごみの出し方などを、各区の公式資料から20項目別に探せます。",
       "url": "https://hanedanews.com/wakeshiru/",
       "visibility": "public",
       "approved": true

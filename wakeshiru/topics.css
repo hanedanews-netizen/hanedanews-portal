@@ -1,0 +1,19 @@
+.guide .hero p{margin:6px 0}.guide .hero h1{font-size:clamp(22px,5vw,30px)}
+.guide .search{margin-top:13px}.guide .search input{width:100%;min-width:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.jump a,.more a,#fallback a,.up{background:white;display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border:1px solid #bdd8d0;border-radius:12px;font-weight:600;text-decoration:none}
+.jump a{flex:auto;justify-content:center}
+.topics{scroll-margin-top:12px}.topics h2{font-size:20px;margin:24px 0 10px}
+.topic{border:1px solid #caddd4;border-radius:15px;background:#fff;margin:0 0 10px;overflow:hidden}
+.mainlink{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;text-decoration:none;padding:14px 15px}
+.mainlink:hover,.jump a:hover,.more a:hover{background:#ecf8f2}
+.mainlink:focus-visible{outline-offset:-4px}
+.mainlink strong{font-size:18px;line-height:1.45}
+.num{font-size:13px;background:#e6f4ee;padding:3px 7px;border-radius:8px;font-weight:700}
+.mainlink small{font-size:15px;grid-column:2/4;color:#37544e}
+.more{padding:0 14px 14px;display:flex;gap:7px;flex-wrap:wrap}
+.more a{font-size:15px;background:#f4faf6}
+.guide .notice{font-size:15px;padding:12px 14px}
+.guide #found:empty{margin:0}
+#fallback{padding:12px 0}
+@media(max-width:480px){.mainlink{gap:6px 9px;padding:13px 12px}.mainlink small{grid-column:1/4}.guide .hero{padding:16px 13px}.jump a{font-size:15px;padding:6px 9px}}

@@ -1,6 +1,6 @@
 """Reversible publication of the national search and daily snapshot."""
 from pathlib import Path
-import gzip, hashlib, json, shutil, sys
+import re, gzip, hashlib, json, shutil, sys
 
 NAMES = ('titles.json', 'updates.json')
 MARK = b'<script src="/gikai/council-index-v1.js"></script>'
@@ -30,7 +30,10 @@ def pack(root):
     pages = [root/'index.html', *(p for p in root.glob('[0-9]*/index.html') if len(p.parent.name) in (2,5))]
     if len(pages) != 1836:
         raise ValueError('incomplete council export')
-    manifest = {}
+    builds = re.findall(rb'"buildId":"([a-zA-Z0-9_-]{21})"', (root/'index.html').read_bytes())
+    if len(builds)!=1:
+        raise ValueError('unknown generation')
+    manifest = {'build':builds[0].decode()}
     for name in NAMES:
         p = root/name
         raw = p.read_bytes()

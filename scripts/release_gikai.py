@@ -1,7 +1,7 @@
 """Validate and copy only a national static export. Never mirror-delete portal files."""
 import concurrent.futures
 from gikai_pack import pack, NAMES
-import json
+import json, gzip, hashlib
 import re
 import shutil
 import subprocess
@@ -47,7 +47,22 @@ def copy():
     if any(p.is_symlink() for p in DEST.rglob("*")):raise ValueError("unsafe target")
     for p in paths:
         if not (OUT/p).is_file():raise ValueError(p)
+    compact = OUT/"titles.pack.json.gz"
+    manifest = OUT/"search-manifest.json"
+    entry = json.loads(manifest.read_bytes()).get("pack") if manifest.exists() else None
+    if entry is not None or compact.exists():
+        if not entry or entry.get("file") != compact.name or not compact.is_file():
+            raise ValueError("unexpected compact transport")
+        size = compact.stat().st_size
+        if not 0 < size == entry["stored"] <= 48_000_000 or not 0 < entry["bytes"] <= 48_000_000:
+            raise ValueError("invalid compact size")
+        with gzip.open(compact, "rb") as f:
+            data = f.read(entry["bytes"] + 1)
+        if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError("compact transport mismatch")
     for file in OUT.rglob("*"):
+        if file == compact:
+            continue
         if file.is_file() and (file.stat().st_size>48_000_000 or file.suffix not in {".js",".css",".html",".json",".xml",".woff2",".txt",".ico",".map"}):
             raise ValueError("Unexpected export file: "+str(file.relative_to(OUT)))
     apply_icons()

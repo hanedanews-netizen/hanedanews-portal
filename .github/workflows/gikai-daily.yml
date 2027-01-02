@@ -25,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 0d899ae4f0b8fed11bd517c8b8dac3d4cbcd3665
+      SOURCE: 0a104dd8c09a9ed4c2df8d5cd3cab8116a528f2f
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -65,13 +65,13 @@ jobs:
           pip install requests beautifulsoup4 pdfplumber==0.11.9 -r collect/requirements.txt -r topics/finance/requirements.txt
           tesseract --list-langs | grep -Fx jpn
           python -c 'import pdfplumber'
-          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery test_gap_pdf test_gap_grid test_gap_html test_gap_bulletin test_gap_recovery
+          python -m unittest test_daily test_automatic test_scan test_catalog test_integrity test_recovery test_discovery test_gap_pdf test_gap_grid test_gap_html test_gap_bulletin test_gap_recovery test_r610
           tesseract --list-langs | grep -Fx jpn_vert
           python topics/check.py
           python -m unittest test_topics test_official_links collect.test_collect topics.test_check topics.evidence.test_validate topics.evidence.test_new
           (cd topics/finance && python -m unittest test_finance test_annual)
           python -m unittest insights.donation.test_donation insights.population.test_population
-          node --test insights/classify/test-types.mjs insights/test-coverage.mjs
+          node --test insights/classify/test-types.mjs insights/test-coverage.mjs insights/test-hdi.mjs
           # Restore the most recent verified annual release across scheduled runs.
           current="$RUNNER_TEMP/gikai-previous/annual.json"
           if [ -f "$current" ]; then

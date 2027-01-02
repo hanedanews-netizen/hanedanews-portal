@@ -1,0 +1,312 @@
+'use strict'
+const $=s=>document.getElementById(s),D=JSON.parse($('local').textContent)
+if(location.pathname.split('/')[2]!==D.code)throw Error('地域を確認してください')
+const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n}
+function link(url,text){let a=node('a',text+' ↗');a.href=url;a.className='row';a.target='_blank';a.rel='noopener noreferrer';return a}
+function norm(v){return v.normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt()-96))}
+const result=$('results')
+function search(){
+ const q=norm($('q').value)
+ result.replaceChildren()
+ if(!q)return
+ const hits=D.items.filter(([n])=>norm(n).includes(q))
+ if(/電池|ばってり|充電|刃|注射|医療|すぷれ|らいた|危険|破損|膨張|発火|液漏|電源|薬品|がす缶/.test(q)){
+  result.append(node('aside','安全のため要確認です。分解や穴開けをせず、自治体にご相談ください。'))
+ }else if(hits.length){
+  result.append(node('p',hits.length+'件の候補。材質・寸法・電池の有無を公式表でご確認ください。'))
+  for(const [n,k,i] of hits.slice(0,20))result.append(link(D.pages[i],n+'　'+(k||(D.pages[i].includes('#page=')?'公式PDF '+D.pages[i].split('#page=')[1]+'ページ':'公式表で確認'))))
+  if(hits.length>20)result.append(node('p','最初の20件を表示。品名を詳しく入力してください。'))
+ }else result.append(node('p',$('q').value+' の分別は要確認です。公式資料で品名をお探しください。'))
+ result.append(link(D.guide,'自治体の公式案内を開く'))
+}
+$('q').oninput=search
+$('clear').onclick=()=>{$('q').value='';search();if($('q').hidden)result.scrollIntoView();else $('q').focus()}
+let worker,sequence=0,timeout
+function stop(){sequence++;clearTimeout(timeout);worker?.terminate();worker=null;$('photo').value='';$('guess').replaceChildren()}
+$('cancel').onclick=()=>{stop();$('camera').hidden=true;$('take').focus()}
+$('take').onclick=()=>{$('camera').hidden=false;$('shoot').focus()}
+$('shoot').onclick=()=>{$('photo').setAttribute('capture','environment');$('photo').click()}
+$('album').onclick=()=>{$('photo').removeAttribute('capture');$('photo').click()}
+$('photo').onchange=async()=>{
+ const f=$('photo').files[0];if(!f)return
+ stop();const seq=sequence,g=$('guess')
+ $('q').value='';search()
+ function fail(){if(seq!==sequence)return;stop();g.append(node('p','判定できませんでした。公式の分別資料でご確認ください。'),link(D.guide,'分別を確認'))}
+ try{
+  g.textContent='端末内で判定を準備中…'
+  const img=await createImageBitmap(f)
+  if(seq!==sequence){img.close();return}
+  const cv=document.createElement('canvas');cv.width=cv.height=224
+  const ctx=cv.getContext('2d'),m=Math.min(img.width,img.height)
+  ctx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,224,224);img.close()
+  worker=new Worker('../ai/worker.js',{type:'module'});timeout=setTimeout(fail,150000);worker.onerror=fail
+  worker.onmessage=({data})=>{
+   if(seq!==sequence)return
+   if(data.ready){g.textContent='写真から品名を調べています…';return}
+   if(!data.scores?.length)return fail()
+   const scores=data.scores;stop()
+   g.append(node('p',(scores[0][1]<.23||scores[0][1]-scores[1][1]<.015?'候補を絞り切れません。':'AIの推定です。')+' 同じ品名を選んでください。材質・電池・中身は判定できません。'))
+   for(const [n]of scores.slice(0,4)){
+    const b=node('button',n);b.onclick=()=>{$('q').value=n;search();if($('q').hidden)result.scrollIntoView();else $('q').focus()};g.append(b)
+   }
+   g.append(link(D.guide,'自治体の案内で確認'))
+  }
+  worker.postMessage({pixels:ctx.getImageData(0,0,224,224).data})
+ }catch{fail()}
+}
+{
+ const sel=$('area'),ok=$('confirmed'),info=$('selection'),filter=$('filter'),dt=$('day')
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date())
+ const iso=d=>d.toISOString().slice(0,10),parseDate=k=>new Date(k+'T00:00:00Z')
+ const fmt=k=>Number(k.slice(5,7))+'月'+Number(k.slice(8))+'日（'+'日月火水木金土'[parseDate(k).getUTCDay()]+'）'
+ const control=(title,fn)=>{let b=node('button',title);b.type='button';b.onclick=fn;return b}
+ const hold='要確認',pause=/^(収集は休み|収集なし|休み)$/
+ function label(raw){
+  const table=[
+   [/^(燃やせるごみ|もやせるごみ|燃やす|焼却ごみ)$/,'可燃ごみ'],
+   [/^(燃やせないごみ|もやせないごみ|燃やさない)$/,'不燃ごみ'],
+   [/^(容プラ|容器包装プラスチック|プラスチック製容器包装|プラスチック容器包装類)$/,'プラ']
+  ]
+  for(const [re,name] of table)if(re.test(raw))return name
+  return raw
+ }
+ function mark(text,style){
+  let n=node('span',text);n.className='wk wk-'+style+(text.length===4?' pairs':'');n.setAttribute('aria-hidden','true');return n
+ }
+ function tag(t){
+  const html=window.WakeshiruLabels.badge(D.code,label(t),0)
+  if(!html.includes('wk-other')){
+   const box=node('div','');box.innerHTML=html;return box.firstElementChild
+  }
+  if(pause.test(t))return mark('休止','other')
+  const compact={'ダンボール':'段ボール','缶ペットボトル':'缶・PET','スプレー缶':'噴霧缶','スプレー缶等':'噴霧缶等','有害性ごみ':'有害','有害ごみ':'有害','金属類':'金属','プラスチック類':'プラ','雑誌雑がみ':'雑誌雑紙','小型電子機器':'小型電子','小型充電式電池':'充電池','牛乳パック類':'紙パック','ペットボトルは休み':'休止','せん定枝等':'剪定枝等','危険有害':'危険有害','不燃・有害':'不燃有害'}
+  if(t==='かん金属')return mark('缶・金属','metal')
+  if(/^資源[AB]$/.test(t))return mark(t,'recycle')
+  if(/^(ペット|PET)$/.test(t))return mark('PET','pet')
+  if(/^(缶|カン|かん|ビン|びん|空きびん|飲料缶|缶びん|びんかん)$/.test(t))return mark(t.replace('空き','').replace('飲料','').replace('缶びん','びん缶'),'bottle')
+  if(/^(古紙古着|古紙古布|古紙等|段ボール|ダンボール|古着古布|古布|布類|新聞紙|新聞|紙類|雑誌雑紙|紙パック|本雑誌その他の紙)$/.test(t))return mark(compact[t]||t,'paper')
+  if(t==='金属'||t==='金属類')return mark(t,'metal')
+  if((compact[t]||t).length<=4)return mark(compact[t]||t,'other')
+  return mark('詳細','other')
+ }
+ function badges(raw){
+  if(/^(収集は休み|収集なし|休み)$/.test(raw))return [mark('―','other')]
+
+  if(!raw)return [mark(hold,'hold')]
+
+  // Group long collection names only when every component has a known label.
+  const labels=new Map([
+   ['もえるごみ',['burn','もえる','ごみ']],
+   ['もえないごみ',['hard','もえ','ない','ごみ']],
+   ['有害危険ごみ',['metal','有害','危険']],
+   ['古紙類',['paper','古紙類']],['繊維',['paper','繊維']],
+   ['びん',['bottle','びん']],['かん',['metal','かん']],
+   ['ペットボトル',['pet','PET']],['プラスチック資源',['plastic','プラ']]
+  ])
+  const names=raw.split('・')
+  if(names.every(name=>labels.has(name)))return names.map(name=>{
+   const [kind,...lines]=labels.get(name)
+   const badge=mark('',kind)
+   for(const line of lines)badge.append(node('span',line))
+   return badge
+  })
+  const parts=raw.split('／').map(x=>x.split('【')[0])
+  const items=parts.slice(0,2).map(tag)
+  if(parts.length>2||raw.includes('（'))items.push(mark(raw.includes('（')?'注記':'ほか','other'))
+  return items
+ }
+ const whole=window.WakeCalendar.mount(D)
+ function needsConfirmation(a){
+  if(!a||a.kind==='資料参照')return false
+  if(a.exceptions?.length||a.requiresConfirmation===true)return true
+  const menuText=id=>$(id)?.selectedOptions[0]?.textContent||''
+  const selected=$('postalTown')?.value?.replace(/[（(].*$/,'').replace(/^大字/,'')
+  const details=(a.routes||[]).filter(r=>!selected||r.town===selected)
+  const parts=[a.name,a.alias,a.note,a.condition,menuText('neighborhood'),menuText('branchRoute'),menuText('area'),...(details.length?details:a.routes||[]).map(r=>r.detail)]
+  const text=parts.filter(Boolean).join(' ／ ').normalize('NFKC').replace(/\s/g,'').replace(/(?:全ての|すべての|全)番地/g,'')
+  return /集合住宅|共同住宅|住宅|団地|マンション|アパート|公社|公営|都営|県営|市営|町営|社宅|宿舎|寮|号棟|[A-Z0-9一二三四五六七八九十]棟|ハイツ|コーポ|レジデンス|メゾン|ハイム|コンフォール|シティハウス|ヴィラ|タワー|ビル|パークハウス|ガーデン|公団|ハイライズ|ライオンズ|レーベン|アステール|ヒルズ|パレス|メイツ|グリーンパーク|グリーンフィールド|ビレッジ|アーバン|プラザ|テラス|ハイタウン|[A-Z]M[一-龥]|号室|ニュータウン|自治会(?!コース)|管理会社|特別指定|例外|除[く外きい]|のぞ[くきい]|以外|一部|のみ|限定|境界|[東西南北山海駅線川道路]側|より[東西南北]|以[東西南北]|沿い|周辺|付近|飛地|[上下]り線|番地|[0-9一二三四五六七八九十]番(?!目|号)|[0-9][-−ー][0-9]+[-−ー][0-9]|丁目[0-9]+[~〜−-]|[0-9]{3,}[~〜−-][0-9]{3,}|地番|街区|字界|表紙で確認|表紙の|地区を確認|番号を確認|公式地図/.test(text)
+ }
+ const current=()=>whole||(sel&&(!needsConfirmation(D.areas[sel.value])||ok.checked)?D.areas[sel.value]:null)
+ const source=(a,k)=>{
+  let pg=a.byMonth?a.byMonth[k.slice(0,7)]:a.page
+  if(D.code==='13219'&&k>=D.start&&k<=D.end)pg=(Number(k.slice(5,7))+8)%12+2
+  return link(a.url+(pg?'#page='+pg:''),(whole?'全域共通の公式資料':'選んだ地区の公式資料')+(pg?'（PDF '+pg+'ページ）':''))
+ }
+ let rendered=''
+ function show(){
+  const now=today(),k=dt.value||now,a=current(),ref=a?.kind==='通常曜日'||!!a?.weekly
+  const valid=now>=D.start&&now<=D.end
+  const inside=date=>valid&&date>=D.start&&date<=D.end
+  const value=date=>inside(date)&&a?window.WakeCalendar.value(D,a,date):null
+  function confirmed(date){
+   if(!inside(date)||!a||ref)return null
+   if(a.verifiedEmpty?.includes(date)){
+    return a.closedVerified===true&&a.closedSource===a.url&&!Object.hasOwn(a.days,date)&&!a.closed?.includes(date)?'収集なし':null
+   }
+   const text=value(date)
+   return !ref&&text&&(pause.test(text)||!text.includes('は休み'))&&!/年始の収集日変更|原本確認|別途手続き確認|別途確認/.test(text)?text:null
+  }
+  const month=k.slice(0,7),first=parseDate(month+'-01')
+  rendered=now
+  $('monthTitle').textContent=month.slice(0,4)+'年'+Number(month.slice(5))+'月'
+  let notice='日付を押すと収集品目の詳細が表示されます。'
+  if(!sel)notice='収集日の確定情報がありません。このページの公式案内をご確認ください。'
+  else if(!a)notice=sel.value===''?'地区を選んでください。選択前の日付はすべて要確認です。':'地区・対象期間・例外を確認し、上の欄にチェックしてください。'
+  else if(a.kind==='資料参照')notice='この地区・期間の収集日は公式資料でご確認ください。'
+  else if(!valid||month<D.start.slice(0,7)||month>D.end.slice(0,7))notice='この月の有効な日程がありません。公式案内をご確認ください。'
+  else if(ref)notice='通常曜日だけでは収集日は確定できません。日付を押して参考情報をご確認ください。'
+  else notice+=' ' + a.mode+'の一部です。祝日や臨時変更、対象外の品目は公式案内をご確認ください。'
+  $('hint').textContent=whole&&valid&&month>=D.start.slice(0,7)&&month<=D.end.slice(0,7)?'日付を押すと詳細を確認できます。'+(a.mode==='通常予定'?'「通常」は曜日表による予定です。':''):notice
+  $('hint').textContent+=' ― は収集予定なし。要確認は情報不足または対象期間外です。'
+  const grid=$('monthGrid')
+  grid.replaceChildren(...[...'日月火水木金土'].map(x=>node('b',x)))
+  const days=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate()
+  for(let n=1;n<=days;n++){
+   const date=month+'-'+String(n).padStart(2,'0'),raw=confirmed(date)
+   const b=control(n,()=>pick(date,true))
+   b.dataset.day=n;b.dataset.date=date
+   if(n===1)b.style.gridColumn=first.getUTCDay()+1
+   if(date===now){b.className='today';b.setAttribute('aria-current','date')}
+   b.setAttribute('aria-pressed',String(date===k))
+   b.setAttribute('aria-label',fmt(date)+' '+(/^(収集は休み|収集なし|休み)$/.test(raw)?'収集予定なし':raw||hold))
+   if(raw&&!/^(収集は休み|収集なし|休み)$/.test(raw)&&a.mode==='通常予定'){b.append(mark('通常','other'));b.ariaLabel+=' 通常予定'}b.append(...badges(raw));grid.append(b)
+  }
+  const raw=confirmed(k),memo=value(k),box=$('selectedDay')
+
+  function itemLines(text){
+   const block=node('span','')
+   if(text==='びん・かん・ペットボトル・プラスチック資源'){
+    block.style.display='inline-block'
+    block.style.verticalAlign='top'
+    for(const name of text.split('・')){
+     const row=node('span',name)
+     row.style.display='block'
+     block.append(row)
+    }
+   }else block.textContent=text
+   return block
+  }
+  const detail=node('div','')
+  detail.append(itemLines(/^(収集は休み|収集なし|休み)$/.test(raw)?'収集予定なし':raw||hold))
+  box.replaceChildren(node('b',fmt(k)),detail)
+
+  if(raw)box.append(node("small",a.mode+"の掲載分。締切・例外は公式案内をご確認ください。"));if(raw&&raw.includes('（'))box.append(node('small','条件や対象地区を公式資料でご確認ください。'))
+  if(!raw){
+   let reason='未掲載の日も収集される場合があります。'
+   if(!a)reason=notice
+   else if(a.weekly)reason=a.weekly
+   else if(!inside(k)||a.kind==='資料参照')reason='この日は公式資料でご確認ください。'
+   else if(memo)reason=(ref?'通常曜日の参考情報　':'原本の注意事項　')+memo
+   box.append(node('small',reason))
+  }
+  if(a&&D.code==='13421'&&a.name.startsWith('父島'))box.append(node('small','焼却ごみはステーションの掲示で確認してください。'))
+  const more=$('schedule');more.replaceChildren()
+  if(a){
+   const dates=Object.keys(a.days||{}).sort().filter(x=>confirmed(x)&&!pause.test(confirmed(x)))
+   
+   
+   more.append(source(a,k));if(a.map)more.append(link(a.map,"地区割りを確認"))
+   const visible=dates.filter(x=>x.startsWith(month))
+   if(visible.length){
+    const list=node('details','');list.append(node('summary','この月の掲載品目を一覧で見る'))
+    for(const x of visible){const row=control(fmt(x)+'　',()=>pick(x,true));row.append(itemLines(confirmed(x)));list.append(row)}
+    more.append(list)
+   }
+  }
+ }
+ function pick(date,focus){
+  dt.value=date;show()
+  if(focus)$('monthGrid').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ }
+ function move(delta){
+  const d=parseDate(dt.value||today())
+  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+delta)
+  if(d.getUTCFullYear()>=1000&&d.getUTCFullYear()<=9999)pick(iso(d),false)
+ }
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('now').onclick=()=>pick(today(),false)
+ dt.onchange=()=>pick(/^\d{4}-\d\d-\d\d$/.test(dt.value)?dt.value:today(),false)
+ dt.value=today()
+ const sync=()=>{if(rendered!==today())show()}
+ window.addEventListener('pageshow',()=>{if(sel)reset();else show()})
+ document.addEventListener('visibilitychange',sync);setInterval(sync,30000)
+ function reset(){
+  ok.checked=false
+  const a=D.areas[sel.value]
+  info.textContent=a?a.name+' ／ '+a.mode+' '+Object.keys(a.days).sort()[0]+'〜'+Object.keys(a.days).sort().at(-1)+' の一部':''
+  if(a)info.append(source(a,dt.value));$('check').hidden=!needsConfirmation(a)
+  show()
+ }
+ function refresh(){
+  const q=norm(filter.value).replace(/([一二三四五六七八九])丁目/g,(_,d)=>' 一二三四五六七八九'.indexOf(d)+'丁目')
+  sel.replaceChildren(new Option('選択してください',''))
+  const hits=[]
+  D.areas.forEach((a,i)=>{
+   let name=norm(a.name+' '+(a.alias||'')).replace(/([一二三四五六七八九])丁目/g,(_,d)=>" 一二三四五六七八九".indexOf(d)+"丁目")
+   name.replace(/(\d+)号棟[~〜](\d+)号棟/g,(_,a,b)=>{for(let j=+a;j<=+b&&j-Number(a)<200;j++)name+=' '+j+'号棟'})
+   if(!q||name.includes(q)){sel.add(new Option(a.name,String(i)));hits.push(a.name)}
+  })
+  const choices=$('matches')
+  choices.replaceChildren()
+  if(q){
+   choices.append(node('p',hits.length?'候補 '+hits.length+'件。「除く」の記載にもご注意ください。':'該当なし。公式案内で地区や例外を確認してください。'))
+   if(hits.length<=10)for(const name of hits)choices.append(node('p',name))
+  }
+  reset()
+ }
+
+ if(sel){filter.oninput=refresh;sel.onchange=reset;ok.onchange=show;refresh()}else show()
+}
+
+const wardsMenu=document.querySelector('#districtLookup')
+if(wardsMenu)wardsMenu.onchange=()=>{const output=$('districtURL');output.replaceChildren();if(wardsMenu.value)output.append(link(wardsMenu.value,'公式ページで町名・収集区を確認'))}
+
+;(()=>{
+const code=location.pathname.split('/')[2],places=JSON.parse($('postal').textContent)
+if(code!==D.code)return
+let zip=$('postalInput'),town=$('postalTown'),msg=$('postalResult'),q=$('filter'),area=$('area'),district=$('districtLookup')
+const form=v=>norm(v).replace(/[ヶケヵ]/g,'が').replace(/^大字/,'')
+function reset(){
+ if(q){q.value='';q.dispatchEvent(new Event('input'))}
+ if(district){district.selectedIndex=0;district.dispatchEvent(new Event('change'))}
+}
+function update(){
+ reset()
+ const raw=zip.value.normalize('NFKC').replace(/[〒ー−\s-]/g,'')
+ const digits=/^\d+$/.test(raw)
+ const entries=places.filter(([z,n])=>!raw||raw===z||(!digits&&form(n.normalize('NFKC').replace(/[〒ー−\s-]/g,'')).includes(form(raw))))
+ town.replaceChildren(new Option('町名を選択してください',''))
+ if(raw&&digits&&!/^\d{7}$/.test(raw))msg.textContent='郵便番号は7桁で入力してください。'
+ else msg.textContent=entries.length?entries.length+'件の候補。集積所の所在地を選んでください。':'該当なし。町名または自治体を確認してください。'
+ for(let [z,n] of entries)town.add(new Option(n+'　〒'+z.slice(0,3)+'-'+z.slice(3),n))
+}
+town.onchange=()=>{
+ reset();let n=town.value
+ if(!n){update();return}
+ const ward=n.match(/^(.+?区)/)?.[1]
+ if(district&&ward){
+  const o=[...district.options].find(o=>o.text===ward)
+  if(o){district.selectedIndex=o.index;district.dispatchEvent(new Event('change'))}
+ }
+ if(!q){msg.textContent='この町名の収集日は要確認です。下の公式案内で確認してください。';return}
+ const key=n.replace(/[（(].*$/,'').replace(/^大字/,'')
+ const hits=[...area.options].slice(1).filter(o=>D.areas[o.value].towns.includes(n))
+ if(hits.length){
+  const keep=new Set(hits)
+  for(const o of [...area.options].slice(1))if(!keep.has(o))o.remove()
+  msg.textContent='集積所の候補（一部のみ） '+hits.length+'件。下で番地・建物・収集地区を確認して選んでください。'
+ }else {
+   area.replaceChildren(new Option('地区を確認してください',''))
+   msg.textContent='この町名の収集地区は要確認です。公式案内で地区を確認して、下の収集地区名で再検索するか、消去で全候補に戻れます。'
+ }
+}
+zip.oninput=update
+$('postalClear').onclick=()=>{zip.value='';update();zip.focus()}
+if(district&&q)district.addEventListener('change',ev=>{
+ if(!ev.isTrusted)return
+ zip.value='';town.selectedIndex=0;q.value='';q.dispatchEvent(new Event('input'))
+ msg.textContent='公式案内の選択を変更しました。カレンダーの地区を選び直してください。'
+})
+if(q)q.addEventListener('input',ev=>{if(ev.isTrusted){if(district){district.selectedIndex=0;district.dispatchEvent(new Event('change'))}zip.value='';town.selectedIndex=0;msg.textContent='下の地区名で再検索しています。'}})
+window.addEventListener('pageshow',()=>{zip.value='';update()})
+update()
+})()

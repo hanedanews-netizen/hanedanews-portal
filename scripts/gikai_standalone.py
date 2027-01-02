@@ -26,8 +26,8 @@ BANNER = r"""(async()=>{
   n.append(text,' ',a);document.body.append(n);
 })();"""
 
-def build(out):
-    repo=Path(__file__).resolve().parents[1]
+def build(out, repo=None):
+    repo=repo or Path(__file__).resolve().parents[1]
     def git(*args):
         return subprocess.check_output(['git',*args],cwd=repo)
     src=repo/'gikai'

@@ -19,7 +19,7 @@ permissions:
   pages: write
 jobs:
   national:
-    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && github.event.repository.private == false && (vars.HDI_STOP == '' || vars.HDI_STOP == '0' || vars.HDI_STOP == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 210
     env:

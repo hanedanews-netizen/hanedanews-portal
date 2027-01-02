@@ -25,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 0a104dd8c09a9ed4c2df8d5cd3cab8116a528f2f
+      SOURCE: 3983550b3f97b5ba5f3d8b5d518018fe014ea592
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -272,7 +272,8 @@ jobs:
           gh auth setup-git
           git fetch --depth=1 origin main
           git diff --quiet HEAD FETCH_HEAD -- gikai .github/workflows/gikai-daily.yml
-          git merge --ff-only FETCH_HEAD
+          # The checked trees agree. Base the feed-only commit on the latest main even in a shallow checkout.
+          git switch --detach FETCH_HEAD
           python - <<'PY'
           import pathlib,re,shutil,xml.etree.ElementTree as ET
           source=pathlib.Path('../state/gikai')

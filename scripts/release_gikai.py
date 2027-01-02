@@ -1,5 +1,6 @@
 """Validate and copy only a national static export. Never mirror-delete portal files."""
 import concurrent.futures
+from gikai_pack import pack, NAMES
 import json
 import re
 import shutil
@@ -50,7 +51,10 @@ def copy():
         if file.is_file() and (file.stat().st_size>48_000_000 or file.suffix not in {".js",".css",".html",".json",".xml",".woff2",".txt",".ico",".map"}):
             raise ValueError("Unexpected export file: "+str(file.relative_to(OUT)))
     apply_icons()
+    pack(OUT)
     shutil.copytree(OUT,DEST,dirs_exist_ok=True)
+    for name in NAMES:
+        (DEST/name).unlink(missing_ok=True)
     subprocess.run(["git","add","--","gikai"],check=True,cwd=ROOT)
     tree=subprocess.check_output(["git","write-tree"],text=True,cwd=ROOT).strip()
     total=sum(int(line.split()[3]) for line in subprocess.check_output(["git","ls-tree","-rl",tree],text=True,cwd=ROOT).splitlines() if " blob " in line)
@@ -74,6 +78,9 @@ def check(path):
 if sys.argv[2]=="icons":apply_icons()
 elif sys.argv[2]=="copy":copy()
 elif sys.argv[2]=="verify":
+    if (OUT/"council-index.json").is_file():
+        paths=[p+".gz" if p in NAMES else p for p in paths]
+        paths.extend(["council-index.json","council-index-v1.js"])
     paths.extend(icons)
     paths.extend(f"regions/{i:02}.json" for i in range(1,48))
     if (OUT/"sitemap.xml").exists():

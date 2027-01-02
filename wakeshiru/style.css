@@ -8,3 +8,30 @@ h2 small{font-size:13px;font-weight:500;color:#42655c}
 .links{display:grid;gap:10px;margin:16px 0}.links a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;background:white;border:1px solid #caddd4;padding:15px 17px;border-radius:15px;text-decoration:none;font-size:18px;font-weight:700}
 .links a:hover,.links a:focus-visible{border-color:#16735e;background:#effaf4}
 .links a:after{content:'↗';grid-column:2;grid-row:1/3}.links small{font-size:15px;color:#445f56;font-weight:400;grid-column:1}.notice{padding:15px;background:#fff4d9;border-radius:12px;color:#5b4619}.guide .crumb{margin-right:14px}.guide p{margin:10px 0}.guide button{min-height:44px}
+
+/* 都道府県の自治体一覧 */
+.prefPage .hero{padding:18px 20px}
+.prefPage .hero p{margin:4px 0 12px;max-width:74%}
+.prefPage .hero svg{width:164px;top:0}
+.prefPage .hint{display:flex;align-items:center;gap:18px;font-weight:600}
+.prefPage .hint span{display:flex;align-items:center;gap:6px}
+.prefPage .hint span:before{content:"";width:13px;height:13px;border-radius:4px;background:#08715e}
+.prefPage .hint .offKey:before{background:#edf0ee;border:1px solid #97a7a4;box-sizing:border-box}
+.prefPage .line{margin:16px 0 6px}
+.prefPage #count{font-size:14px;color:#45665e}
+.cityGroups h2{display:flex;align-items:baseline;gap:9px;margin:16px 0 8px;font-size:19px}
+.cityGroups h2 span{font-size:13px;font-weight:500;color:#516b64}
+.cityGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cityTile{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 5px;border-radius:10px;text-align:center;line-height:1.35;font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.cityTile.available{color:#fff;background:#08715e;text-decoration:none}
+.cityTile.available:hover,.cityTile.available:focus-visible{background:#034f44;text-decoration:underline;text-underline-offset:4px}
+.cityTile.available:focus-visible{outline:3px solid #ba5800;outline-offset:2px}
+.cityTile.pending{color:#50605c;background:#edf0ee;border:1px solid #ccd6d2;font-weight:500}
+.wardList{margin:4px 0 0;border-radius:9px;font-size:14px;text-align:center}
+.wardList summary{padding:9px 6px;justify-content:center;gap:4px;font-size:13px}
+.wardList div{padding:5px 2px;border-top:1px solid #e1ebe6}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:880px){.cityGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:710px){.cityGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.prefPage .hero svg{display:none}.prefPage .hero p{max-width:none}}
+@media(max-width:520px){.cityGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cityTile{min-height:46px;font-size:16px;padding:7px 3px}.prefPage .hero{padding:14px}.prefPage .hero p{font-size:14px}.prefPage .bar{padding:12px 0}.prefPage .search input{padding:10px}.prefPage .line{margin-top:12px}.cityGroups h2{margin-top:12px}}
+@media(max-width:350px){.cityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

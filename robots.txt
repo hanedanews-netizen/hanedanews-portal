@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://hanedanews.com/sitemap.xml
+Sitemap: https://hanedanews.com/gikai/sitemap.xml

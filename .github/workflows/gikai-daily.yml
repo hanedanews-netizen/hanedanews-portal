@@ -288,3 +288,10 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh legacy council feed endpoints'
           git push origin HEAD:main
+      - name: Check and retire verified temporary council extracts
+        run: |
+          set -eo pipefail
+          python -m unittest discover -s portal/scripts -p test_gikai_cleanup.py
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            python portal/scripts/gikai_cleanup.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

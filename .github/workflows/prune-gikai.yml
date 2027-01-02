@@ -1,41 +1,20 @@
-name: Clean obsolete gikai builds
+name: Verify legacy council links
 on:
   push:
     branches: [main]
-    paths:
-      - 'gikai/**'
-      - '.github/workflows/prune-gikai.yml'
-  schedule:
-    - cron: '37 22 * * *'
+    paths: ['gikai/**', '.github/workflows/prune-gikai.yml']
   workflow_dispatch:
 permissions:
-  contents: write
-  pages: write
-concurrency:
-  group: prune-gikai
-  cancel-in-progress: false
+  contents: read
 jobs:
-  prune:
-    if: github.repository == 'hanedanews-netizen/hanedanews-portal' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+  routes:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
-          sparse-checkout: |
-            gikai
-            scripts
-      - name: Check published versions and remove stale files
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 scripts/prune_gikai.py --apply
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -q -m "Retain current and previous gikai builds"
-          git push origin HEAD:main
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          persist-credentials: false
+          sparse-checkout: gikai
+      - run: |
+          test -s gikai/redirect-v1.js
+          test "$(find gikai -name index.html | wc -l)" -ge 1836
+          test "$(du -sb gikai | cut -f1)" -lt 5000000

@@ -25,7 +25,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       GIKAI_DAILY: '1'
-      SOURCE: 235432a9283e7d4004aac9acb227e2ac6b4b3953
+      SOURCE: e4c2619b469a687a5ab0f212ff74a2c8b3b6964e
       TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v6
@@ -83,7 +83,16 @@ jobs:
           cp topics/finance/annual.json public/annual.json
           python daily.py restore ../../../portal/gikai
           mkdir "$RUNNER_TEMP/scan"
+      - name: restore archive frontier
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: src/web/tokyo/.archive-frontier
+          key: gikai-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gikai-archive-v1-
       - name: Scan all 1788 councils
+        env:
+          GIKAI_FRONTIER: .archive-frontier
         if: github.event_name != 'push'
         working-directory: src/web/tokyo
         run: |
@@ -111,6 +120,12 @@ jobs:
           if [ "${{ inputs.full_petitions }}" = true ]; then flags=(--full); fi
           python petitions.py ../../../portal/gikai/petitions.json "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           if ! cmp -s public/petitions.json ../../../portal/gikai/petitions.json || ! cmp -s public/updates.json ../../../portal/gikai/updates.json || ! cmp -s public/annual.json ../../../portal/gikai/annual.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: save archive frontier
+        if: github.event_name != 'push'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: src/web/tokyo/.archive-frontier
+          key: gikai-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Remember speech-presence metadata
         if: hashFiles('src/web/tokyo/.petition-cache.json') != ''
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
